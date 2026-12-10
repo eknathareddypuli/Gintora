@@ -54,7 +54,7 @@ const FOCUS={
 
 /* ---- Ginny's voice lines (ids become audio file names: audio/<lang>/<id>.mp3) ---- */
 const PRAISE=['Roar-some!','You did it!','Super!','Awesome!','Well done!','Hooray!','Fantastic!','You are so clever!','High five!','That is right!','Brilliant!','I knew you could!'];
-const RETRY=['Almost! Let us try again.','Oops! Let us look together.','Nearly there!','Good try! One more time.','Hmm, let us count together.','That is okay! Let us look again.','So close!','Let us think about it together.','Mistakes help us learn!','Try again, you can do it!','Let us work it out together.','Ooh, tricky! Let us see.'];
+const RETRY=['Almost! Let us try again.','Oops! Let us look together.','Nearly there!','Good try! One more time.','Hmm, let us count together.','That is okay! Let us look again.','So close!','Let us think about it together.','Try again, you can do it!','Ooh, tricky! Let us see.'];
 const STEMS={
  q_howmany:'How many',q_aretherecount:'are there? Tap each one to count.',q_find:'Find the number',q_put:'Put',q_inbasket:'in the basket.',
  q_countby_2:'Count by twos.',q_countby_5:'Count by fives.',q_countby_10:'Count by tens.',q_missing:'What number is missing?',

@@ -20,9 +20,9 @@ function render(){
  if(screen==='play')afterPlay();
  else if(screen==='gate'){const i=$('#gate-in');if(i)i.focus();}
  else if(screen==='calm'&&CALMS.phase==='idle')sayLater(SPECIAL.calm_intro,'calm_intro');
- else if(screen==='end'){later(()=>flyTo($('.gemget'),'.gems,.lants','💎'),500);const l=R.result.lantern;sayLater(l?STORY[R.w].win:SPECIAL.round_end,l?'story_'+R.w+'_win':'round_end');}
+ else if(screen==='end'){later(()=>flyTo($('.gemget'),'.gems,.lants','💎'),500);const l=R.result.lantern;sayLater(l?STORY[R.w].win:SPECIAL.round_end,l?'story_'+R.w+'_win':'round_end');const fr=WORLD_FRIEND[R.w];if(fr)later(()=>say(SPECIAL['fr_'+fr+'_cheer'],'fr_'+fr+'_cheer'),3600);}
  else if(screen==='break'){breakTick(20);sayLater(SPECIAL.break_1,'break_1');}
- else if(screen==='story'&&ST.say)sayLater(ST.text,ST.sid);
+ else if(screen==='story'&&ST.say){if(ST.friend)later(()=>sayParts([[ST.text,ST.sid],[SPECIAL['fr_'+ST.friend+'_hi'],'fr_'+ST.friend+'_hi']]),450);else sayLater(ST.text,ST.sid);}
  else if(screen==='map')sayLater(GREET,GI<0?'night_greet':idx('greet',GI));
 }
 const sayLater=(t,id)=>later(()=>say(t,id),450);
@@ -48,10 +48,10 @@ function afterPick(p){
  if(!p.quest)return questIntro();
  go('map');
 }
-function questIntro(){story({st:'wave',text:SPECIAL.quest_intro,btn:'Start the quest!',act:'questStart',say:true,sid:'quest_intro',w:'home'});}
+function questIntro(){story({st:'wave',text:SPECIAL.quest_intro,btn:'Start the quest!',act:'questStart',btn2:'Skip, let me play',act2:'questSkip',say:true,sid:'quest_intro',w:'home'});}
 function startQuest(){
  const p=P();
- const steps=p.band<=1?['garden','garden','meadow','meadow','little','little']:p.band===2?['garden','garden','ocean','ocean','meadow','phonics','phonics']:p.band===3?['garden','garden','ocean','ocean','space','space','tower','phonics']:['ocean','ocean','space','space','tower','tower','phonics','phonics'],ws=[...new Set(steps)];
+ const steps=p.band<=1?['garden','garden','meadow','little']:p.band===2?['garden','ocean','meadow','phonics']:p.band===3?['garden','ocean','space','phonics']:['ocean','space','tower','phonics'],ws=[...new Set(steps)];
  R={w:steps[0],mode:'quest',steps,i:0,total:steps.length,firstTry:0,attempts:0,locked:false,q:null,last:null,counted:0,basket:new Set(),result:null,
   lv:Object.fromEntries(ws.map(w=>[w,p.skill[w]])),qs:Object.fromEntries(ws.map(w=>[w,[]]))};
  nextQ(true);
@@ -60,13 +60,13 @@ function finishQuest(){
  const p=P();
  Object.keys(R.qs).forEach(w=>{const l=R.qs[w][1]||R.qs[w][0];if(l){let v=l.ok?l.lv:l.lv-1;if(p.band<=2)v=Math.min(v,START[p.band][w]);p.skill[w]=clamp(v,LVMIN[w],LVMAX[w]);}p.recent[w]=[];});
  p.quest=true;save();sfx('win');
- story({st:'cheer',text:SPECIAL.quest_done,btn:'Let us play!',act:'mapGo',say:true,sid:'quest_done',w:'home'});
+ story({st:'cheer',text:SPECIAL.quest_done,btn:'Play my first game!',act:'firstRound',w2:R.steps[0],btn2:'See all the worlds',act2:'mapGo',say:true,sid:'quest_done',w:'home'});
 }
 
 /* ---- rounds ---- */
 function startRound(w){
  const p=P();if(!p)return go('home');
- if(!p.seen[w]){p.seen[w]=1;save();return story({w,st:'wave',costume:WORLDS[w].costume,text:STORY[w].intro,btn:'Let us go!',act:'storyRound',say:true,sid:'story_'+w+'_intro'});}
+ if(!p.seen[w]){p.seen[w]=1;save();return story({w,st:'wave',costume:WORLDS[w].costume,text:STORY[w].intro,btn:'Let us go!',act:'storyRound',say:true,sid:'story_'+w+'_intro',friend:WORLD_FRIEND[w]});}
  beginRound(w);
 }
 function beginRound(w){
@@ -191,9 +191,9 @@ function handleObj(el){
  const q=R.q;if(R.locked)return;
  if(q.type==='count'){
   if(el.dataset.n)return;
-  R.counted++;el.dataset.n=R.counted;sfxNum(R.counted);say(String(R.counted),'n_'+R.counted);
+  R.counted++;el.dataset.n=R.counted;reactTo(el);sfxNum(R.counted);say(String(R.counted),'n_'+R.counted);
  }else if(q.type==='give'){
-  const i=+el.dataset.i;if(R.basket.has(i))R.basket.delete(i);else R.basket.add(i);
+  reactTo(el);const i=+el.dataset.i;if(R.basket.has(i))R.basket.delete(i);else R.basket.add(i);
   $('#scene').innerHTML=sceneHTML(q);sfxNum(R.basket.size);say(String(R.basket.size),'n_'+R.basket.size);
  }
 }
@@ -247,7 +247,8 @@ document.addEventListener('click',e=>{
    DB.profiles.push(p);DB.last=p.id;save();playMs=0;H={taps:0};go('hatch');break;}
   case 'egg':H.taps++;sfx(H.taps>=3?'hatch':'crack');if(H.taps>=3)say(SPECIAL.ginny_hello,'ginny_hello');render();break;
   case 'hatchGo':{const p=P();p.hatched=true;save();questIntro();break;}
-  case 'storyGo':{const s=ST;if(s.act==='storyRound')beginRound(s.w);else if(s.act==='questStart')startQuest();else go('map');break;}
+  case 'storyGo':{const s=ST;if(s.act==='storyRound')beginRound(s.w);else if(s.act==='questStart')startQuest();else if(s.act==='firstRound')startRound(s.w2);else go('map');break;}
+  case 'storyGo2':{const s=ST,p=P();if(s.act2==='questSkip'){p.quest=true;save();go('map');}else go('map');break;}
   case 'questAgain':{DB.last=d.id;const p=P();p.quest=false;save();questIntro();break;}
   case 'world':startRound(d.w);break;
   case 'again':beginRound(R.w);break;
@@ -283,5 +284,5 @@ document.addEventListener('change',e=>{if(e.target.id==='voiceSel'){DB.settings.
  if(e.target.id==='festSel'){DB.settings.fest=e.target.value;save();render();return;}
  if(e.target.id==='breakSel'){DB.settings.breakMin=+e.target.value;save();}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gate-in'){const b=document.querySelector('[data-act=gateGo]');if(b)b.click();}});
-if(location.hash==='#qa'){window.__qa=()=>({q:R&&R.q,screen});window.__mk=(w,L,b)=>makeQ(w,L,b);window.__start=b=>START[b];window.__clip=v=>{CLIP_PACK=!!v;};window.__say=(t,id)=>say(t,id);window.__audio=()=>curAudio?{paused:curAudio.paused,t:curAudio.currentTime}:null;window.__R=()=>R;window.__go=(s)=>go(s);window.__db=()=>DB;window.__save=()=>save();window.__mk2=(w,L,b)=>makeQ(w,L,b);window.__chk=(q,wrong)=>{R=R||{hidden:false,peeks:0,basket:new Set()};return{prompt:promptOf(q),parts:partsOf(q),scene:sceneHTML(q),ans:answersHTML(q),diag:diagnose(q,wrong),hint:null};};window.__quest=()=>startQuest();window.__ans=()=>{const a=document.querySelector('.ans-btn[data-v="'+R.q.ans+'"]');if(a)a.click();else onAnswer(String(R.q.ans),{disabled:0,classList:{add(){}}});};window.__fix=p=>fixProfile(p);window.__learn=()=>({sr:P().sr,mast:P().mast,pg:P().pg});window.__vis=(b)=>{const p={band:b,gems:Object.fromEntries(WIDS.map(w=>[w,0])),stars:Object.fromEntries(WIDS.map(w=>[w,0]))};const o=DB.settings.allWorlds;DB.settings.allWorlds=false;const v=visWorlds(p);DB.settings.allWorlds=o;return v;};}
+if(location.hash==='#qa'){window.__txt=()=>({PRAISE,RETRY,STEMS,SPECIAL,SONGS,FRIENDS});window.__qa=()=>({q:R&&R.q,screen});window.__mk=(w,L,b)=>makeQ(w,L,b);window.__start=b=>START[b];window.__clip=v=>{CLIP_PACK=!!v;};window.__say=(t,id)=>say(t,id);window.__audio=()=>curAudio?{paused:curAudio.paused,t:curAudio.currentTime}:null;window.__R=()=>R;window.__go=(s)=>go(s);window.__db=()=>DB;window.__save=()=>save();window.__mk2=(w,L,b)=>makeQ(w,L,b);window.__chk=(q,wrong)=>{R=R||{hidden:false,peeks:0,basket:new Set()};return{prompt:promptOf(q),parts:partsOf(q),scene:sceneHTML(q),ans:answersHTML(q),diag:diagnose(q,wrong),hint:null};};window.__quest=()=>startQuest();window.__ans=()=>{const a=document.querySelector('.ans-btn[data-v="'+R.q.ans+'"]');if(a)a.click();else onAnswer(String(R.q.ans),{disabled:0,classList:{add(){}}});};window.__fix=p=>fixProfile(p);window.__learn=()=>({sr:P().sr,mast:P().mast,pg:P().pg});window.__vis=(b)=>{const p={band:b,gems:Object.fromEntries(WIDS.map(w=>[w,0])),stars:Object.fromEntries(WIDS.map(w=>[w,0]))};const o=DB.settings.allWorlds;DB.settings.allWorlds=false;const v=visWorlds(p);DB.settings.allWorlds=o;return v;};}
 render();

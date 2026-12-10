@@ -45,6 +45,7 @@ function svgToPng(svg,cb){
 let PL={sel:-1,drag:null,ctx:null};
 const SIZES=[.7,1,1.4,1.9];
 function itemHTML(k){
+ if(k.startsWith('@fr:'))return `<span class="pdrag">${friendSVG(k.slice(4))}</span>`;
  if(k==='@dragon'){const p=P();return `<span class="pdrag">${dragonSVG(p.dragon||defDragon(),'happy')}</span>`;}
  if(k==='@ginny')return `<span class="pdrag">${ginny('happy',{costume:dressFor('')})}</span>`;
  return k;
@@ -99,11 +100,11 @@ function viewStudio(){
   <div class="row"><button class="btn" data-act="cclear">🗑️ Start again</button><button class="btn primary" data-act="csave">💾 Save</button></div><div class="msg" id="msg" aria-live="polite">${ST3.saved?'Saved to My pictures!':''}</div></section>`;
  }
  if(t==='scene'){
-  const stk=[...new Set([...earnedStk(p),...BASE_STK])];
+  const stk=[...new Set([...earnedStk(p),...BASE_STK])],frs=knownFriends(p);
   PL.ctx={items:()=>ST3.scene.items,save:()=>{},max:30,full:()=>msg('That is a lot of stickers! Remove one to add more.')};
   return `<section class="screen">${sBack('Sticker scenes')}<div class="row pgsel">${SCENE_BG.map((b,i)=>`<button class="btn ${ST3.scene.bg===i?'sel':''}" data-act="sbg" data-i="${i}">${b[0]}</button>`).join('')}</div>
   <div class="card drawcard">${placerHTML('plc1',ST3.scene.items,'background:'+SCENE_BG[ST3.scene.bg][1])}</div>${plTools()}
-  <div class="tray" role="group" aria-label="Stickers">${stk.map(s=>`<button class="tk" data-act="plAdd" data-k="${s}" aria-label="Add ${s}">${s}</button>`).join('')}</div>
+  <div class="tray" role="group" aria-label="Stickers">${frs.map(f=>`<button class="tk dk" data-act="plAdd" data-k="@fr:${f.id}" aria-label="Add ${f.name}">${friendSVG(f.id)}</button>`).join('')}${stk.map(s=>`<button class="tk" data-act="plAdd" data-k="${s}" aria-label="Add ${s}">${s}</button>`).join('')}</div>
   <div class="row"><button class="btn primary" data-act="ssave">💾 Save</button></div><div class="msg" id="msg" aria-live="polite">${ST3.saved?'Saved to My pictures!':''}</div></section>`;
  }
  if(t==='dragon'){

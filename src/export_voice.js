@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm');
-const src=fs.readFileSync('00-data.js','utf8')+'\n'+fs.readFileSync('00b-data-worlds.js','utf8')+'\n'+fs.readFileSync('00c-data-v3.js','utf8')+`
+const src=fs.readFileSync('00-data.js','utf8')+'\n'+fs.readFileSync('00b-data-worlds.js','utf8')+'\n'+fs.readFileSync('00c-data-v3.js','utf8')+'\n'+fs.readFileSync('00d-data-v4.js','utf8')+`
 ;globalThis.D={PUNITS,PG,PSND,PWORDS,PSENT,EXPLORE,XTOPICS,LH,BOOKS,STAGES,NW,DEN,WORLDS,PRAISE,RETRY,STEMS,DIAG,SPECIAL,STORY,FINALE,SONGS,idx,LETTERS,INIT,LETNAME,LETSND,WORDS3,WORDS4,RHYMES,ANIMALS,COLOURS,SHAPES,WONDER,KIND,LIFE,FSIT,FEELS,BLEND,SIGHT,FILL,READP,SEQS,COMP,ITEMS};`;
 const ctx={};vm.createContext(ctx);vm.runInContext(src,ctx);const D=ctx.D;
 const rows=[];const add=(id,cat,text,dir)=>rows.push([id,cat,text,dir]);

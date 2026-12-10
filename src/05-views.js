@@ -46,7 +46,7 @@ function viewMap(){
 /* generic story card: Ginny + words + one big button */
 function viewStory(){
  const s=ST,cs=s.costume||'';
- return `<section class="screen center"><div class="card story">${gin(s.st||'wave','lg',null,{costume:cs})}<div class="bubble">${esc(s.text)}</div><button class="btn primary big-btn" data-act="storyGo">${esc(s.btn||'Let us go!')}</button></div></section>`;
+ return `<section class="screen center"><div class="card story">${gin(s.st||'wave','lg',null,{costume:cs})}<div class="bubble">${esc(s.text)}</div>${s.friend?friendCameo(s.friend,'hi'):''}<button class="btn primary big-btn" data-act="storyGo">${esc(s.btn||'Let us go!')}</button>${s.btn2?`<button class="btn ghost" data-act="storyGo2">${esc(s.btn2)}</button>`:''}</div></section>`;
 }
 function viewCave(){
  const p=P(),n=caveUnlocked(p),room=(p.room||[]).filter(i=>i<n);
@@ -116,8 +116,8 @@ function viewEnd(){
  ${r.lantern?lanterns(p):`<p class="small">${gemRow(Math.min(p.gems[R.w],GEMS),GEMS)}</p>`}
  ${r.cave?`<p class="newst">New in Ginny's cave: ${CAVE[r.cave-1][0]} ${CAVE[r.cave-1][1]}!</p>`:''}
  ${r.newStickers.length?`<p class="newst">New sticker${r.newStickers.length>1?'s':''}!</p><div class="stk-row">${r.newStickers.map(s=>`<span class="stk">${s}</span>`).join('')}</div>`:''}
- <p class="small">Every round earns gems and stars. You can't lose!</p></div>
- <div class="row"><button class="btn" data-act="map">🗺️ Worlds</button><button class="btn primary" data-act="again">▶️ Play again</button></div></section>`;
+ <p class="small">Every round earns gems and stars. You can't lose!</p>${friendCameo(WORLD_FRIEND[R.w],'cheer')}</div>
+ <div class="row">${songBtn(R.w)}<button class="btn" data-act="map">🗺️ Worlds</button><button class="btn primary" data-act="again">▶️ Play again</button></div></section>`;
 }
 function viewStickers(){
  const p=P();
@@ -158,6 +158,7 @@ function viewParent(){
   <label class="lbl" for="vstyleSel">Voice style</label><select id="vstyleSel">${Object.entries(VSTYLES).map(([k,x])=>`<option value="${k}" ${(st.vstyle||'gentle')===k?'selected':''}>${x.n}</option>`).join('')}</select>
   <button class="btn" data-act="vtest">🔊 Hear Ginny</button>
   ${canSpeak()?'':'<p class="small">Voice is unavailable: this device has no built-in offline voice. Gintora never uses online voices, so children\'s activity stays on the device.</p>'}
+  <label class="lbl" for="wxSel">Weather decorations</label><select id="wxSel">${[['clouds','Soft clouds'],['off','None'],['petals','Falling petals'],['leaves','Drifting leaves'],['snow','Gentle snow'],['rain','Light rain']].map(([v,l])=>`<option value="${v}" ${(st.weather||'clouds')===v?'selected':''}>${l}</option>`).join('')}</select>
   <label class="lbl" for="festSel">Celebration decorations (dates change every year, so you choose)</label><select id="festSel">${[['auto','Automatic (gentle seasons)'],['off','None'],...Object.entries(FESTS).filter(([k])=>!['lights','spring','winter'].includes(k)).map(([k,f])=>[k,f.n])].map(([v,l])=>`<option value="${v}" ${(st.fest||'auto')===v?'selected':''}>${l}</option>`).join('')}</select>
   <label class="lbl" for="breakSel">Break reminder</label><select id="breakSel">${[[0,'Off'],[10,'Every 10 minutes'],[15,'Every 15 minutes'],[20,'Every 20 minutes']].map(([v,l])=>`<option value="${v}" ${st.breakMin===v?'selected':''}>${l}</option>`).join('')}</select>
   <div class="lbl">Players and data</div>

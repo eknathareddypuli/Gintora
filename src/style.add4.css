@@ -1,0 +1,68 @@
+/* ===== style.add4.css : animation craft, friends, tap feedback, personalities, living backgrounds ===== */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.3,1.9,.5,1);--ease-io:cubic-bezier(.45,0,.25,1)}
+/* Ginny: anticipation, stretch, landing squash, overshoot; then tail and wings follow a beat later */
+@keyframes ghop{0%{transform:scale(1,1)}14%{transform:translateY(2px) scale(1.07,.9)}42%{transform:translateY(-18px) scale(.94,1.1)}64%{transform:translateY(0) scale(1.09,.9)}80%{transform:scale(.98,1.03)}100%{transform:scale(1,1)}}
+.ginny.cheer{animation:ghop .8s var(--ease-out) 2}.ginny.hop{animation:ghop .75s var(--ease-out)}
+.ginny.cheer .g-tail,.ginny.hop .g-tail{animation:gtailF 1s var(--ease-out) .12s 1}.ginny.cheer .g-wl,.ginny.hop .g-wl{animation:gwlF .9s var(--ease-out) .1s 1}.ginny.cheer .g-wr,.ginny.hop .g-wr{animation:gwrF .9s var(--ease-out) .1s 1}
+@keyframes gtailF{0%{transform:rotate(0)}35%{transform:rotate(-16deg)}70%{transform:rotate(10deg)}100%{transform:rotate(0)}}
+@keyframes gwlF{0%{transform:rotate(0)}40%{transform:rotate(-16deg)}75%{transform:rotate(5deg)}100%{transform:rotate(0)}}@keyframes gwrF{0%{transform:rotate(0)}40%{transform:rotate(16deg)}75%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
+.ginny.lean{transform:translateY(4px) scale(1.07) rotate(-4deg);transform-origin:50% 92%;transition:transform .6s var(--ease-out)}
+.ginny.proud .g-bob{animation-duration:2.4s}
+.pt-l .g-point{transform:translateX(200px) scaleX(-1)}
+.g-point{animation:gpoint .9s var(--ease-out) 1}@keyframes gpoint{0%{transform:scale(.6);opacity:.4}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.pt-l .g-point{animation:none}
+/* tap feedback */
+.btn,.item,.ans-btn,.tile-b,.hubt,.world,.book,.gchip,.tk{transition:transform .14s var(--spring),box-shadow .14s}
+.btn:active,.item:active,.ans-btn:active,.tile-b:active,.world:active,.book:active,.gchip:active,.tk:active{transform:scale(.94,.9)}
+.tb{position:fixed;z-index:70;pointer-events:none;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#ffd36b;box-shadow:0 0 0 2px #fff8;animation:tb .45s var(--ease-out) forwards}
+@keyframes tb{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+/* letters and numbers each move in their own way */
+.p-bounce{animation:pBounce .8s var(--spring)}@keyframes pBounce{0%{transform:scale(1,1)}25%{transform:translateY(0) scale(1.15,.8)}50%{transform:translateY(-16px) scale(.9,1.15)}75%{transform:translateY(0) scale(1.1,.9)}100%{transform:none}}
+.p-roll{animation:pRoll .9s var(--ease-out)}@keyframes pRoll{0%{transform:translateX(0) rotate(0)}50%{transform:translateX(14px) rotate(180deg)}100%{transform:translateX(0) rotate(360deg)}}
+.p-slither{animation:pSl .9s var(--ease-io)}@keyframes pSl{0%,100%{transform:skewX(0)}20%{transform:skewX(-18deg) translateX(-5px)}50%{transform:skewX(18deg) translateX(5px)}80%{transform:skewX(-10deg)}}
+.p-stretch{animation:pSt .9s var(--spring)}@keyframes pSt{0%{transform:scaleY(1)}35%{transform:scaleY(1.4) scaleX(.85) translateY(-6px)}100%{transform:none}}
+.p-spin{animation:pSp .85s var(--ease-out)}@keyframes pSp{to{transform:rotate(360deg)}}
+.p-wiggle{animation:pWg .8s ease-in-out}@keyframes pWg{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}45%{transform:rotate(10deg)}70%{transform:rotate(-6deg)}}
+.p-hop{animation:pHp .7s var(--ease-out)}@keyframes pHp{40%{transform:translateY(-14px) rotate(-6deg)}70%{transform:translateY(0) scale(1.08,.92)}}
+.p-shake{animation:pSk .6s ease-in-out}@keyframes pSk{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.p-swing{animation:pSw 1s ease-in-out;transform-origin:50% 0}@keyframes pSw{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}60%{transform:rotate(-10deg)}}
+.p-zoom{animation:pZm .6s var(--ease-out)}@keyframes pZm{0%{transform:translateX(-12px) scaleX(1.3);opacity:.5}100%{transform:none;opacity:1}}
+.p-chomp{animation:pCh .7s var(--spring)}@keyframes pCh{30%{transform:scale(1.2,.8)}60%{transform:scale(.9,1.15)}}
+.bigletter,.phbig,.bigdigits span,.numrow span,.lt{display:inline-block}
+/* friends */
+.fr{width:84px;display:block;overflow:visible}.fcam{font:inherit;display:flex;align-items:center;gap:8px;border:0;background:transparent;cursor:pointer;color:var(--ink);text-align:left;padding:4px;margin:8px auto;max-width:100%}
+.fcam .bubble.sm{font-size:.95rem;padding:8px 12px;margin:0;min-height:0;text-align:left;font-weight:700}.fcam .bubble.sm small{display:block;font-weight:600;opacity:.75}
+.fcam:active .fr{transform:scale(.94,.9)}
+.fr-blink{animation:gblink 4.8s infinite;transform-box:fill-box;transform-origin:50% 50%}
+.fr-glow{animation:frglow 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes frglow{50%{opacity:.75;transform:scale(1.18)}}
+.fr-wing{animation:frwing .28s ease-in-out infinite alternate;transform-box:fill-box}@keyframes frwing{to{transform:scaleY(.6)}}
+.fr-zip{animation:frfloat 3s ease-in-out infinite}@keyframes frfloat{50%{transform:translateY(-6px)}}
+.fr-hoot,.fr-fenn,.fr-tilly,.fr-mira{animation:frbob 3.4s ease-in-out infinite}@keyframes frbob{50%{transform:translateY(-3px) scale(1.01,.99)}}
+.fr.hoppy{animation:ghop .8s var(--ease-out)}
+.peekrow{display:flex;justify-content:center}.fcam.peek{background:var(--card);border-radius:24px;box-shadow:0 4px 0 rgba(0,0,0,.1);padding:6px 14px 6px 8px}.fcam.peek .bubble{background:transparent;box-shadow:none;padding:0}
+.card.story .fcam{margin:6px auto}
+/* the first minutes */
+.egg.hint{animation:eggHint 1.6s ease-in-out infinite}@keyframes eggHint{0%,100%{transform:rotate(0)}15%{transform:rotate(-5deg)}30%{transform:rotate(5deg)}45%{transform:rotate(-3deg)}60%,100%{transform:rotate(0)}}
+/* living backgrounds */
+#bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}#tod{position:fixed;inset:0;pointer-events:none;z-index:0;transition:background 1s}
+body[data-fx=off] #bgfx,body[data-fx=off] #tod{display:none}
+body[data-fx=light] .sunmoon,body[data-fx=light] .cloud{display:none}body[data-fx=light] .hills{opacity:.45}
+.sunmoon{position:absolute;font-size:2.6rem;opacity:.85;transition:left 1s,top 1s;filter:drop-shadow(0 0 14px rgba(255,220,120,.7))}
+.cloud{position:absolute;font-size:3.4rem;opacity:.75;left:-15%;animation:cloudx 80s linear infinite}.c1{top:9vh}.c2{top:20vh;font-size:2.4rem;animation-duration:110s;animation-delay:-40s}.c3{top:32vh;font-size:2rem;animation-duration:140s;animation-delay:-90s;opacity:.55}
+@keyframes cloudx{to{transform:translateX(130vw)}}
+body[data-wx=off] .cloud{display:none}
+.hills{position:absolute;left:0;right:0;bottom:0;background:var(--hc1,#8fd878);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path d='M0 62 Q100 8 200 52 T400 62 V100 H0Z'/></svg>") repeat-x;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path d='M0 62 Q100 8 200 52 T400 62 V100 H0Z'/></svg>") repeat-x;-webkit-mask-size:600px 100%;mask-size:600px 100%}
+.h1{height:15vh;opacity:.55;animation:hillx 60s linear infinite}.h2{height:20vh;background:var(--hc2,#6cc15f);opacity:.4;animation:hillx 95s linear infinite reverse}.h3{height:26vh;background:var(--hc3,#4fa84f);opacity:.28;animation:hillx 140s linear infinite}
+@keyframes hillx{to{-webkit-mask-position:-600px 0;mask-position:-600px 0}}
+body[data-theme=ocean]{--hc1:#2f9bd4;--hc2:#1f7fbf;--hc3:#2a6fa8}body[data-theme=space]{--hc1:#3a3470;--hc2:#2e2a5c;--hc3:#262150}body[data-theme=trail]{--hc1:#e8a45c;--hc2:#d98e44;--hc3:#c97c38}body[data-theme=bakery]{--hc1:#f6a9c9;--hc2:#ee8fb7;--hc3:#e57aa8}
+body[data-theme=feel]{--hc1:#c8f0c0}body[data-theme=pond]{--hc1:#7fd0c4;--hc2:#5ec0b3;--hc3:#49b0a2}body[data-theme=tower]{--hc1:#a1abee;--hc2:#8b96e0;--hc3:#7a85d2}body[data-theme=house],body[data-theme=studio],body[data-theme=book]{--hc1:#f7cf93;--hc2:#f0bf78;--hc3:#e8b062}body[data-theme=phonics]{--hc1:#ffcf6e;--hc2:#f7bf55;--hc3:#efb040}body[data-theme=market]{--hc1:#ffc778;--hc2:#f7b45c;--hc3:#efa24a}
+body[data-tod=morning] #tod{background:linear-gradient(rgba(255,196,140,.22),rgba(255,236,190,.1))}
+body[data-tod=evening] #tod{background:linear-gradient(rgba(255,140,90,.2),rgba(150,90,170,.16))}
+body[data-tod=night] #tod{background:rgba(40,50,110,.2)}
+body[data-fx=light] #tod{opacity:.7}
+#wx span{position:absolute;top:-8%;left:var(--x);font-size:1.3rem;opacity:.7;animation:wxfall var(--d) linear infinite;animation-delay:var(--dl)}
+body[data-wx=rain] #wx span{font-size:1rem;opacity:.5}
+@keyframes wxfall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(20px,55vh) rotate(160deg)}100%{transform:translate(-10px,112vh) rotate(320deg)}}
+body[data-wx=clouds] #wx,body[data-wx=off] #wx{display:none}
+body.calm #bgfx *,body.calm .fr,body.calm .fr *,body.calm .egg.hint{animation:none!important}
+@media (prefers-reduced-motion:reduce){#bgfx *,.fr,.fr *,.tb{animation:none!important}}

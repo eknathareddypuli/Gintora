@@ -84,7 +84,7 @@ function viewMap(){
  return `<section class="screen"><header class="bar"><button class="btn" data-act="home" aria-label="Switch player"><span class="av">${p.avatar}</span> ${esc(p.name)}</button><div class="card pill" role="img" aria-label="${totalGems(p)} Number Gems">💎 ${totalGems(p)}</div></header>
  <div class="gwrap">${gin('happy','md')}<div class="bubble left">${esc(GREET)}</div></div>${lanterns(p)}${festBanner()}${missionCard(p)}${reviewCard(p)}${p.band>=2?factCard(p):''}
  ${order.filter(k=>by[k]).map(k=>`<h3 class="grp-h">${SUBJ_NAME[k][0]} ${SUBJ_NAME[k][1]}</h3><div class="worlds">${by[k].map(w=>worldBtn(p,WORLDS[w])).join('')}</div>`).join('')}
- ${hubTiles(p)}<div class="row"><button class="btn ghost" data-act="grownups">👪 Grown-ups</button></div></section>`;
+ ${friendPeekHTML(p)}${hubTiles(p)}<div class="row"><button class="btn ghost" data-act="grownups">👪 Grown-ups</button></div></section>`;
 }
 /* ---- views, themes, music, after-render hooks ---- */
 const V3={lib:viewLib,book:viewBook,bed:viewBed,sleep:viewSleep,phon:viewPhon,journal:viewJournal,studio:viewStudio,album:viewAlbum,evo:viewEvo,track:viewTrack,cert:viewCert};
@@ -101,7 +101,7 @@ function musicFor(){
  if(screen==='studio')return 'studio';if(screen==='cave'||screen==='album')return 'house';return 'home';
 }
 function afterRender3(){
- afterStudio();afterHouse();afterEvo();
+ afterPolish();afterStudio();afterHouse();afterEvo();
  if(screen==='book'&&BK.stage==='read'&&(BK.mode==='listen'||BK.bed))later(()=>bookRead(),550);
  if(screen==='sleep')afterSleep();
  if(screen==='play'){R.qt=R.qt||Date.now();}
@@ -109,6 +109,7 @@ function afterRender3(){
 /* ---- actions ---- */
 function act3(a,el,d){
  const p=P();
+ if(act4(a,el,d))return true;
  if(studioAct(a,el,d))return true;
  switch(a){
   case 'world':if(flyBusy)return true;flyBusy=true;flyIn(el,()=>{flyBusy=false;startRound(d.w);});return true;

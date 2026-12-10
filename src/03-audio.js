@@ -74,9 +74,10 @@ const Music={th:null,timer:null,step:0,motif:[],
  layer:0,setLayer(n){this.layer=n;},
  stop(){clearInterval(this.timer);this.timer=null;this.th=null;this.layer=0;},
  duck(on){if(!MU||!AC)return;MU.gain.setTargetAtTime(on?.25:1,AC.currentTime,.08);},
- song(key,cb,done){const S0=SONGS[key],c=ctx();if(!c)return;this.stop();const beat=60/S0.bpm;let i=0;const sc=[0,2,4,7,9];
+ song(key,cb,done){const S0=SONGS[key],c=ctx();if(!c)return;this.stop();const beat=60/S0.bpm;let i=0;const mel=S0.mel||melodyFor(S0);
   const play=()=>{if(i>=S0.lines.length){setTimeout(()=>{done&&done();},400);return;}
-   const k=i++,deg=sc[k%5]+12*Math.floor(k/5);tone(261.63*Math.pow(2,deg/12),c.currentTime+.02,beat*1.6,{type:'triangle',vol:.07,dest:MU});
+   const k=i++,ns=mel[k],step=beat*2/ns.length;
+   ns.forEach((deg,j)=>tone(261.63*Math.pow(2,deg/12),c.currentTime+.02+j*step,Math.max(.18,step*1.2),{type:'triangle',vol:.06,dest:MU}));
    cb(k);say(S0.lines[k],'song_'+key+'_'+String(k+1).padStart(2,'0'));SGT=setTimeout(play,beat*2000);};
   play();}};
 let SGT=null;
