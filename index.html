@@ -6,6 +6,7 @@
 <title>Gintora: Kids World (ages 3–8)</title>
 <meta name="claude:search" content="Gintora: Kids World is a free, offline learning game for children aged 3 to 8, guided by Ginny the Baby Dragon, a cute original character with her own story. Sixteen worlds cover counting, adding, taking away, number bonds, times tables, fractions, clocks, money, letters and sounds, reading, stories, feelings, science facts and puzzles. Worlds are matched to the child's age. It has a short daily mission, a learning path, songs and a Calm Corner. No ads, no tracking, no accounts, and nothing to buy in this prototype.">
 <meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gintora"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#8fe0cc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%B2%3C/text%3E%3C/svg%3E">
 <style>
@@ -547,6 +548,55 @@ body[data-wx=rain] #wx span{font-size:1rem;opacity:.5}
 body[data-wx=clouds] #wx,body[data-wx=off] #wx{display:none}
 body.calm #bgfx *,body.calm .fr,body.calm .fr *,body.calm .egg.hint{animation:none!important}
 @media (prefers-reduced-motion:reduce){#bgfx *,.fr,.fr *,.tb{animation:none!important}}
+
+/* ===== style.add5.css : Ginny's road, install card, screen transitions, idle life, reward moments ===== */
+/* road strip on the map */
+.roadstrip{padding:12px 10px 10px}.rhead{display:flex;justify-content:space-between;align-items:center;margin:0 4px 6px}.rhead .btn.small{padding:6px 12px;font-size:.9rem;min-height:0}
+.rtrack{display:flex;gap:6px;align-items:flex-end;position:relative;padding-top:56px}
+.rtrack:before{content:"";position:absolute;left:8%;right:8%;bottom:44px;border-top:6px dashed rgba(120,100,70,.35);border-radius:6px}
+.rcell{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;position:relative}
+.stop{font:inherit;color:var(--ink);cursor:pointer;border:0;border-radius:22px;background:var(--card,#fff);box-shadow:0 4px 0 rgba(0,0,0,.12);padding:8px 4px 6px;width:100%;min-height:92px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;transition:transform .14s var(--spring)}
+.stop .sico{font-size:1.9rem;line-height:1}.stop b{font-size:.78rem;line-height:1.1;text-align:center;overflow-wrap:anywhere}.stop small{font-size:.7rem;letter-spacing:1px}
+.stop small i{font-style:normal;opacity:.3;filter:grayscale(1)}.stop small i.on{opacity:1;filter:none}
+.stop.done{opacity:.9}.stop.next{opacity:.8;transform:scale(.94)}
+.stop.now{outline:4px solid #ffd36b;box-shadow:0 0 0 6px rgba(255,211,107,.35),0 6px 0 rgba(0,0,0,.14);animation:stopPulse 2s ease-in-out infinite}
+@keyframes stopPulse{50%{transform:scale(1.06)}}
+.stop .go{position:absolute;top:-12px;right:-6px;background:#ff7b5c;color:#fff;font-weight:900;font-size:.72rem;padding:3px 8px;border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.stop:active{transform:scale(.94,.9)}
+.rg{position:absolute;top:-62px;left:50%;width:62px;margin-left:-31px;pointer-events:none;z-index:2;animation:rgBob 2.6s ease-in-out infinite}
+.rg svg{width:100%;height:auto;display:block}
+@keyframes rgBob{50%{transform:translateY(-5px)}}
+.rg.arrive{animation:rgArrive 1.5s var(--ease-out) both,rgBob 2.6s ease-in-out 1.5s infinite}
+@keyframes rgArrive{0%{transform:translateX(-90px) scale(.9);opacity:0}25%{opacity:1}55%{transform:translateX(0) translateY(-26px) rotate(0)}70%{transform:translateY(-34px) rotate(360deg)}85%{transform:translateY(0) scale(1.1,.88)}100%{transform:none}}
+.rbar{height:10px;border-radius:8px;background:rgba(0,0,0,.08);margin:8px 6px 4px;overflow:hidden}.rbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd36b,#ff9f6b);border-radius:8px;transition:width 1s var(--ease-out)}
+/* full road */
+.roadmap{position:relative;width:100%;max-width:420px;margin:0 auto}
+.roadmap>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rpath{fill:none;stroke:#e9cfa0;stroke-width:44;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rdash{fill:none;stroke:#fff8e6;stroke-width:4;stroke-dasharray:14 14;stroke-linecap:round;vector-effect:non-scaling-stroke;animation:rdashmove 5s linear infinite}
+@keyframes rdashmove{to{stroke-dashoffset:-84}}
+.rpos{position:absolute;transform:translate(-50%,-50%);width:112px}.rpos.end{width:auto}
+.rpos .stop.big{min-height:104px}.rpos .rg{top:-64px}.rpos .stop.next,.rpos .stop.done{opacity:1;background:#fff}
+.rsign{position:absolute;right:-30px;top:-14px;font-size:1.6rem;animation:rgBob 3s ease-in-out infinite}
+.rtrophy{font-size:3rem;display:block;animation:rgBob 2.4s ease-in-out infinite}
+/* install card */
+.instc p{margin:6px 0}
+/* screen transitions: only when the screen changes, not on every tap */
+.screen.enter{animation:scrIn .38s var(--ease-out) both}
+@keyframes scrIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+/* idle life on the map: world icons breathe, staggered */
+.world .wem{display:inline-block;animation:wbob 4.2s ease-in-out infinite}
+.worlds .world:nth-child(2n) .wem{animation-delay:-1.1s}.worlds .world:nth-child(3n) .wem{animation-delay:-2.3s}.worlds .world:nth-child(5n) .wem{animation-delay:-3.2s}
+@keyframes wbob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.04,.98)}}
+.hubt span{display:inline-block;transition:transform .2s var(--spring)}.hubt:active span{transform:scale(1.25) rotate(-8deg)}
+/* hand-drawn wobble on friends, only a few elements so it stays cheap */
+.fr{filter:url(#wob)}
+/* gems pop when they appear */
+.gems i.on{animation:gpop .5s var(--spring) both}@keyframes gpop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+/* calm mode and reduced motion switch it all off */
+body.calm .world .wem,body.calm .stop.now,body.calm .rg,body.calm .rdash,body.calm .rsign,body.calm .rtrophy,body.calm .screen.enter,body.calm .gems i.on{animation:none!important}
+@media (prefers-reduced-motion:reduce){.world .wem,.stop.now,.rg,.rdash,.rsign,.rtrophy,.screen.enter,.gems i.on{animation:none!important}}
+@media (max-width:360px){.stop b{font-size:.7rem}.rg{width:52px;margin-left:-26px}}
 
 </style>
 </head>
@@ -1138,6 +1188,44 @@ function melodyFor(S){
  return S.lines.map((l,li)=>{const n=l.split(' ').length,sh=shape[li%4],last=li===S.lines.length-1;
   return Array.from({length:n},(_,i)=>last&&i===n-1?0:PENT[Math.min(PENT.length-1,sh[Math.floor(i*sh.length/n)]+(li>=4?1:0))]);});
 }
+
+/* ===== Helpers' Town, more life skills: everyday India and home, all original, gentle, no scary pictures ===== */
+Object.assign(LHT,{home:{e:'🏡',n:'Helping at home'},earth:{e:'🌍',n:'Caring for Earth'},road:{e:'🚦',n:'Road safety'}});
+LH.push(
+ [0,'home','Mum is laying the table for lunch.',['🍽️','Help put the plates'],[['📱','Keep watching a screen'],['🛏️','Go back to bed']],'Small jobs at home make everyone smile.'],
+ [0,'home','Your shoes are by the door. Where do they go?',['👟','On the shoe rack'],[['🛏️','On the bed'],['🍚','On the table']],'Putting things in their place keeps home tidy.'],
+ [0,'earth','There is an empty paper cup.',['🗑️','Put it in the bin'],[['🌳','Drop it on the grass'],['🛝','Leave it on the slide']],'Bins keep our parks and streets clean.'],
+ [0,'road','The traffic light is red.',['✋','Stop and wait'],[['🏃','Run across'],['🚲','Ride on']],'Red means stop. We wait for green.'],
+ [0,'health','You feel a sneeze coming.',['💪','Sneeze into your elbow'],[['🤲','Sneeze on a friend'],['🙊','Sneeze into the food']],'An elbow catches the germs.'],
+ [0,'manners','Granny gives you a gift.',['🙏','Say thank you'],[['🙈','Look away'],['😠','Say nothing and grab']],'Thank you makes people feel happy.'],
+ [0,'earth','The tap is dripping.',['🚰','Turn it off tight'],[['💧','Leave it running'],['🙈','Walk away']],'Water is precious. Every drop counts.'],
+ [1,'road','You sit in a car or an auto. What keeps you safe?',['🪢','Wear the seat belt'],[['🧍','Stand up inside'],['🤸','Climb on the seat']],'Seat belts keep us safe on every ride.'],
+ [1,'road','Where do we walk on a road with no footpath?',['🚶','On the side, facing the traffic'],[['🛣️','In the middle'],['🏃','Behind a parked car']],'Walk on the side, hold a grown-up hand.'],
+ [1,'safe','You smell smoke at home.',['📣','Tell a grown-up fast'],[['🛏️','Hide under the bed'],['🔥','Go and look']],'Tell a grown-up and get out. Do not hide.'],
+ [1,'safe','The plug socket has little holes. What do we do?',['🙅','Never touch it'],[['✏️','Poke a pencil in'],['🔩','Put a key in']],'Only grown-ups touch plugs and sockets.'],
+ [1,'safe','It is Diwali. Someone lights a firecracker.',['👀','Watch from far away'],[['🤚','Hold it in your hand'],['🏃','Run close to it']],'Sparklers and crackers are for grown-ups. We stay back.'],
+ [1,'health','It is the monsoon. There is a muddy puddle.',['☂️','Walk around it'],[['🦟','Splash and drink it'],['🍬','Eat sweets in it']],'Dirty water can make us sick. Keep it away from our mouth.'],
+ [1,'money','Which of these is money?',['🪙','A coin'],[['🍪','A biscuit'],['🔘','A button']],'Coins and notes are money. We use them to buy things.'],
+ [1,'manners','You meet an elder at home.',['🙏','Say namaste'],[['📱','Look at your phone'],['🙈','Hide behind the door']],'A kind hello shows respect.'],
+ [1,'home','Your little brother wants to play.',['🧸','Share a toy'],[['🙅','Say no and hide it'],['🏃','Run away']],'Sharing makes games more fun.'],
+ [2,'earth','We have wet waste, like peel, and dry waste, like paper. What do we do?',['♻️','Keep them in different bins'],[['🗑️','Mix them together'],['🌳','Throw them outside']],'Sorting waste helps it turn into compost or be recycled.'],
+ [2,'earth','We are brushing our teeth.',['🚰','Turn the tap off while we brush'],[['💧','Let the tap run'],['🌊','Fill the sink and leave']],'Saving water helps everyone.'],
+ [2,'safe','You are lost in a busy market.',['👮','Stay still, ask a shop for help'],[['🏃','Walk away with a stranger'],['🙈','Hide in a corner']],'Stay where you are and ask a helper in uniform or a shop for help.'],
+ [2,'safe','What number do we call in an emergency in India?',['🚨','112'],[['📞','555'],['☎️','999']],'In India, 112 is the emergency number. Only grown-ups call it, unless it is a real emergency.'],
+ [2,'safe','A bee is buzzing near you.',['🧘','Stay calm and walk away slowly'],[['👋','Wave your arms wildly'],['🏃','Scream and run']],'Calm and slow is the safe way to go.'],
+ [2,'money','You have ₹10. A toy costs ₹6. What do you do?',['🐷','Buy it and keep ₹4'],[['🤷','Buy it and ask for more'],['🙅','Not buy anything ever']],'You can buy it, and ₹4 is left to save.'],
+ [2,'home','Your room is messy before dinner.',['🧹','Tidy up and put things back'],[['😴','Leave it for tomorrow'],['🎈','Add more toys']],'Tidy rooms are easier to play in.'],
+ [2,'kind','A friend does not get the answer right.',['🤝','Help gently and say, try again'],[['😂','Laugh'],['🙈','Ignore them']],'Gentle help makes friends feel brave.'],
+ [3,'money','A game costs ₹50. You have ₹30 saved. What is a good plan?',['🐷','Save a bit more each week'],[['😠','Take money from a bag'],['🤷','Ask a friend to pay for you']],'Saving a little each week gets you to the goal.'],
+ [3,'money','Which is a need, and which is a want?',['🍚','Food is a need'],[['🎮','A new game is a need'],['🍬','Candy is a need']],'Needs keep us alive and healthy. Wants are nice to have.'],
+ [3,'safe','Someone online asks where you live.',['🙅','Do not tell, ask a grown-up'],[['📍','Tell them the address'],['📸','Send a photo of the house']],'Never share where we live with people we do not know.'],
+ [3,'earth','The classroom lights are on and no one is there.',['💡','Switch them off'],[['🙈','Leave them on'],['🔌','Turn on every fan too']],'Saving power helps the planet.'],
+ [3,'kind','A new boy speaks a different language.',['👋','Smile and show him around'],[['🙈','Stay away'],['😝','Copy how he talks']],'Everyone feels welcome when we include them.'],
+ [3,'road','You cycle to the park with friends.',['⛑️','Wear a helmet'],[['🎒','Carry nothing'],['🎧','Wear headphones and not look']],'A helmet protects our head.']
+);
+/* ---- Ginny's road: spoken stop names ---- */
+Object.keys(WORLDS).forEach(w=>{SPECIAL['rd_'+w]='Next stop, '+WORLDS[w].name+'!';});
+Object.assign(SPECIAL,{road_done:'You walked the whole road! Pick any stop you like.',road_hi:'This is my road! Tap the glowing stop to go.'});
 
 /* ===== 01-core.js : helpers, local-only storage, profile model ===== */
 const $=s=>document.querySelector(s);
@@ -2329,6 +2417,7 @@ function viewParent(){
   <label class="lbl" for="wxSel">Weather decorations</label><select id="wxSel">${[['clouds','Soft clouds'],['off','None'],['petals','Falling petals'],['leaves','Drifting leaves'],['snow','Gentle snow'],['rain','Light rain']].map(([v,l])=>`<option value="${v}" ${(st.weather||'clouds')===v?'selected':''}>${l}</option>`).join('')}</select>
   <label class="lbl" for="festSel">Celebration decorations (dates change every year, so you choose)</label><select id="festSel">${[['auto','Automatic (gentle seasons)'],['off','None'],...Object.entries(FESTS).filter(([k])=>!['lights','spring','winter'].includes(k)).map(([k,f])=>[k,f.n])].map(([v,l])=>`<option value="${v}" ${(st.fest||'auto')===v?'selected':''}>${l}</option>`).join('')}</select>
   <label class="lbl" for="breakSel">Break reminder</label><select id="breakSel">${[[0,'Off'],[10,'Every 10 minutes'],[15,'Every 15 minutes'],[20,'Every 20 minutes']].map(([v,l])=>`<option value="${v}" ${st.breakMin===v?'selected':''}>${l}</option>`).join('')}</select>
+  ${installCard()}
   <div class="lbl">Players and data</div>
   ${DB.profiles.map(p=>`<div class="prm"><b>${p.avatar} ${esc(p.name)}</b> <label class="small">Age <select data-age="${p.id}" aria-label="Age for ${esc(p.name)}">${BANDS.map((b,i)=>`<option value="${i}" ${p.band===i?'selected':''}>${b}</option>`).join('')}</select></label><br><button class="btn" data-act="questAgain" data-id="${p.id}">Redo welcome quest</button><button class="btn danger" data-act="reset" data-id="${p.id}">${armed==='reset:'+p.id?'Tap again to confirm':'Reset progress'}</button><button class="btn danger" data-act="del" data-id="${p.id}">${armed==='del:'+p.id?'Tap again to confirm':'Remove player'}</button></div>`).join('')}
   <button class="btn danger" data-act="wipe">${armed==='wipe'?'Tap again to confirm':'Delete all data on this device'}</button>`;
@@ -3187,7 +3276,7 @@ function humNotes(s){const r=s.getBoundingClientRect();for(let i=0;i<3;i++){cons
 const SUBJ_NAME={math:['🔢','Numbers'],words:['🔤','Words and stories'],think:['🧩','Think and play'],heart:['💛','Feelings and life'],world:['🔭','Our world']};
 function worldBtn(p,W){return `<button class="world ${W.cls}" data-act="world" data-w="${W.id}"><span class="wem" aria-hidden="true">${W.emoji}</span><span class="wtx"><b>${W.name}</b><small>${W.tag}</small><small>${gemRow(Math.min(p.gems[W.id],GEMS),GEMS)} <span class="sr"> ${Math.min(p.gems[W.id],GEMS)} of ${GEMS} gems</span> · ${LV_NAME[p.skill[W.id]]}</small></span></button>`;}
 function hubTiles(p){
- const v=visWorlds(p),L=[['lib','📚','Stories'],['bed','🌙','Bedtime'],['studio','🎨','Studio'],['cave','🏠',"Ginny's home"]];
+ const v=visWorlds(p),L=[['road','🛤️','My road'],['lib','📚','Stories'],['bed','🌙','Bedtime'],['studio','🎨','Studio'],['cave','🏠',"Ginny's home"]];
  if(v.includes('phonics'))L.push(['phon','🔊','Phonics Path']);
  L.push(['track','🧮','Maths Track']);
  if(v.includes('explore')||p.journal.length)L.push(['journal','🔬','Journal']);
@@ -3198,7 +3287,7 @@ function viewMap(){
  const p=P(),v=visWorlds(p),order=['math','words','think','heart','world'],by={};
  v.forEach(w=>{(by[SUBJ[w]]=by[SUBJ[w]]||[]).push(w);});
  return `<section class="screen"><header class="bar"><button class="btn" data-act="home" aria-label="Switch player"><span class="av">${p.avatar}</span> ${esc(p.name)}</button><div class="card pill" role="img" aria-label="${totalGems(p)} Number Gems">💎 ${totalGems(p)}</div></header>
- <div class="gwrap">${gin('happy','md')}<div class="bubble left">${esc(GREET)}</div></div>${lanterns(p)}${festBanner()}${missionCard(p)}${reviewCard(p)}${p.band>=2?factCard(p):''}
+ <div class="gwrap">${gin('happy','md')}<div class="bubble left">${esc(GREET)}</div></div>${lanterns(p)}${festBanner()}${roadStrip(p)}${missionCard(p)}${reviewCard(p)}${p.band>=2?factCard(p):''}
  ${order.filter(k=>by[k]).map(k=>`<h3 class="grp-h">${SUBJ_NAME[k][0]} ${SUBJ_NAME[k][1]}</h3><div class="worlds">${by[k].map(w=>worldBtn(p,WORLDS[w])).join('')}</div>`).join('')}
  ${friendPeekHTML(p)}${hubTiles(p)}<div class="row"><button class="btn ghost" data-act="grownups">👪 Grown-ups</button></div></section>`;
 }
@@ -3208,7 +3297,7 @@ function themeOf(){
  if(screen==='play'||screen==='end')return R.w;if(screen==='story')return ST.w||'home';if(screen==='calm'||screen==='sleep')return 'night';
  if(screen==='book')return BK.bed?'night':'book';if(screen==='bed')return 'night';if(screen==='lib')return 'book';if(screen==='studio')return 'studio';
  if(screen==='cave'||screen==='album')return 'house';
- if(['map','stickers','songs','path','phon','journal','track','cert',...CORNER].includes(screen))return 'map';
+ if(['map','road','stickers','songs','path','phon','journal','track','cert',...CORNER].includes(screen))return 'map';
  if(['parent','gate','newProfile'].includes(screen))return 'plain';return 'home';
 }
 function musicFor(){
@@ -3217,7 +3306,7 @@ function musicFor(){
  if(screen==='studio')return 'studio';if(screen==='cave'||screen==='album')return 'house';return 'home';
 }
 function afterRender3(){
- afterPolish();afterStudio();afterHouse();afterEvo();
+ afterPolish();afterRoad();afterStudio();afterHouse();afterEvo();
  if(screen==='book'&&BK.stage==='read'&&(BK.mode==='listen'||BK.bed))later(()=>bookRead(),550);
  if(screen==='sleep')afterSleep();
  if(screen==='play'){R.qt=R.qt||Date.now();}
@@ -3333,7 +3422,7 @@ function reactTo(el){
  const g=$('#gin');if(!g)return;g.classList.toggle('pt-l',cx<window.innerWidth/2);setG('point',900);
 }
 /* ---- living backgrounds: hills drift, a sun or moon follows the clock, weather is a gentle choice ---- */
-const FX_FULL=['home','map','cave','album','lib','phon','journal','track','songs','stickers','path','corner','cert'];
+const FX_FULL=['home','map','cave','album','lib','phon','journal','track','songs','stickers','path','road','corner','cert'];
 const FX_LIGHT=['play','end','story','book','studio','hatch'];
 let lastWx=null;
 function ensureFx(){
@@ -3342,6 +3431,7 @@ function ensureFx(){
  d.innerHTML='<div class="sunmoon"></div><div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="cloud c3">☁️</div><div class="hills h3"></div><div class="hills h2"></div><div class="hills h1"></div><div id="wx"></div>';
  document.body.insertBefore(d,$('#app'));
  const t=document.createElement('div');t.id='tod';t.setAttribute('aria-hidden','true');document.body.insertBefore(t,$('#app'));
+ const f=document.createElement('div');f.setAttribute('aria-hidden','true');f.style.cssText='position:absolute;width:0;height:0;overflow:hidden';f.innerHTML='<svg width="0" height="0"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>';document.body.insertBefore(f,$('#app'));
 }
 const todOf=h=>h>=5&&h<8?'morning':h>=8&&h<17?'day':h>=17&&h<19.5?'evening':'night';
 function updateTod(){
@@ -3356,8 +3446,10 @@ function setWeather(){
  if(lastWx===w)return;lastWx=w;const box=$('#wx');if(!box)return;
  const e=WXE[w];box.innerHTML=e?Array.from({length:w==='rain'?22:14},(_,i)=>`<span style="--x:${(i*137)%97}%;--d:${(w==='rain'?1.4:7)+(i*1.7)%5}s;--dl:${-(i*0.9)}s">${e[i%e.length]}</span>`).join(''):'';
 }
+let lastScr=null;
 function afterPolish(){
  updateTod();setWeather();
+ if(lastScr!==screen){lastScr=screen;const s=document.querySelector('#app>.screen');if(s&&!noMotion()){s.classList.add('enter');setTimeout(()=>s.classList.remove('enter'),450);}}
  document.body.dataset.fx=FX_FULL.includes(screen)?'full':(FX_LIGHT.includes(screen)&&!(screen==='book'&&BK.bed))?'light':'off';
  if(screen==='play'||screen==='map'){const l=document.querySelector('.bigletter,.phbig,.bigdigits span:first-child');if(l&&screen==='play')setTimeout(()=>persPlay(l),500);}
  if(screen==='hatch'){const eg=$('.egg');if(eg)eg.classList.add('hint');}
@@ -3368,12 +3460,100 @@ setInterval(()=>{if(screen==='play'&&R&&R.patient){const g=document.querySelecto
 /* ---- actions ---- */
 function act4(a,el,d){
  switch(a){
+  case 'road':go('road');return true;
+  case 'doInstall':doInstall();return true;
+  case 'swUpdate':swUpdate();return true;
   case 'fpeek':{const f=friendOf(d.id);if(!f)return true;sfx('giggle');say(SPECIAL['fr_'+f.id+'_tap'],'fr_'+f.id+'_tap');const sv=el.querySelector('svg');if(sv){sv.classList.remove('hoppy');void sv.getBoundingClientRect();sv.classList.add('hoppy');}return true;}
   case 'songw':{const k=d.k;go('songs');later(()=>{const c=document.getElementById('sg_'+k);if(c)c.scrollIntoView({block:'center'});singNow(k);},450);return true;}
  }
  return false;
 }
 document.addEventListener('change',e=>{if(e.target.id==='wxSel'){DB.settings.weather=e.target.value;save();lastWx=null;setWeather();}});
+
+/* ===== 15-road.js : Ginny's Road, a visible learning path the child can see and follow ===== */
+const ROAD_DONE=3;               /* gems in a world that make a stop "done" */
+const ROAD_SUBJ=['math','words','heart','think','world'];
+let ROAD_SPOKEN={};
+function roadOrder(p){
+ const vis=visWorlds(p),by={};
+ vis.forEach(w=>{(by[SUBJ[w]||'world']=by[SUBJ[w]||'world']||[]).push(w);});
+ Object.values(by).forEach(l=>l.sort((a,b)=>(MINBAND[a]||0)-(MINBAND[b]||0)||vis.indexOf(a)-vis.indexOf(b)));
+ const out=[];let more=true;
+ for(let i=0;more;i++){more=false;ROAD_SUBJ.forEach(s=>{if(by[s]&&by[s][i]){out.push(by[s][i]);more=true;}});}
+ return out;
+}
+function roadStops(p){
+ const ws=roadOrder(p);let now=ws.findIndex(w=>(p.gems[w]||0)<ROAD_DONE);
+ return {now,stops:ws.map((w,i)=>({w,i,g:Math.min(p.gems[w]||0,ROAD_DONE),st:now<0||i<now?'done':i===now?'now':'next'}))};
+}
+const roadGem=(g)=>Array.from({length:ROAD_DONE},(_,i)=>`<i class="${i<g?'on':''}">💎</i>`).join('');
+function roadStop(s,big){
+ const W=WORLDS[s.w];
+ return `<button class="stop ${s.st} ${W.cls}${big?' big':''}" data-act="world" data-w="${s.w}" aria-label="${W.name}${s.st==='now'?', next stop':s.st==='done'?', done':''}">
+  <span class="sico" aria-hidden="true">${W.emoji}</span><b>${esc(W.name)}</b><small aria-hidden="true">${s.st==='done'?'⭐':roadGem(s.g)}</small>${s.st==='now'?'<span class="go" aria-hidden="true">GO!</span>':''}</button>`;
+}
+function roadGinny(p,idx){
+ const arrive=(p.roadAt!=null&&p.roadAt<idx&&!noMotion())?' arrive':'';
+ return `<span class="rg${arrive}" aria-hidden="true">${ginny('happy',{costume:''})}</span>`;
+}
+function roadStrip(p){
+ const R2=roadStops(p);if(!R2.stops.length)return '';
+ const n=R2.now<0?R2.stops.length-1:R2.now,from=Math.max(0,n-1),win=R2.stops.slice(from,from+4);
+ const left=R2.stops.length-(n+1);
+ return `<div class="card roadstrip" aria-label="Ginny's road"><div class="rhead"><b>🛤️ Ginny's road</b><button class="btn small" data-act="road">See all</button></div>
+ <div class="rtrack">${win.map(s=>`<div class="rcell ${s.st}">${s.st==='now'?roadGinny(p,s.i):''}${roadStop(s)}</div>`).join('')}</div>
+ <div class="rbar" role="img" aria-label="${n} of ${R2.stops.length} stops"><i style="width:${Math.round(100*(R2.now<0?R2.stops.length:R2.now)/R2.stops.length)}%"></i></div>
+ <p class="small">${R2.now<0?'You walked the whole road! Pick any stop.':left>0?left+' more stop'+(left>1?'s':'')+' on the road':'The last stop!'}</p></div>`;
+}
+function viewRoad(){
+ const p=P(),R2=roadStops(p),n=R2.stops.length,H=n*128+90;
+ const pts=R2.stops.map((s,i)=>[i%2?72:28,60+i*128]);
+ const d=pts.map((q,i)=>i?`C ${pts[i-1][0]} ${q[1]-64}, ${q[0]} ${q[1]-64}, ${q[0]} ${q[1]}`:`M ${q[0]} ${q[1]}`).join(' ');
+ return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Ginny's road</h2></header>
+ <div class="card pill pathsum">${R2.now<0?'🏆 You walked the whole road!':'📍 Stop '+(R2.now+1)+' of '+n}</div>
+ <div class="roadmap" id="roadmap" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" class="rpath"/><path d="${d}" class="rdash"/></svg>
+ ${R2.stops.map((s,i)=>`<div class="rpos ${s.st}" style="left:${pts[i][0]}%;top:${pts[i][1]}px">${s.st==='now'?roadGinny(p,i):''}${roadStop(s,true)}${(i+1)%5===0&&i<n-1?'<span class="rsign" aria-hidden="true">🏮</span>':''}</div>`).join('')}
+ <div class="rpos end" style="left:50%;top:${60+n*128}px"><span class="rtrophy" aria-hidden="true">🏆</span></div></div>
+ <p class="small" style="text-align:center">Walk the road one stop at a time. No hurry!</p></section>`;
+}
+Object.assign(V3,{road:viewRoad});
+function afterRoad(){
+ const p=P();if(!p||(screen!=='map'&&screen!=='road'))return;
+ const R2=roadStops(p),n=R2.now<0?R2.stops.length-1:R2.now;
+ if(screen==='road'){const el=document.querySelector('.rpos.now');if(el&&el.scrollIntoView)setTimeout(()=>el.scrollIntoView({block:'center',behavior:noMotion()?'auto':'smooth'}),80);}
+ if(R2.stops.length&&p.roadAt!==n){const adv=p.roadAt!=null&&p.roadAt<n;p.roadAt=n;save();if(adv&&screen==='map'){later(()=>{bigCheer(2);sfx('win');},500);}}
+ const cur=R2.stops[n];
+ if(cur&&R2.now>=0&&!ROAD_SPOKEN[cur.w]&&screen==='map'){ROAD_SPOKEN[cur.w]=1;const g=gen;later(()=>{if(screen==='map')say(SPECIAL['rd_'+cur.w],'rd_'+cur.w);},900);}
+}
+
+/* ===== 16-install.js : offline pack and install. Only the web version (with a manifest) installs; the preview inside Claude does not. ===== */
+let deferredInstall=null,SW_STATE='none',SW_REG=null;
+const IS_PWA=!!document.querySelector('link[rel=manifest]');
+const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){return false;}};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(screen==='parent')render();});
+window.addEventListener('appinstalled',()=>{deferredInstall=null;if(screen==='parent')render();});
+if(IS_PWA&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+ try{navigator.serviceWorker.register('sw.js').then(r=>{
+  SW_REG=r;SW_STATE=navigator.serviceWorker.controller?'ready':'caching';
+  r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'){SW_STATE=navigator.serviceWorker.controller?'update':'ready';if(screen==='parent')render();}});});
+  navigator.serviceWorker.ready.then(()=>{if(SW_STATE==='caching'){SW_STATE='ready';if(screen==='parent')render();}});
+ }).catch(()=>{SW_STATE='failed';});}catch(e){SW_STATE='failed';}
+}
+function doInstall(){if(!deferredInstall)return;deferredInstall.prompt();deferredInstall.userChoice.then(()=>{deferredInstall=null;render();}).catch(()=>{});}
+function swUpdate(){try{if(SW_REG&&SW_REG.waiting){navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());SW_REG.waiting.postMessage('skip');return;}}catch(e){}location.reload();}
+function installCard(){
+ const ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ let st,how='';
+ if(!IS_PWA){st='📱 This is the preview inside Claude. To use Gintora offline, open the Gintora web page on your device and install it from there.';}
+ else if(isStandalone()){st='✅ Installed on this device. It works with no internet.';}
+ else{
+  st=SW_STATE==='ready'||SW_STATE==='update'?'✅ Saved for offline use on this device.':SW_STATE==='caching'?'⏳ Saving for offline use…':SW_STATE==='failed'?'⚠️ Offline saving is not available in this browser.':'⏳ Preparing offline copy…';
+  how=deferredInstall?'<button class="btn primary" data-act="doInstall">📲 Install Gintora</button>':
+   ios?'<p class="small">On iPhone or iPad: tap the Share button, then <b>Add to Home Screen</b>.</p>':'<p class="small">In Chrome or Edge: open the menu (⋮), then <b>Install app</b> or <b>Add to Home screen</b>.</p>';
+ }
+ return `<div class="lbl">Offline and install</div><div class="card instc"><p>${st}</p>${how}${SW_STATE==='update'?'<button class="btn" data-act="swUpdate">🔄 Update ready: restart Gintora</button>':''}
+ <p class="small">Gintora saves only its own files on this device. Nothing is sent anywhere. Your child's progress stays here too.</p></div>`;
+}
 
 /* ===== 06-flow.js : render, game flow, events ===== */
 let GI=0;
@@ -3661,7 +3841,7 @@ document.addEventListener('change',e=>{if(e.target.id==='voiceSel'){DB.settings.
  if(e.target.id==='festSel'){DB.settings.fest=e.target.value;save();render();return;}
  if(e.target.id==='breakSel'){DB.settings.breakMin=+e.target.value;save();}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gate-in'){const b=document.querySelector('[data-act=gateGo]');if(b)b.click();}});
-if(location.hash==='#qa'){window.__txt=()=>({PRAISE,RETRY,STEMS,SPECIAL,SONGS,FRIENDS});window.__qa=()=>({q:R&&R.q,screen});window.__mk=(w,L,b)=>makeQ(w,L,b);window.__start=b=>START[b];window.__clip=v=>{CLIP_PACK=!!v;};window.__say=(t,id)=>say(t,id);window.__audio=()=>curAudio?{paused:curAudio.paused,t:curAudio.currentTime}:null;window.__R=()=>R;window.__go=(s)=>go(s);window.__db=()=>DB;window.__save=()=>save();window.__mk2=(w,L,b)=>makeQ(w,L,b);window.__chk=(q,wrong)=>{R=R||{hidden:false,peeks:0,basket:new Set()};return{prompt:promptOf(q),parts:partsOf(q),scene:sceneHTML(q),ans:answersHTML(q),diag:diagnose(q,wrong),hint:null};};window.__quest=()=>startQuest();window.__ans=()=>{const a=document.querySelector('.ans-btn[data-v="'+R.q.ans+'"]');if(a)a.click();else onAnswer(String(R.q.ans),{disabled:0,classList:{add(){}}});};window.__fix=p=>fixProfile(p);window.__learn=()=>({sr:P().sr,mast:P().mast,pg:P().pg});window.__vis=(b)=>{const p={band:b,gems:Object.fromEntries(WIDS.map(w=>[w,0])),stars:Object.fromEntries(WIDS.map(w=>[w,0]))};const o=DB.settings.allWorlds;DB.settings.allWorlds=false;const v=visWorlds(p);DB.settings.allWorlds=o;return v;};}
+if(location.hash==='#qa'){window.__lh=()=>LH;window.__txt=()=>({PRAISE,RETRY,STEMS,SPECIAL,SONGS,FRIENDS});window.__qa=()=>({q:R&&R.q,screen});window.__mk=(w,L,b)=>makeQ(w,L,b);window.__start=b=>START[b];window.__clip=v=>{CLIP_PACK=!!v;};window.__say=(t,id)=>say(t,id);window.__audio=()=>curAudio?{paused:curAudio.paused,t:curAudio.currentTime}:null;window.__R=()=>R;window.__go=(s)=>go(s);window.__db=()=>DB;window.__save=()=>save();window.__mk2=(w,L,b)=>makeQ(w,L,b);window.__chk=(q,wrong)=>{R=R||{hidden:false,peeks:0,basket:new Set()};return{prompt:promptOf(q),parts:partsOf(q),scene:sceneHTML(q),ans:answersHTML(q),diag:diagnose(q,wrong),hint:null};};window.__quest=()=>startQuest();window.__ans=()=>{const a=document.querySelector('.ans-btn[data-v="'+R.q.ans+'"]');if(a)a.click();else onAnswer(String(R.q.ans),{disabled:0,classList:{add(){}}});};window.__fix=p=>fixProfile(p);window.__learn=()=>({sr:P().sr,mast:P().mast,pg:P().pg});window.__vis=(b)=>{const p={band:b,gems:Object.fromEntries(WIDS.map(w=>[w,0])),stars:Object.fromEntries(WIDS.map(w=>[w,0]))};const o=DB.settings.allWorlds;DB.settings.allWorlds=false;const v=visWorlds(p);DB.settings.allWorlds=o;return v;};}
 render();
 
 })();

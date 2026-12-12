@@ -1,0 +1,17 @@
+{
+  "name": "Gintora: Kids World",
+  "short_name": "Gintora",
+  "description": "Learn with a baby dragon. A calm, ad-free, offline learning game for ages 3 to 8.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7e8",
+  "theme_color": "#8fe0cc",
+  "categories": ["education", "kids"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

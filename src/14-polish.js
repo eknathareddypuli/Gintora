@@ -57,7 +57,7 @@ function reactTo(el){
  const g=$('#gin');if(!g)return;g.classList.toggle('pt-l',cx<window.innerWidth/2);setG('point',900);
 }
 /* ---- living backgrounds: hills drift, a sun or moon follows the clock, weather is a gentle choice ---- */
-const FX_FULL=['home','map','cave','album','lib','phon','journal','track','songs','stickers','path','corner','cert'];
+const FX_FULL=['home','map','cave','album','lib','phon','journal','track','songs','stickers','path','road','corner','cert'];
 const FX_LIGHT=['play','end','story','book','studio','hatch'];
 let lastWx=null;
 function ensureFx(){
@@ -66,6 +66,7 @@ function ensureFx(){
  d.innerHTML='<div class="sunmoon"></div><div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="cloud c3">☁️</div><div class="hills h3"></div><div class="hills h2"></div><div class="hills h1"></div><div id="wx"></div>';
  document.body.insertBefore(d,$('#app'));
  const t=document.createElement('div');t.id='tod';t.setAttribute('aria-hidden','true');document.body.insertBefore(t,$('#app'));
+ const f=document.createElement('div');f.setAttribute('aria-hidden','true');f.style.cssText='position:absolute;width:0;height:0;overflow:hidden';f.innerHTML='<svg width="0" height="0"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>';document.body.insertBefore(f,$('#app'));
 }
 const todOf=h=>h>=5&&h<8?'morning':h>=8&&h<17?'day':h>=17&&h<19.5?'evening':'night';
 function updateTod(){
@@ -80,8 +81,10 @@ function setWeather(){
  if(lastWx===w)return;lastWx=w;const box=$('#wx');if(!box)return;
  const e=WXE[w];box.innerHTML=e?Array.from({length:w==='rain'?22:14},(_,i)=>`<span style="--x:${(i*137)%97}%;--d:${(w==='rain'?1.4:7)+(i*1.7)%5}s;--dl:${-(i*0.9)}s">${e[i%e.length]}</span>`).join(''):'';
 }
+let lastScr=null;
 function afterPolish(){
  updateTod();setWeather();
+ if(lastScr!==screen){lastScr=screen;const s=document.querySelector('#app>.screen');if(s&&!noMotion()){s.classList.add('enter');setTimeout(()=>s.classList.remove('enter'),450);}}
  document.body.dataset.fx=FX_FULL.includes(screen)?'full':(FX_LIGHT.includes(screen)&&!(screen==='book'&&BK.bed))?'light':'off';
  if(screen==='play'||screen==='map'){const l=document.querySelector('.bigletter,.phbig,.bigdigits span:first-child');if(l&&screen==='play')setTimeout(()=>persPlay(l),500);}
  if(screen==='hatch'){const eg=$('.egg');if(eg)eg.classList.add('hint');}
@@ -92,6 +95,9 @@ setInterval(()=>{if(screen==='play'&&R&&R.patient){const g=document.querySelecto
 /* ---- actions ---- */
 function act4(a,el,d){
  switch(a){
+  case 'road':go('road');return true;
+  case 'doInstall':doInstall();return true;
+  case 'swUpdate':swUpdate();return true;
   case 'fpeek':{const f=friendOf(d.id);if(!f)return true;sfx('giggle');say(SPECIAL['fr_'+f.id+'_tap'],'fr_'+f.id+'_tap');const sv=el.querySelector('svg');if(sv){sv.classList.remove('hoppy');void sv.getBoundingClientRect();sv.classList.add('hoppy');}return true;}
   case 'songw':{const k=d.k;go('songs');later(()=>{const c=document.getElementById('sg_'+k);if(c)c.scrollIntoView({block:'center'});singNow(k);},450);return true;}
  }

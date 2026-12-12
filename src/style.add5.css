@@ -1,0 +1,48 @@
+/* ===== style.add5.css : Ginny's road, install card, screen transitions, idle life, reward moments ===== */
+/* road strip on the map */
+.roadstrip{padding:12px 10px 10px}.rhead{display:flex;justify-content:space-between;align-items:center;margin:0 4px 6px}.rhead .btn.small{padding:6px 12px;font-size:.9rem;min-height:0}
+.rtrack{display:flex;gap:6px;align-items:flex-end;position:relative;padding-top:56px}
+.rtrack:before{content:"";position:absolute;left:8%;right:8%;bottom:44px;border-top:6px dashed rgba(120,100,70,.35);border-radius:6px}
+.rcell{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;position:relative}
+.stop{font:inherit;color:var(--ink);cursor:pointer;border:0;border-radius:22px;background:var(--card,#fff);box-shadow:0 4px 0 rgba(0,0,0,.12);padding:8px 4px 6px;width:100%;min-height:92px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;transition:transform .14s var(--spring)}
+.stop .sico{font-size:1.9rem;line-height:1}.stop b{font-size:.78rem;line-height:1.1;text-align:center;overflow-wrap:anywhere}.stop small{font-size:.7rem;letter-spacing:1px}
+.stop small i{font-style:normal;opacity:.3;filter:grayscale(1)}.stop small i.on{opacity:1;filter:none}
+.stop.done{opacity:.9}.stop.next{opacity:.8;transform:scale(.94)}
+.stop.now{outline:4px solid #ffd36b;box-shadow:0 0 0 6px rgba(255,211,107,.35),0 6px 0 rgba(0,0,0,.14);animation:stopPulse 2s ease-in-out infinite}
+@keyframes stopPulse{50%{transform:scale(1.06)}}
+.stop .go{position:absolute;top:-12px;right:-6px;background:#ff7b5c;color:#fff;font-weight:900;font-size:.72rem;padding:3px 8px;border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.stop:active{transform:scale(.94,.9)}
+.rg{position:absolute;top:-62px;left:50%;width:62px;margin-left:-31px;pointer-events:none;z-index:2;animation:rgBob 2.6s ease-in-out infinite}
+.rg svg{width:100%;height:auto;display:block}
+@keyframes rgBob{50%{transform:translateY(-5px)}}
+.rg.arrive{animation:rgArrive 1.5s var(--ease-out) both,rgBob 2.6s ease-in-out 1.5s infinite}
+@keyframes rgArrive{0%{transform:translateX(-90px) scale(.9);opacity:0}25%{opacity:1}55%{transform:translateX(0) translateY(-26px) rotate(0)}70%{transform:translateY(-34px) rotate(360deg)}85%{transform:translateY(0) scale(1.1,.88)}100%{transform:none}}
+.rbar{height:10px;border-radius:8px;background:rgba(0,0,0,.08);margin:8px 6px 4px;overflow:hidden}.rbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd36b,#ff9f6b);border-radius:8px;transition:width 1s var(--ease-out)}
+/* full road */
+.roadmap{position:relative;width:100%;max-width:420px;margin:0 auto}
+.roadmap>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rpath{fill:none;stroke:#e9cfa0;stroke-width:44;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rdash{fill:none;stroke:#fff8e6;stroke-width:4;stroke-dasharray:14 14;stroke-linecap:round;vector-effect:non-scaling-stroke;animation:rdashmove 5s linear infinite}
+@keyframes rdashmove{to{stroke-dashoffset:-84}}
+.rpos{position:absolute;transform:translate(-50%,-50%);width:112px}.rpos.end{width:auto}
+.rpos .stop.big{min-height:104px}.rpos .rg{top:-64px}.rpos .stop.next,.rpos .stop.done{opacity:1;background:#fff}
+.rsign{position:absolute;right:-30px;top:-14px;font-size:1.6rem;animation:rgBob 3s ease-in-out infinite}
+.rtrophy{font-size:3rem;display:block;animation:rgBob 2.4s ease-in-out infinite}
+/* install card */
+.instc p{margin:6px 0}
+/* screen transitions: only when the screen changes, not on every tap */
+.screen.enter{animation:scrIn .38s var(--ease-out) both}
+@keyframes scrIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+/* idle life on the map: world icons breathe, staggered */
+.world .wem{display:inline-block;animation:wbob 4.2s ease-in-out infinite}
+.worlds .world:nth-child(2n) .wem{animation-delay:-1.1s}.worlds .world:nth-child(3n) .wem{animation-delay:-2.3s}.worlds .world:nth-child(5n) .wem{animation-delay:-3.2s}
+@keyframes wbob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.04,.98)}}
+.hubt span{display:inline-block;transition:transform .2s var(--spring)}.hubt:active span{transform:scale(1.25) rotate(-8deg)}
+/* hand-drawn wobble on friends, only a few elements so it stays cheap */
+.fr{filter:url(#wob)}
+/* gems pop when they appear */
+.gems i.on{animation:gpop .5s var(--spring) both}@keyframes gpop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+/* calm mode and reduced motion switch it all off */
+body.calm .world .wem,body.calm .stop.now,body.calm .rg,body.calm .rdash,body.calm .rsign,body.calm .rtrophy,body.calm .screen.enter,body.calm .gems i.on{animation:none!important}
+@media (prefers-reduced-motion:reduce){.world .wem,.stop.now,.rg,.rdash,.rsign,.rtrophy,.screen.enter,.gems i.on{animation:none!important}}
+@media (max-width:360px){.stop b{font-size:.7rem}.rg{width:52px;margin-left:-26px}}

@@ -19,3 +19,10 @@ Learn with a baby dragon. A calm learning world for ages 3 to 8: maths, phonics,
 - `tests/` – Playwright checks (`run12` question validation, `run13` full flow per age, `run19`/`run20` new features, `run21` landing page)
 
 Nothing is purchasable in this prototype. Never commit secrets.
+
+
+## Install and offline
+Build the web version with `PWA=1 python3 src/build.py` (set `OUT`). Serve the repo root over HTTPS. See `docs/install-and-offline.md`.
+
+## Ginny's road
+The map shows Ginny's road: one glowing next stop, a short strip on the map and a full winding road under My road. Stops finish at 3 gems.

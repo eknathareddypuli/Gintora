@@ -47,3 +47,41 @@ function melodyFor(S){
  return S.lines.map((l,li)=>{const n=l.split(' ').length,sh=shape[li%4],last=li===S.lines.length-1;
   return Array.from({length:n},(_,i)=>last&&i===n-1?0:PENT[Math.min(PENT.length-1,sh[Math.floor(i*sh.length/n)]+(li>=4?1:0))]);});
 }
+
+/* ===== Helpers' Town, more life skills: everyday India and home, all original, gentle, no scary pictures ===== */
+Object.assign(LHT,{home:{e:'🏡',n:'Helping at home'},earth:{e:'🌍',n:'Caring for Earth'},road:{e:'🚦',n:'Road safety'}});
+LH.push(
+ [0,'home','Mum is laying the table for lunch.',['🍽️','Help put the plates'],[['📱','Keep watching a screen'],['🛏️','Go back to bed']],'Small jobs at home make everyone smile.'],
+ [0,'home','Your shoes are by the door. Where do they go?',['👟','On the shoe rack'],[['🛏️','On the bed'],['🍚','On the table']],'Putting things in their place keeps home tidy.'],
+ [0,'earth','There is an empty paper cup.',['🗑️','Put it in the bin'],[['🌳','Drop it on the grass'],['🛝','Leave it on the slide']],'Bins keep our parks and streets clean.'],
+ [0,'road','The traffic light is red.',['✋','Stop and wait'],[['🏃','Run across'],['🚲','Ride on']],'Red means stop. We wait for green.'],
+ [0,'health','You feel a sneeze coming.',['💪','Sneeze into your elbow'],[['🤲','Sneeze on a friend'],['🙊','Sneeze into the food']],'An elbow catches the germs.'],
+ [0,'manners','Granny gives you a gift.',['🙏','Say thank you'],[['🙈','Look away'],['😠','Say nothing and grab']],'Thank you makes people feel happy.'],
+ [0,'earth','The tap is dripping.',['🚰','Turn it off tight'],[['💧','Leave it running'],['🙈','Walk away']],'Water is precious. Every drop counts.'],
+ [1,'road','You sit in a car or an auto. What keeps you safe?',['🪢','Wear the seat belt'],[['🧍','Stand up inside'],['🤸','Climb on the seat']],'Seat belts keep us safe on every ride.'],
+ [1,'road','Where do we walk on a road with no footpath?',['🚶','On the side, facing the traffic'],[['🛣️','In the middle'],['🏃','Behind a parked car']],'Walk on the side, hold a grown-up hand.'],
+ [1,'safe','You smell smoke at home.',['📣','Tell a grown-up fast'],[['🛏️','Hide under the bed'],['🔥','Go and look']],'Tell a grown-up and get out. Do not hide.'],
+ [1,'safe','The plug socket has little holes. What do we do?',['🙅','Never touch it'],[['✏️','Poke a pencil in'],['🔩','Put a key in']],'Only grown-ups touch plugs and sockets.'],
+ [1,'safe','It is Diwali. Someone lights a firecracker.',['👀','Watch from far away'],[['🤚','Hold it in your hand'],['🏃','Run close to it']],'Sparklers and crackers are for grown-ups. We stay back.'],
+ [1,'health','It is the monsoon. There is a muddy puddle.',['☂️','Walk around it'],[['🦟','Splash and drink it'],['🍬','Eat sweets in it']],'Dirty water can make us sick. Keep it away from our mouth.'],
+ [1,'money','Which of these is money?',['🪙','A coin'],[['🍪','A biscuit'],['🔘','A button']],'Coins and notes are money. We use them to buy things.'],
+ [1,'manners','You meet an elder at home.',['🙏','Say namaste'],[['📱','Look at your phone'],['🙈','Hide behind the door']],'A kind hello shows respect.'],
+ [1,'home','Your little brother wants to play.',['🧸','Share a toy'],[['🙅','Say no and hide it'],['🏃','Run away']],'Sharing makes games more fun.'],
+ [2,'earth','We have wet waste, like peel, and dry waste, like paper. What do we do?',['♻️','Keep them in different bins'],[['🗑️','Mix them together'],['🌳','Throw them outside']],'Sorting waste helps it turn into compost or be recycled.'],
+ [2,'earth','We are brushing our teeth.',['🚰','Turn the tap off while we brush'],[['💧','Let the tap run'],['🌊','Fill the sink and leave']],'Saving water helps everyone.'],
+ [2,'safe','You are lost in a busy market.',['👮','Stay still, ask a shop for help'],[['🏃','Walk away with a stranger'],['🙈','Hide in a corner']],'Stay where you are and ask a helper in uniform or a shop for help.'],
+ [2,'safe','What number do we call in an emergency in India?',['🚨','112'],[['📞','555'],['☎️','999']],'In India, 112 is the emergency number. Only grown-ups call it, unless it is a real emergency.'],
+ [2,'safe','A bee is buzzing near you.',['🧘','Stay calm and walk away slowly'],[['👋','Wave your arms wildly'],['🏃','Scream and run']],'Calm and slow is the safe way to go.'],
+ [2,'money','You have ₹10. A toy costs ₹6. What do you do?',['🐷','Buy it and keep ₹4'],[['🤷','Buy it and ask for more'],['🙅','Not buy anything ever']],'You can buy it, and ₹4 is left to save.'],
+ [2,'home','Your room is messy before dinner.',['🧹','Tidy up and put things back'],[['😴','Leave it for tomorrow'],['🎈','Add more toys']],'Tidy rooms are easier to play in.'],
+ [2,'kind','A friend does not get the answer right.',['🤝','Help gently and say, try again'],[['😂','Laugh'],['🙈','Ignore them']],'Gentle help makes friends feel brave.'],
+ [3,'money','A game costs ₹50. You have ₹30 saved. What is a good plan?',['🐷','Save a bit more each week'],[['😠','Take money from a bag'],['🤷','Ask a friend to pay for you']],'Saving a little each week gets you to the goal.'],
+ [3,'money','Which is a need, and which is a want?',['🍚','Food is a need'],[['🎮','A new game is a need'],['🍬','Candy is a need']],'Needs keep us alive and healthy. Wants are nice to have.'],
+ [3,'safe','Someone online asks where you live.',['🙅','Do not tell, ask a grown-up'],[['📍','Tell them the address'],['📸','Send a photo of the house']],'Never share where we live with people we do not know.'],
+ [3,'earth','The classroom lights are on and no one is there.',['💡','Switch them off'],[['🙈','Leave them on'],['🔌','Turn on every fan too']],'Saving power helps the planet.'],
+ [3,'kind','A new boy speaks a different language.',['👋','Smile and show him around'],[['🙈','Stay away'],['😝','Copy how he talks']],'Everyone feels welcome when we include them.'],
+ [3,'road','You cycle to the park with friends.',['⛑️','Wear a helmet'],[['🎒','Carry nothing'],['🎧','Wear headphones and not look']],'A helmet protects our head.']
+);
+/* ---- Ginny's road: spoken stop names ---- */
+Object.keys(WORLDS).forEach(w=>{SPECIAL['rd_'+w]='Next stop, '+WORLDS[w].name+'!';});
+Object.assign(SPECIAL,{road_done:'You walked the whole road! Pick any stop you like.',road_hi:'This is my road! Tap the glowing stop to go.'});
