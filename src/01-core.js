@@ -23,6 +23,8 @@ function extraProfile(p){
  p.sr=p.sr||{};p.mast=p.mast||{};p.pg=p.pg||{};p.books=p.books||{};p.journal=p.journal||[];p.certs=p.certs||{};
  p.house=p.house||{room:'cave',items:[]};if(!p.house.items)p.house.items=[];p.dragon=p.dragon||null;if(p.stage==null)p.stage=0;if(p.revDone==null)p.revDone='';
  if(p.bedtime==null)p.bedtime=false;
+ if(!p.tc){p.tc={};try{Object.keys(p.stats||{}).forEach(w=>{if(p.stats[w]&&p.stats[w].a>0)p.tc[w]=1;});}catch(e){}}
+ p.help=p.help||{n:0,ok:0};p.arcDone=p.arcDone||{};p.arcSaid=p.arcSaid||{};
 }
 function fixProfile(p){
  if(p.bv!==2){p.band=[0,1,3,4][p.band]!=null?[0,1,3,4][p.band]:1;p.bv=2;}

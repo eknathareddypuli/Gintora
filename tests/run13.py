@@ -25,9 +25,9 @@ def play_questions(pg,n,label):
         pg.wait_for_selector('#scene',timeout=8000); pg.wait_for_timeout(200)
         q=pg.evaluate("window.__qa().q"); seen.append(q['type'])
         if i==0: pg.screenshot(path=f'/home/claude/shots/v5_{label}.png')
-        answer(pg,q)
-        pg.wait_for_function("()=>{const m=document.querySelector('#msg');return m&&m.textContent.includes('🎉')}",timeout=8000)
-        settle(pg)
+        i0=pg.evaluate('window.__R().i'); answer(pg,q)
+        pg.wait_for_function("i0=>{const r=window.__R();return !r||r.i!==i0||!document.querySelector('#scene')}",arg=i0,timeout=12000)
+        pg.wait_for_timeout(300)
     return seen
 with sync_playwright() as p:
     br=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
@@ -45,13 +45,13 @@ with sync_playwright() as p:
     pg.click('[data-act=hatchGo]'); pg.wait_for_selector('[data-act=storyGo]'); pg.click('[data-act=storyGo]')
     # welcome quest: 6 questions
     pg.wait_for_selector('#scene'); play_questions(pg,pg.evaluate('window.__R().total'),'quest')
-    pg.wait_for_selector('[data-act=storyGo]'); pg.click('[data-act=storyGo]'); pg.wait_for_selector('.worlds')
+    pg.wait_for_selector('[data-act=storyGo2]'); print('first-run buttons:',pg.inner_text('.story .btn.primary,.story [data-act=storyGo]')); pg.click('[data-act=storyGo2]'); pg.wait_for_selector('.worlds')
     ws=pg.evaluate("[...document.querySelectorAll('.world')].map(x=>x.dataset.w)")
     print('band',BAND,'map worlds',len(ws),ws); noover(pg,'map')
     pg.screenshot(path=f'/home/claude/shots/v5_map_b{BAND}.png',full_page=True)
     print('mission card:',pg.inner_text('.mission').replace('\n',' | '))
     # --- daily mission: 9 questions
-    pg.click('[data-act=mission]'); pg.wait_for_selector('[data-act=storyGo]'); print('mission intro:',pg.inner_text('.bubble')); pg.click('[data-act=storyGo]')
+    pg.click('[data-act=mission]'); pg.wait_for_selector('[data-act=storyGo]'); print('mission intro:',pg.inner_text('.bubble')); pg.click('[data-act=storyGo]'); pg.wait_for_selector('[data-act=teachSkip],#scene'); (pg.click('[data-act=teachSkip]') if pg.query_selector('[data-act=teachSkip]') else None)
     types=play_questions(pg,9,'mission')
     pg.wait_for_selector('.story'); print('mission end:',pg.inner_text('.bubble')); pg.screenshot(path=f'/home/claude/shots/v5_mission_end_b{BAND}.png')
     pg.click('[data-act=storyGo]'); pg.wait_for_selector('.worlds')
@@ -61,7 +61,7 @@ with sync_playwright() as p:
     print('mission card after:',pg.inner_text('.mission').replace('\n',' | '))
     # --- one full round in every visible world
     for w in ws:
-        pg.click(f'[data-w={w}]'); pg.wait_for_selector('[data-act=storyGo]'); pg.click('[data-act=storyGo]')
+        pg.click(f'.world[data-w={w}]'); pg.wait_for_selector('[data-act=storyGo]'); pg.click('[data-act=storyGo]'); pg.wait_for_selector('[data-act=teachSkip],#scene'); (pg.click('[data-act=teachSkip]') if pg.query_selector('[data-act=teachSkip]') else None)
         t=play_questions(pg,5,'w_'+w+f'_b{BAND}')
         pg.wait_for_selector('.gemget',timeout=8000)
         print(w,'types',sorted(set(t)),'OK')

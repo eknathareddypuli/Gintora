@@ -8,7 +8,7 @@ const clearBT=()=>{BT.forEach(clearTimeout);BT=[];};
 const lvLabel=n=>['','Short','Medium','Long'][n];
 function viewLib(){
  const p=P(),rec=[0,1,2,3,3][p.band]||1;
- const card=b=>{const done=p.books[b.id];return `<button class="book ${done?'read':''}" data-act="book" data-id="${b.id}" style="--bg:${b.bg}"><span class="be">${b.e}</span><b>${esc(b.t)}</b><small>${lvLabel(b.lv)} story${b.cat==='sleepy'?' · 🌙 bedtime':b.cat==='science'?' · 🔬 science':''}</small>${done?'<span class="bdone" aria-label="Read">✅</span>':''}${b.lv<=rec&&!done?'<span class="bfor">For you</span>':''}</button>`;};
+ const card=b=>{const done=p.books[b.id];return `<button class="book ${done?'read':''} ${b.cat==='fable'?'fable':''}" data-act="book" data-id="${b.id}" style="--bg:${b.bg}"><span class="be">${b.e}</span><b>${esc(b.t)}</b><small>${lvLabel(b.lv)} story${b.cat==='sleepy'?' · 🌙 bedtime':b.cat==='science'?' · 🔬 science':''}</small>${done?'<span class="bdone" aria-label="Read">✅</span>':''}${b.lv<=rec&&!done?'<span class="bfor">For you</span>':''}</button>`;};
  return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Story Library</h2></header>${gin('happy','md')}
  <p class="small" style="text-align:center">Ginny reads aloud and every word lights up. Or tap words and read it yourself!</p>
  <div class="books">${BOOKS.map(card).join('')}</div>
@@ -55,7 +55,7 @@ function viewBookQ(b){
 }
 function viewBookEnd(b){
  const p=P();
- return `<section class="screen center"><div class="card">${gin('cheer','lg')}<h2>The end! 🌟</h2><p>You finished <b>${esc(b.t)}</b>.</p><p class="small">${p.books[b.id]?`${Object.keys(p.books).length} book${Object.keys(p.books).length>1?'s':''} read so far.`:''}</p></div>
+ return `<section class="screen center"><div class="card">${gin('cheer','lg')}<h2>The end! 🌟</h2><p>You finished <b>${esc(b.t)}</b>.</p>${b.moral?`<p class="moral">🦉 ${esc(b.moral)}</p>`:''}<p class="small">${p.books[b.id]?`${Object.keys(p.books).length} book${Object.keys(p.books).length>1?'s':''} read so far.`:''}</p></div>
  <div class="row"><button class="btn" data-act="bagain">📖 Read again</button><button class="btn primary" data-act="lib">📚 More stories</button></div></section>`;
 }
 function bookAnswer(v,el){
@@ -72,7 +72,7 @@ function bookAnswer(v,el){
 }
 function finishBook(b){
  const p=P();if(!p.books[b.id]){p.books[b.id]={d:today(),n:BK.right};}save();
- sfx('win');bigCheer(2);BK.stage='end';go('book');
+ sfx('win');bigCheer(2);BK.stage='end';go('book');{const bb=BOOKS.find(x=>x.id===BK.id);if(bb&&bb.moral)later(()=>say(bb.moral,'bkm_'+P2(bookIdx(bb.id))),900);}
 }
 /* ---- bedtime mode: breaths, a sleepy story read slowly, then Ginny falls asleep and the screen dims ---- */
 function viewBed(){

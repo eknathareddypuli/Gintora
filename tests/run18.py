@@ -16,14 +16,14 @@ with sync_playwright() as p:
     d=pg.evaluate("window.__db().profiles[0]"); print('migrated fields',{k:d[k] for k in('stamps','wear','mission')},'skill keys',len(d['skill']),'gems',len(d['gems']))
     assert len(d['skill'])==20 and d['stamps']==0 and d['gems']['garden']==4
     # lantern + festival
-    pg.evaluate("()=>{const p=window.__db().profiles[0];['garden','meadow','puzzle','little','feel','ocean','pond','wonder'].forEach(w=>{p.gems[w]=10;});p.gems.pond=9;window.__save();window.__go('map');}")
+    pg.evaluate("()=>{const p=window.__db().profiles[0];['garden','meadow','puzzle','little','feel','ocean','pond','wonder'].forEach(w=>{p.gems[w]=10;});p.gems.pond=9;p.tc=p.tc||{};['garden','meadow','puzzle','little','feel','ocean','pond','wonder'].forEach(w=>p.tc[w]=1);window.__save();window.__go('map');}")
     pg.wait_for_selector('.worlds')
     pg.click('[data-w=pond]'); pg.wait_for_selector('[data-act=storyGo]'); pg.click('[data-act=storyGo]')
     for i in range(5):
         pg.wait_for_selector('#scene'); pg.wait_for_timeout(200)
-        q=pg.evaluate("window.__qa().q"); pg.click(f'.ans-btn[data-v="{q["ans"]}"]')
-        pg.wait_for_function("()=>{const m=document.querySelector('#msg');return !m||m.textContent.includes('🎉')}",timeout=8000)
-        pg.wait_for_function("()=>{const m=document.querySelector('#msg');return !m||!m.textContent}",timeout=9000)
+        q=pg.evaluate("window.__qa().q"); i0=pg.evaluate("window.__R().i"); pg.click(f'.ans-btn[data-v="{q["ans"]}"]')
+        pg.wait_for_function("i0=>{const r=window.__R();return !r||r.i!==i0||document.querySelector('.gemget')||!document.querySelector('#scene')}",arg=i0,timeout=12000)
+        pg.wait_for_timeout(300)
     pg.wait_for_selector('.gemget'); print('end title:',pg.inner_text('.card h2'))
     pg.click('[data-act=map]'); pg.wait_for_selector('.story'); print('finale:',pg.inner_text('.bubble')[:60]); print('festival flag',pg.evaluate("window.__db().profiles[0].festival"))
     assert pg.evaluate("window.__db().profiles[0].festival")==True

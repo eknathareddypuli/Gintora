@@ -71,7 +71,7 @@ function humNotes(s){const r=s.getBoundingClientRect();for(let i=0;i<3;i++){cons
 const SUBJ_NAME={math:['🔢','Numbers'],words:['🔤','Words and stories'],think:['🧩','Think and play'],heart:['💛','Feelings and life'],world:['🔭','Our world']};
 function worldBtn(p,W){return `<button class="world ${W.cls}" data-act="world" data-w="${W.id}"><span class="wem" aria-hidden="true">${W.emoji}</span><span class="wtx"><b>${W.name}</b><small>${W.tag}</small><small>${gemRow(Math.min(p.gems[W.id],GEMS),GEMS)} <span class="sr"> ${Math.min(p.gems[W.id],GEMS)} of ${GEMS} gems</span> · ${LV_NAME[p.skill[W.id]]}</small></span></button>`;}
 function hubTiles(p){
- const v=visWorlds(p),L=[['road','🛤️','My road'],['lib','📚','Stories'],['bed','🌙','Bedtime'],['studio','🎨','Studio'],['cave','🏠',"Ginny's home"]];
+ const v=visWorlds(p),L=[['road','🛤️','My road'],['hgStart','🐉','Help Ginny'],['lib','📚','Stories'],['bed','🌙','Bedtime'],['studio','🎨','Studio'],['cave','🏠',"Ginny's home"]];
  if(v.includes('phonics'))L.push(['phon','🔊','Phonics Path']);
  L.push(['track','🧮','Maths Track']);
  if(v.includes('explore')||p.journal.length)L.push(['journal','🔬','Journal']);
@@ -92,7 +92,7 @@ function themeOf(){
  if(screen==='play'||screen==='end')return R.w;if(screen==='story')return ST.w||'home';if(screen==='calm'||screen==='sleep')return 'night';
  if(screen==='book')return BK.bed?'night':'book';if(screen==='bed')return 'night';if(screen==='lib')return 'book';if(screen==='studio')return 'studio';
  if(screen==='cave'||screen==='album')return 'house';
- if(['map','road','stickers','songs','path','phon','journal','track','cert',...CORNER].includes(screen))return 'map';
+ if(['map','road','hg','hgEnd','stickers','songs','path','phon','journal','track','cert',...CORNER].includes(screen))return 'map';
  if(['parent','gate','newProfile'].includes(screen))return 'plain';return 'home';
 }
 function musicFor(){

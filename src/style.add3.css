@@ -71,7 +71,7 @@ body[data-theme=night] .card{color:#243044}
 @keyframes cfall{to{transform:translateY(110vh) rotate(calc(var(--r) + 540deg));opacity:.9}}@keyframes fw{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
 .flyg{position:fixed;z-index:90;width:80px;margin:-40px 0 0 -40px;pointer-events:none;animation:flyg .72s cubic-bezier(.5,0,.3,1) forwards}
 @keyframes flyg{0%{transform:scale(.6) rotate(-8deg);opacity:1}70%{transform:translate(30vw,-40vh) scale(1.8) rotate(10deg);opacity:1}100%{transform:translate(60vw,-80vh) scale(.4);opacity:0}}
-.glow.btn,[data-act=help].glow{animation:glowb 1s ease-in-out infinite}@keyframes glowb{50%{box-shadow:0 0 0 8px rgba(255,211,107,.8)}}
+.glow.btn,[data-act=help].glow{animation:glowb 1s ease-in-out infinite}@keyframes glowb{50%{transform:scale(1.07)}}.glow.btn,[data-act=help].glow{outline:4px solid rgba(255,211,107,.85)}
 .item.dragging{position:relative;z-index:40;transition:none!important;filter:drop-shadow(0 8px 6px rgba(0,0,0,.3));touch-action:none}
 .trl{position:fixed;z-index:70;pointer-events:none;font-size:1.3rem;margin:-10px 0 0 -10px;animation:trl .65s ease-out forwards}@keyframes trl{to{opacity:0;transform:translateY(-22px) scale(.4)}}
 .i-wink .g-eyes{animation:eyeshut 1s ease-in-out}.i-hum{animation:ghop 1.2s ease-in-out}
@@ -82,7 +82,7 @@ body[data-theme=night] .card{color:#243044}
 .plc{position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;touch-action:none;background:#fff}
 .pit{position:absolute;transform:translate(-50%,-50%) scale(var(--s,1));font-size:2.4rem;line-height:1;cursor:grab;user-select:none;touch-action:none;transition:transform .15s}
 .pit.sel{outline:3px dashed #2b6fff;outline-offset:4px;border-radius:12px}.pit.lift{z-index:9;transform:translate(-50%,-50%) scale(calc(var(--s,1)*1.25));filter:drop-shadow(0 6px 5px rgba(0,0,0,.3));transition:none}
-.pit.drop{animation:dropb .45s cubic-bezier(.3,1.9,.5,1)}@keyframes dropb{0%{margin-top:-10px}100%{margin-top:0}}
+.pit.drop{animation:dropb .45s cubic-bezier(.3,1.9,.5,1)}@keyframes dropb{0%{transform:translateY(-10px)}100%{transform:none}}
 .pdrag{display:block;width:3.2rem}.pit .pdrag{width:4.6rem}
 .tray{display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:6px 0;-webkit-overflow-scrolling:touch}
 .tk{font:inherit;flex:0 0 auto;min-width:52px;min-height:52px;border:0;border-radius:16px;background:var(--card);box-shadow:0 3px 0 rgba(0,0,0,.12);font-size:1.7rem;cursor:pointer;padding:2px 6px}.tk.lk{opacity:.6;font-size:1rem;display:flex;align-items:center}.tk.dk .ginny{width:42px}

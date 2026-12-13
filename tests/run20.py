@@ -64,7 +64,7 @@ with sync_playwright() as p:
     for i in range(10):
         pg.wait_for_selector('#scene,.cert-page,.story');
         if not pg.query_selector('#scene'):break
-        q=pg.evaluate("window.__qa().q");a=str(q['ans'])
+        q=pg.evaluate("window.__qa().q");a=str(q['ans']);i0=pg.evaluate("window.__R().i")
         if q['type']=='give':
             for _ in range(q['n']):pg.click('#scene .field .item >> nth=0')
             pg.click('[data-act=done]')
@@ -73,7 +73,9 @@ with sync_playwright() as p:
             for ch in q['word']:
                 pg.evaluate("c=>{[...document.querySelectorAll('.tile-b:not(.used)')].find(x=>x.textContent===c).click()}",ch);pg.wait_for_timeout(60)
         else:pg.click(f'.ans-btn[data-v="{a}"]')
-        pg.wait_for_timeout(2000)
+        try: pg.wait_for_function("i0=>{const r=window.__R();return !r||r.i!==i0||!document.querySelector('#scene')}",arg=i0,timeout=9000)
+        except Exception: pass
+        pg.wait_for_timeout(500)
         if pg.query_selector('.cert-page') or pg.query_selector('.story'):break
     print('END',pg.evaluate("[window.__qa().screen,document.body.innerText.slice(0,200),window.__R()&&window.__R().firstTry,window.__R()&&window.__R().i]"))
     ok('checkpoint certificate',pg.query_selector('.cert-page') is not None)

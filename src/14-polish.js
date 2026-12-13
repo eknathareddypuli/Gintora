@@ -34,7 +34,7 @@ function viewSongs(){
  <p class="small" style="text-align:center">Tap play, then sing and count along.</p></section>`;
 }
 /* ---- tap feedback: every tap answers at once with a squish and a tiny burst ---- */
-const TAPSEL='.item,.ans-btn,.tile-b,.gchip,.tk,.bigletter,.lt,.phbig,.bl,.bigdigits span,.numrow span,.fr-peek,.fcam';
+const TAPSEL='.world,.hubt,.stop,.book,.item,.ans-btn,.tile-b,.gchip,.tk,.bigletter,.lt,.phbig,.bl,.bigdigits span,.numrow span,.fr-peek,.fcam';
 function tapBurst(x,y){
  if(noMotion())return;
  for(let i=0;i<5;i++){const s=document.createElement('i');s.className='tb';const a=Math.PI*2*i/5+Math.random()*.6;s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.round(Math.cos(a)*26)}px;--dy:${Math.round(Math.sin(a)*26)}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),480);}
@@ -58,7 +58,7 @@ function reactTo(el){
 }
 /* ---- living backgrounds: hills drift, a sun or moon follows the clock, weather is a gentle choice ---- */
 const FX_FULL=['home','map','cave','album','lib','phon','journal','track','songs','stickers','path','road','corner','cert'];
-const FX_LIGHT=['play','end','story','book','studio','hatch'];
+const FX_LIGHT=['play','end','story','book','studio','hatch','hg','hgEnd'];
 let lastWx=null;
 function ensureFx(){
  if(document.getElementById('bgfx'))return;
@@ -83,7 +83,7 @@ function setWeather(){
 }
 let lastScr=null;
 function afterPolish(){
- updateTod();setWeather();
+ updateTod();setWeather();afterFeel2();afterTeach();afterHG();
  if(lastScr!==screen){lastScr=screen;const s=document.querySelector('#app>.screen');if(s&&!noMotion()){s.classList.add('enter');setTimeout(()=>s.classList.remove('enter'),450);}}
  document.body.dataset.fx=FX_FULL.includes(screen)?'full':(FX_LIGHT.includes(screen)&&!(screen==='book'&&BK.bed))?'light':'off';
  if(screen==='play'||screen==='map'){const l=document.querySelector('.bigletter,.phbig,.bigdigits span:first-child');if(l&&screen==='play')setTimeout(()=>persPlay(l),500);}
@@ -96,6 +96,12 @@ setInterval(()=>{if(screen==='play'&&R&&R.patient){const g=document.querySelecto
 function act4(a,el,d){
  switch(a){
   case 'road':go('road');return true;
+  case 'teachSkip':{const p=P();if(R&&R.mode==='teach'){p.tc[R.w]=1;save();beginRound(R.w);}return true;}
+  case 'hgStart':hgStart();return true;
+  case 'hgJudge':hgJudge(d.v);return true;
+  case 'hgPick':hgPick(d.v,el);return true;
+  case 'hgNext':hgNext();return true;
+  case 'arcsay':arcSay();return true;
   case 'doInstall':doInstall();return true;
   case 'swUpdate':swUpdate();return true;
   case 'fpeek':{const f=friendOf(d.id);if(!f)return true;sfx('giggle');say(SPECIAL['fr_'+f.id+'_tap'],'fr_'+f.id+'_tap');const sv=el.querySelector('svg');if(sv){sv.classList.remove('hoppy');void sv.getBoundingClientRect();sv.classList.add('hoppy');}return true;}

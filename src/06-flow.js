@@ -67,7 +67,7 @@ function finishQuest(){
 function startRound(w){
  const p=P();if(!p)return go('home');
  if(!p.seen[w]){p.seen[w]=1;save();return story({w,st:'wave',costume:WORLDS[w].costume,text:STORY[w].intro,btn:'Let us go!',act:'storyRound',say:true,sid:'story_'+w+'_intro',friend:WORLD_FRIEND[w]});}
- beginRound(w);
+ startTeach(w);
 }
 function beginRound(w){
  const p=P(),miss=p.lastMiss[w]||null;
@@ -78,7 +78,7 @@ function beginRound(w){
 function nextQ(first){
  gen++;
  if(!first)R.i++;
- if(R.i>=R.total)return R.mode==='quest'?finishQuest():R.mode==='mission'?finishMission():R.mode==='review'?finishReview():R.mode==='check'?finishCheck():finishRound();
+ if(R.i>=R.total)return R.mode==='teach'?finishTeach():R.mode==='quest'?finishQuest():R.mode==='mission'?finishMission():R.mode==='review'?finishReview():R.mode==='check'?finishCheck():finishRound();
  const lim=DB.settings.breakMin;
  if((R.mode==='round'||R.mode==='mission')&&lim&&playMs>=lim*60000){playMs=0;return go('break');}
  if(R.steps&&R.mode!=='round'){const stp=R.steps[R.i];if(typeof stp==='string')R.w=stp;else{R.w=stp.w;R.forceL=stp.L;}}
@@ -87,6 +87,7 @@ function nextQ(first){
  go('play');
 }
 function rec(ok){
+ if(R.mode==='teach')return;
  logToday(ok);
  if(R.mode==='quest'){const w=R.w;R.qs[w].push({lv:R.lv[w],ok});R.lv[w]=clamp(R.lv[w]+(ok?1:-1),LVMIN[w],LVMAX[w]);save();return;}
  const p=P(),w=R.w,st=p.stats[w];st.a++;if(ok)st.c++;
@@ -119,7 +120,8 @@ function success(btn){
  else if(R.q.fact){m='Yes! '+R.q.fact;say(m,R.q.fid||('wf_'+R.q.lv+'_'+String(R.q.idx+1).padStart(2,'0')));if(R.q.type==='xplore')addJournal(R.q);}
  else{const i=rnd(0,PRAISE.length-1);m=PRAISE[i];say(m,idx('praise',i));if(i===0)sfx('roar');}
  if(R.lvUp){R.lvUp=false;m+=' '+SPECIAL.level_up;bigCheer(2);}else if(R.streak>=5&&R.streak%5===0){bigCheer(2);say(SPECIAL.streak,'streak');}else if(ok)bigCheer(1);
- msg('🎉 '+m);later(()=>nextQ(),R.q.fact?3600:1700);
+ msg('🎉 '+m);try{if(ok&&navigator.vibrate&&!noMotion())navigator.vibrate(12);}catch(e){}
+ const sd=singCorrect();later(()=>nextQ(),Math.max(R.q.fact?3600:1700,sd+800));
 }
 function hintText(q){
  const seq=(s,c)=>Array.from({length:c},(_,i)=>s*(i+1)).join(', ');
@@ -244,10 +246,10 @@ document.addEventListener('click',e=>{
   case 'saveNew':{
    const name=(F.name||'').trim().slice(0,12)||('Player '+(DB.profiles.length+1));
    const p=Object.assign({id:'p'+Date.now().toString(36)+rnd(0,999),name,avatar:F.avatar,band:F.band},blankProfile(F.band));
-   DB.profiles.push(p);DB.last=p.id;save();playMs=0;H={taps:0};go('hatch');break;}
+   extraProfile(p);DB.profiles.push(p);DB.last=p.id;save();playMs=0;H={taps:0};go('hatch');break;}
   case 'egg':H.taps++;sfx(H.taps>=3?'hatch':'crack');if(H.taps>=3)say(SPECIAL.ginny_hello,'ginny_hello');render();break;
   case 'hatchGo':{const p=P();p.hatched=true;save();questIntro();break;}
-  case 'storyGo':{const s=ST;if(s.act==='storyRound')beginRound(s.w);else if(s.act==='questStart')startQuest();else if(s.act==='firstRound')startRound(s.w2);else go('map');break;}
+  case 'storyGo':{const s=ST;if(s.act==='storyRound')startTeach(s.w);else if(s.act==='questStart')startQuest();else if(s.act==='firstRound')startRound(s.w2);else go('map');break;}
   case 'storyGo2':{const s=ST,p=P();if(s.act2==='questSkip'){p.quest=true;save();go('map');}else go('map');break;}
   case 'questAgain':{DB.last=d.id;const p=P();p.quest=false;save();questIntro();break;}
   case 'world':startRound(d.w);break;
@@ -284,5 +286,5 @@ document.addEventListener('change',e=>{if(e.target.id==='voiceSel'){DB.settings.
  if(e.target.id==='festSel'){DB.settings.fest=e.target.value;save();render();return;}
  if(e.target.id==='breakSel'){DB.settings.breakMin=+e.target.value;save();}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gate-in'){const b=document.querySelector('[data-act=gateGo]');if(b)b.click();}});
-if(location.hash==='#qa'){window.__lh=()=>LH;window.__txt=()=>({PRAISE,RETRY,STEMS,SPECIAL,SONGS,FRIENDS});window.__qa=()=>({q:R&&R.q,screen});window.__mk=(w,L,b)=>makeQ(w,L,b);window.__start=b=>START[b];window.__clip=v=>{CLIP_PACK=!!v;};window.__say=(t,id)=>say(t,id);window.__audio=()=>curAudio?{paused:curAudio.paused,t:curAudio.currentTime}:null;window.__R=()=>R;window.__go=(s)=>go(s);window.__db=()=>DB;window.__save=()=>save();window.__mk2=(w,L,b)=>makeQ(w,L,b);window.__chk=(q,wrong)=>{R=R||{hidden:false,peeks:0,basket:new Set()};return{prompt:promptOf(q),parts:partsOf(q),scene:sceneHTML(q),ans:answersHTML(q),diag:diagnose(q,wrong),hint:null};};window.__quest=()=>startQuest();window.__ans=()=>{const a=document.querySelector('.ans-btn[data-v="'+R.q.ans+'"]');if(a)a.click();else onAnswer(String(R.q.ans),{disabled:0,classList:{add(){}}});};window.__fix=p=>fixProfile(p);window.__learn=()=>({sr:P().sr,mast:P().mast,pg:P().pg});window.__vis=(b)=>{const p={band:b,gems:Object.fromEntries(WIDS.map(w=>[w,0])),stars:Object.fromEntries(WIDS.map(w=>[w,0]))};const o=DB.settings.allWorlds;DB.settings.allWorlds=false;const v=visWorlds(p);DB.settings.allWorlds=o;return v;};}
+if(location.hash==='#qa'){window.__lh=()=>LH;window.__txt=()=>({PRAISE,RETRY,STEMS,SPECIAL,SONGS,FRIENDS,BOOKS,ARCS});window.__hg=()=>HG;window.__quirk=()=>{const o=ginRect();if(!o)return 0;['sneeze','hiccup','rumble','yawn','peek'].forEach(k=>QUIRKS[k](o));return document.querySelectorAll('.qfx').length;};window.__rset=o=>{R=o;};window.__tstart=w=>startTeach(w);window.__qa=()=>({q:R&&R.q,screen});window.__mk=(w,L,b)=>makeQ(w,L,b);window.__start=b=>START[b];window.__clip=v=>{CLIP_PACK=!!v;};window.__say=(t,id)=>say(t,id);window.__audio=()=>curAudio?{paused:curAudio.paused,t:curAudio.currentTime}:null;window.__R=()=>R;window.__go=(s)=>go(s);window.__db=()=>DB;window.__save=()=>save();window.__mk2=(w,L,b)=>makeQ(w,L,b);window.__chk=(q,wrong)=>{R=R||{hidden:false,peeks:0,basket:new Set()};return{prompt:promptOf(q),parts:partsOf(q),scene:sceneHTML(q),ans:answersHTML(q),diag:diagnose(q,wrong),hint:null};};window.__quest=()=>startQuest();window.__ans=()=>{const a=document.querySelector('.ans-btn[data-v="'+R.q.ans+'"]');if(a)a.click();else onAnswer(String(R.q.ans),{disabled:0,classList:{add(){}}});};window.__fix=p=>fixProfile(p);window.__learn=()=>({sr:P().sr,mast:P().mast,pg:P().pg});window.__vis=(b)=>{const p={band:b,gems:Object.fromEntries(WIDS.map(w=>[w,0])),stars:Object.fromEntries(WIDS.map(w=>[w,0]))};const o=DB.settings.allWorlds;DB.settings.allWorlds=false;const v=visWorlds(p);DB.settings.allWorlds=o;return v;};}
 render();

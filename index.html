@@ -443,7 +443,7 @@ body[data-theme=night] .card{color:#243044}
 @keyframes cfall{to{transform:translateY(110vh) rotate(calc(var(--r) + 540deg));opacity:.9}}@keyframes fw{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
 .flyg{position:fixed;z-index:90;width:80px;margin:-40px 0 0 -40px;pointer-events:none;animation:flyg .72s cubic-bezier(.5,0,.3,1) forwards}
 @keyframes flyg{0%{transform:scale(.6) rotate(-8deg);opacity:1}70%{transform:translate(30vw,-40vh) scale(1.8) rotate(10deg);opacity:1}100%{transform:translate(60vw,-80vh) scale(.4);opacity:0}}
-.glow.btn,[data-act=help].glow{animation:glowb 1s ease-in-out infinite}@keyframes glowb{50%{box-shadow:0 0 0 8px rgba(255,211,107,.8)}}
+.glow.btn,[data-act=help].glow{animation:glowb 1s ease-in-out infinite}@keyframes glowb{50%{transform:scale(1.07)}}.glow.btn,[data-act=help].glow{outline:4px solid rgba(255,211,107,.85)}
 .item.dragging{position:relative;z-index:40;transition:none!important;filter:drop-shadow(0 8px 6px rgba(0,0,0,.3));touch-action:none}
 .trl{position:fixed;z-index:70;pointer-events:none;font-size:1.3rem;margin:-10px 0 0 -10px;animation:trl .65s ease-out forwards}@keyframes trl{to{opacity:0;transform:translateY(-22px) scale(.4)}}
 .i-wink .g-eyes{animation:eyeshut 1s ease-in-out}.i-hum{animation:ghop 1.2s ease-in-out}
@@ -454,7 +454,7 @@ body[data-theme=night] .card{color:#243044}
 .plc{position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;touch-action:none;background:#fff}
 .pit{position:absolute;transform:translate(-50%,-50%) scale(var(--s,1));font-size:2.4rem;line-height:1;cursor:grab;user-select:none;touch-action:none;transition:transform .15s}
 .pit.sel{outline:3px dashed #2b6fff;outline-offset:4px;border-radius:12px}.pit.lift{z-index:9;transform:translate(-50%,-50%) scale(calc(var(--s,1)*1.25));filter:drop-shadow(0 6px 5px rgba(0,0,0,.3));transition:none}
-.pit.drop{animation:dropb .45s cubic-bezier(.3,1.9,.5,1)}@keyframes dropb{0%{margin-top:-10px}100%{margin-top:0}}
+.pit.drop{animation:dropb .45s cubic-bezier(.3,1.9,.5,1)}@keyframes dropb{0%{transform:translateY(-10px)}100%{transform:none}}
 .pdrag{display:block;width:3.2rem}.pit .pdrag{width:4.6rem}
 .tray{display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:6px 0;-webkit-overflow-scrolling:touch}
 .tk{font:inherit;flex:0 0 auto;min-width:52px;min-height:52px;border:0;border-radius:16px;background:var(--card);box-shadow:0 3px 0 rgba(0,0,0,.12);font-size:1.7rem;cursor:pointer;padding:2px 6px}.tk.lk{opacity:.6;font-size:1rem;display:flex;align-items:center}.tk.dk .ginny{width:42px}
@@ -533,9 +533,9 @@ body[data-fx=light] .sunmoon,body[data-fx=light] .cloud{display:none}body[data-f
 .cloud{position:absolute;font-size:3.4rem;opacity:.75;left:-15%;animation:cloudx 80s linear infinite}.c1{top:9vh}.c2{top:20vh;font-size:2.4rem;animation-duration:110s;animation-delay:-40s}.c3{top:32vh;font-size:2rem;animation-duration:140s;animation-delay:-90s;opacity:.55}
 @keyframes cloudx{to{transform:translateX(130vw)}}
 body[data-wx=off] .cloud{display:none}
-.hills{position:absolute;left:0;right:0;bottom:0;background:var(--hc1,#8fd878);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path d='M0 62 Q100 8 200 52 T400 62 V100 H0Z'/></svg>") repeat-x;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path d='M0 62 Q100 8 200 52 T400 62 V100 H0Z'/></svg>") repeat-x;-webkit-mask-size:600px 100%;mask-size:600px 100%}
+.hills{position:absolute;left:0;right:0;bottom:0;background:var(--hc1,#8fd878);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path d='M0 62 Q100 8 200 52 T400 62 V100 H0Z'/></svg>") repeat-x;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path d='M0 62 Q100 8 200 52 T400 62 V100 H0Z'/></svg>") repeat-x;-webkit-mask-size:600px 100%;mask-size:600px 100%;right:-600px}
 .h1{height:15vh;opacity:.55;animation:hillx 60s linear infinite}.h2{height:20vh;background:var(--hc2,#6cc15f);opacity:.4;animation:hillx 95s linear infinite reverse}.h3{height:26vh;background:var(--hc3,#4fa84f);opacity:.28;animation:hillx 140s linear infinite}
-@keyframes hillx{to{-webkit-mask-position:-600px 0;mask-position:-600px 0}}
+
 body[data-theme=ocean]{--hc1:#2f9bd4;--hc2:#1f7fbf;--hc3:#2a6fa8}body[data-theme=space]{--hc1:#3a3470;--hc2:#2e2a5c;--hc3:#262150}body[data-theme=trail]{--hc1:#e8a45c;--hc2:#d98e44;--hc3:#c97c38}body[data-theme=bakery]{--hc1:#f6a9c9;--hc2:#ee8fb7;--hc3:#e57aa8}
 body[data-theme=feel]{--hc1:#c8f0c0}body[data-theme=pond]{--hc1:#7fd0c4;--hc2:#5ec0b3;--hc3:#49b0a2}body[data-theme=tower]{--hc1:#a1abee;--hc2:#8b96e0;--hc3:#7a85d2}body[data-theme=house],body[data-theme=studio],body[data-theme=book]{--hc1:#f7cf93;--hc2:#f0bf78;--hc3:#e8b062}body[data-theme=phonics]{--hc1:#ffcf6e;--hc2:#f7bf55;--hc3:#efb040}body[data-theme=market]{--hc1:#ffc778;--hc2:#f7b45c;--hc3:#efa24a}
 body[data-tod=morning] #tod{background:linear-gradient(rgba(255,196,140,.22),rgba(255,236,190,.1))}
@@ -597,6 +597,54 @@ body.calm #bgfx *,body.calm .fr,body.calm .fr *,body.calm .egg.hint{animation:no
 body.calm .world .wem,body.calm .stop.now,body.calm .rg,body.calm .rdash,body.calm .rsign,body.calm .rtrophy,body.calm .screen.enter,body.calm .gems i.on{animation:none!important}
 @media (prefers-reduced-motion:reduce){.world .wem,.stop.now,.rg,.rdash,.rsign,.rtrophy,.screen.enter,.gems i.on{animation:none!important}}
 @media (max-width:360px){.stop b{font-size:.7rem}.rg{width:52px;margin-left:-26px}}
+
+/* ===== style.add6.css : counting tune, world taps, quirks, calm during questions, cloud transitions, teach card, Help Ginny, story arcs ===== */
+/* counting that sings: items bounce one by one with their note */
+.item.sing{animation:itemSing .5s var(--spring)}@keyframes itemSing{0%{transform:scale(1)}30%{transform:translateY(-14px) scale(1.2,.9)}60%{transform:translateY(0) scale(.92,1.1)}100%{transform:scale(1)}}
+/* world-flavoured tap bursts */
+.tbe{position:fixed;z-index:70;pointer-events:none;font-size:15px;line-height:1;margin:-8px 0 0 -8px;animation:tbe .6s var(--ease-out) forwards}
+@keyframes tbe{0%{transform:scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
+/* Ginny's quirks */
+.qfx{position:fixed;z-index:65;pointer-events:none;transform:translate(-50%,0);font-size:1.5rem;animation:qfxUp 1.5s var(--ease-out) forwards}
+.qfx.word{font-size:.95rem;font-weight:800;color:var(--ink);background:#fff;border-radius:12px;padding:2px 8px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.qfx.flame{font-size:1.1rem;animation:qfxFlame 1s var(--ease-out) forwards}.qfx.bub{animation:qfxUp 1.6s ease-out forwards}
+@keyframes qfxUp{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-48px) scale(1)}}
+@keyframes qfxFlame{0%{opacity:0;transform:translate(-50%,0) scale(.3)}30%{opacity:1;transform:translate(10px,-4px) scale(1.2)}100%{opacity:0;transform:translate(40px,-14px) scale(.6)}}
+.qk-sneeze{animation:qkSneeze .6s ease-in-out}@keyframes qkSneeze{0%{transform:none}30%{transform:translateY(3px) scale(1.04,.94) rotate(-4deg)}50%{transform:translateY(-6px) scale(.96,1.06) rotate(6deg)}100%{transform:none}}
+.qk-hic{animation:qkHic .8s ease-out}@keyframes qkHic{0%,40%{transform:none}10%{transform:translateY(-8px)}50%{transform:translateY(-6px)}}
+.qk-rum{animation:qkRum 1s ease-in-out}@keyframes qkRum{0%,100%{transform:none}20%,60%{transform:scale(1.03,.98)}40%,80%{transform:scale(.98,1.02)}}
+.qk-yawn{animation:qkYawn 1.3s ease-in-out}@keyframes qkYawn{0%,100%{transform:none}40%,60%{transform:translateY(-4px) scale(.96,1.08)}}
+/* calm during questions: background stands still */
+body.qfocus .amb *,body.qfocus #bgfx *,body.qfocus .fr,body.qfocus .fr *,body.qfocus #wx span{animation-play-state:paused!important}
+/* clouds part when Ginny takes you into a world */
+#cwipe{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
+.cw{position:absolute;top:-10%;bottom:-10%;width:62%;background:radial-gradient(closest-side,#fff 55%,rgba(255,255,255,0) 100%);will-change:transform}
+.cw.l{left:-12%;animation:cwL .9s var(--ease-io) .08s both}.cw.r{right:-12%;animation:cwR .9s var(--ease-io) .08s both}
+@keyframes cwL{to{transform:translateX(-115%)}}@keyframes cwR{to{transform:translateX(115%)}}
+/* hills move with transform only (cheaper than animating a mask) */
+@keyframes hillx{to{transform:translateX(-600px)}}
+/* teach card */
+.tcbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 8px 6px;padding:8px 12px;border-radius:18px;background:#fff6d6;border:3px solid #ffd36b;font-weight:800;animation:scrIn .3s var(--ease-out)}
+.tcbar .btn.small{padding:6px 12px;font-size:.85rem;min-height:0;opacity:.85}
+.ans-btn.glow{outline:5px solid #ffd36b;animation:ansGlow 1s ease-in-out infinite}@keyframes ansGlow{50%{transform:scale(1.06)}}
+/* Help Ginny */
+.hgitems{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:2.2rem;padding:6px}.hgeq{font-size:2.6rem;font-weight:900;text-align:center;padding:12px}.hgbig{font-size:5rem;text-align:center;line-height:1.1;padding:6px}
+.hgbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:88px}.hgbtn span{font-size:2.2rem}.hgbtn b{font-size:1.25rem}.hgbtn .hgnum{font-size:2rem}
+.hgdot{display:inline-block;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.answers.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* story arcs */
+.arccard{margin-top:10px;border-top:3px dotted rgba(120,100,70,.25);padding-top:8px}
+.arcb{width:100%}.arcb .bubble.sm{display:flex;flex-direction:column;gap:2px;font-size:.92rem}.arcb .bubble.sm span{font-weight:600}
+.pieces{display:flex;justify-content:center;gap:10px;font-size:1.6rem;margin-top:2px}.pieces i{font-style:normal;opacity:.22;filter:grayscale(1);transition:opacity .5s,transform .5s var(--spring)}.pieces i.on{opacity:1;filter:none;animation:gpop .5s var(--spring) both}
+.rchap{position:absolute;z-index:0;pointer-events:none}.rpos{z-index:1}.rchap span{display:inline-block;background:#fff;border-radius:16px;padding:5px 12px;font-weight:800;font-size:.85rem;box-shadow:0 3px 0 rgba(0,0,0,.12);border:2px solid #ffd36b}
+/* fables */
+.book.fable small:after{content:' · 🦉 fable'}
+.moral{margin:10px 8px;padding:10px 14px;border-radius:18px;background:#fff6d6;border:3px solid #ffd36b;font-weight:800;text-align:center}
+body.calm .item.sing,body.calm .tbe,body.calm .qfx,body.calm .tcbar,body.calm .ans-btn.glow,body.calm .pieces i.on,body.calm #cwipe *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.item.sing,.tbe,.qfx,.ans-btn.glow,.pieces i.on,#cwipe *{animation:none!important}}
+
+.hgbtn{background:#fff;border:0;border-radius:24px;box-shadow:0 5px 0 rgba(0,0,0,.12);color:var(--ink);font:inherit;cursor:pointer}.hgbtn:active{transform:scale(.95,.92)}.hgbtn.right{outline:5px solid #6bcb77}.hgbtn.miss{opacity:.45}
+.hgs .answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.hgs .answers.two{grid-template-columns:1fr 1fr}
 
 </style>
 </head>
@@ -1227,6 +1275,47 @@ LH.push(
 Object.keys(WORLDS).forEach(w=>{SPECIAL['rd_'+w]='Next stop, '+WORLDS[w].name+'!';});
 Object.assign(SPECIAL,{road_done:'You walked the whole road! Pick any stop you like.',road_hi:'This is my road! Tap the glowing stop to go.'});
 
+/* ===== 00e-data-v5.js : story arcs, teach-card and Help Ginny lines, fables, more songs. All original. ===== */
+const ARCS=[
+ {id:'lantern',title:'The Lost Lantern',friend:'hoot',piece:'🏮',lines:['Oh no! Hoot\'s night lantern broke into five pieces. Will you help find them?','Piece one! It was hiding under a big leaf.','Piece two! It was glowing in the pond.','Piece three! Hoot is hooting happily.','Piece four! Just one more to find.','Piece five! The lantern is whole again. Thank you, helper!']},
+ {id:'glow',title:'Zip\'s Glow Party',friend:'zip',piece:'✨',lines:['Zip is planning a glow party, but the fireflies\' lights are dim. Let us find five sparkles!','One sparkle! It twinkled in the grass.','Two sparkles! Zip does a happy zoom.','Three sparkles! The fireflies are starting to glow.','Four sparkles! Almost time for the party.','Five sparkles! The whole sky is glowing. What a party!']},
+ {id:'sea',title:'Tilly\'s Walk to the Sea',friend:'tilly',piece:'🐚',lines:['Tilly wants to see the sea. It is a long way, and she walks slowly. Walk with her!','Step one! Tilly found a shell on the path.','Step two! A cool stream to splash in.','Step three! Tilly can smell salty air.','Step four! Tilly can hear the waves.','The sea! Tilly dips her toes. Slow and steady got her here.']},
+ {id:'market',title:'Mira\'s Market Day',friend:'mira',piece:'🧺',lines:['Mira\'s market stall is empty! Help her find five baskets of good things.','A basket of shiny apples!','A basket of warm bread!','A basket of sweet mangoes!','A basket of crunchy carrots!','The last basket is full! Mira\'s stall is ready. Everyone shares and smiles.']},
+ {id:'tree',title:'Fenn\'s Story Tree',friend:'fenn',piece:'🍃',lines:['Fenn wants to grow a story tree. Each leaf is a new word. Help find five leaves!','Leaf one! The word is sun.','Leaf two! The word is moon.','Leaf three! The word is star.','Leaf four! The word is home.','Leaf five! The story tree is tall and green. Fenn tells the first story.']}
+];
+const ARC_KEYS=['i','b1','b2','b3','b4','f'];
+ARCS.forEach((a,ai)=>a.lines.forEach((l,k)=>{SPECIAL['arc_'+ai+'_'+ARC_KEYS[k]]=l;}));
+Object.assign(SPECIAL,{
+ tc_watch:'Watch me!',tc_try:'Now we try it together!',tc_ans:'The answer is',tc_done:'You learned it! Now it is your turn to play.',
+ hg_intro:'I am still learning! Can you check my work?',hg_right:'Yes, I was right! Thank you for checking.',hg_fixme:'Oh! Can you fix it for me?',
+ hg_thanks:'Thank you for fixing it! Now I know.',hg_together:'Let us check it together.',hg_count_a:'I counted',hg_count_b:'Am I right?',
+ hg_plus:'plus',hg_minus:'minus',hg_is:'is',hg_end:'You are a great helper! Thank you!',hg_yes:'Yes, you are right',hg_no:'Hmm, not quite',hg_which:'What is the right answer?'
+});
+/* ---- six original fables: a short lesson at the end, read aloud like any other book ---- */
+BOOKS.push(
+ {id:'tillyrace',t:'Tilly and the Big Race',e:'🐢',lv:2,cat:'fable',bg:'#e0f6e4',moral:'Keep going and you will get there.',pages:[['Zip the firefly zoomed around the pond. "I am the fastest!" he said.','✨💨'],['Tilly the turtle smiled. "Let us race to the big rock."','🐢🪨'],['Zoom! Zip flew off. Tilly walked, step by step.','✨🐢'],['Zip stopped to look at the flowers. Then he stopped to chase a moth.','🌼🦋'],['Tilly did not stop. Step by step, she kept walking.','🐢👣'],['Tilly touched the big rock first. Zip could not believe it!','🪨🐢'],['"Going slowly is fine," said Tilly. "What matters is that we keep going."','🐢💚']],
+  q:[['Who touched the rock first?','Tilly','Zip','Nobody'],['Why did Zip lose?','He kept stopping','He was too slow','He fell asleep']]},
+ {id:'berries',t:'Fenn and the Shiny Berries',e:'🍓',lv:2,cat:'fable',bg:'#ffe6e6',moral:'Sharing makes everyone happy.',pages:[['Fenn the fox found a bush full of shiny berries.','🦊🍓'],['"All mine!" said Fenn. He picked every berry.','🧺🍓'],['He ate and ate. Soon his tummy felt too full.','😮‍💨🍓'],['Mira the mouse came by. She was hungry and had no food.','🐭😟'],['Fenn looked at his basket. There were so many berries!','🧺🍓🍓'],['"Please, take some," said Fenn. Mira smiled a big smile.','🐭😊'],['Fenn felt warm inside. Sharing felt better than eating alone.','🦊💛']],
+  q:[['What did Fenn find?','Shiny berries','A big rock','A small drum'],['What did Fenn do in the end?','He shared','He hid them','He threw them']]},
+ {id:'button',t:'Mira and the Lost Button',e:'🔘',lv:1,cat:'fable',bg:'#fff0d8',moral:'Be kind and help others.',pages:[['Mira finds a red button.','🐭🔴'],['It is not hers.','🤔🔘'],['She asks Hoot. "Not mine," says Hoot.','🦉🔘'],['She asks Fenn. "Not mine," says Fenn.','🦊🔘'],['Tilly has a coat with no button.','🐢🧥'],['Mira gives it to Tilly.','🐭🎁'],['Tilly smiles. Mira smiles too.','🐢😊🐭']],
+  q:[['What did Mira find?','A button','A shell','A nut']]},
+ {id:'hootask',t:'Hoot Asks for Help',e:'🦉',lv:2,cat:'fable',bg:'#e6e6ff',moral:'Asking for help is brave.',pages:[['Hoot had a big bag of acorns to carry home.','🦉🌰'],['The bag was very heavy. Hoot\'s wings felt tired.','🎒😓'],['"I can do it alone," he said. But he could not lift it.','🦉💪'],['Tilly came by. "Do you need help?" she asked.','🐢💬'],['Hoot felt shy. Then he took a breath. "Yes, please."','🦉🌬️'],['Tilly pushed and Hoot pulled. Together, they got the bag home.','🐢🦉🏡'],['"Asking for help is brave," said Hoot. "Thank you, friend."','🦉💛']],
+  q:[['What was Hoot carrying?','Acorns','Books','Shells'],['Who helped Hoot?','Tilly','Zip','Fenn']]},
+ {id:'zipglow',t:'Zip\'s Little Light',e:'✨',lv:1,cat:'fable',bg:'#1f2350',moral:'Small things matter too.',pages:[['Zip is a tiny firefly.','🪰✨'],['His light is very small.','✨'],['The big lamps are bright.','💡💡'],['Zip feels too tiny.','😔✨'],['Night comes. The lamps go dark.','🌙🌑'],['Zip glows. Glow, glow, glow.','✨✨✨'],['Now everyone can see the way home.','🏡✨']],
+  q:[['What is Zip?','A firefly','A bee','A bird']]},
+ {id:'boast',t:'Fenn and the Big Boast',e:'🦊',lv:3,cat:'fable',bg:'#dff1ff',moral:'Think first, and laugh at your mistakes.',pages:[['One sunny day, Fenn the fox told his friends, "I can jump over the whole river!"','🦊🌊'],['"It looks very wide," said Tilly. "Maybe you should check first."','🐢🤔'],['"I do not need to check," said Fenn. "I am the best jumper in the forest."','🦊😎'],['He took a big run and leaped as high as he could.','🏃🦊'],['Splash! He landed in the shallow water, and it was only up to his knees.','💦🦊'],['Everyone laughed, and Fenn laughed with them. He felt a little silly.','😄🦊'],['"Next time, I will look at the river first," he said. "Then I will jump."','🦊👀']],
+  q:[['What did Tilly tell Fenn to do?','Check the river first','Jump faster','Go home'],['How did Fenn feel at the end?','A little silly, but happy','Very angry','Very sleepy']]}
+);
+/* ---- six more original songs, one for each friend and one for kindness ---- */
+Object.assign(SONGS,{
+ lantern:S4('Hoot\'s Lantern Song','🏮',84,['tower','garden'],['Hoot has a little lantern.','Glow, glow, glow in the night.','Count the pieces, one, two, three.','Four, five, shining bright!','Thank you, thank you, helper friend.']),
+ glow:S4('Zip, Zip, Glow','✨',92,['puzzle','hop'],['Zip, zip, little light.','Blink, blink, shining bright.','Small things matter, yes they do.','One little glow can see us through.']),
+ slow:S4('Step by Step','🐢',78,['explore','wonder','little','trail'],['Step by step I go.','Slow and steady, nice and slow.','Over the stone and by the stream.','Step by step, I reach the sea.']),
+ mkt:S4('Market Day','🧺',100,['market','bakery'],['Apples, apples, red and round.','Coins go clink, clink, clink.','Mira counts and Mira shares.','Everyone gets a turn today.']),
+ wtree:S4('The Word Tree','🍃',90,['tales','pond'],['Plant a word and watch it grow.','Cat and hat and bat and mat.','Little words make bigger words.','Big words make a story tree.']),
+ kind:S4('Kind Hands','💛',80,['feel','bonds','life'],['Kind hands help, kind hands share.','Kind words say, I care.','Wave hello, give a smile.','Kindness makes the whole day shine.'])
+});
+
 /* ===== 01-core.js : helpers, local-only storage, profile model ===== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1252,6 +1341,8 @@ function extraProfile(p){
  p.sr=p.sr||{};p.mast=p.mast||{};p.pg=p.pg||{};p.books=p.books||{};p.journal=p.journal||[];p.certs=p.certs||{};
  p.house=p.house||{room:'cave',items:[]};if(!p.house.items)p.house.items=[];p.dragon=p.dragon||null;if(p.stage==null)p.stage=0;if(p.revDone==null)p.revDone='';
  if(p.bedtime==null)p.bedtime=false;
+ if(!p.tc){p.tc={};try{Object.keys(p.stats||{}).forEach(w=>{if(p.stats[w]&&p.stats[w].a>0)p.tc[w]=1;});}catch(e){}}
+ p.help=p.help||{n:0,ok:0};p.arcDone=p.arcDone||{};p.arcSaid=p.arcSaid||{};
 }
 function fixProfile(p){
  if(p.bv!==2){p.band=[0,1,3,4][p.band]!=null?[0,1,3,4][p.band]:1;p.bv=2;}
@@ -2834,7 +2925,7 @@ const clearBT=()=>{BT.forEach(clearTimeout);BT=[];};
 const lvLabel=n=>['','Short','Medium','Long'][n];
 function viewLib(){
  const p=P(),rec=[0,1,2,3,3][p.band]||1;
- const card=b=>{const done=p.books[b.id];return `<button class="book ${done?'read':''}" data-act="book" data-id="${b.id}" style="--bg:${b.bg}"><span class="be">${b.e}</span><b>${esc(b.t)}</b><small>${lvLabel(b.lv)} story${b.cat==='sleepy'?' · 🌙 bedtime':b.cat==='science'?' · 🔬 science':''}</small>${done?'<span class="bdone" aria-label="Read">✅</span>':''}${b.lv<=rec&&!done?'<span class="bfor">For you</span>':''}</button>`;};
+ const card=b=>{const done=p.books[b.id];return `<button class="book ${done?'read':''} ${b.cat==='fable'?'fable':''}" data-act="book" data-id="${b.id}" style="--bg:${b.bg}"><span class="be">${b.e}</span><b>${esc(b.t)}</b><small>${lvLabel(b.lv)} story${b.cat==='sleepy'?' · 🌙 bedtime':b.cat==='science'?' · 🔬 science':''}</small>${done?'<span class="bdone" aria-label="Read">✅</span>':''}${b.lv<=rec&&!done?'<span class="bfor">For you</span>':''}</button>`;};
  return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Story Library</h2></header>${gin('happy','md')}
  <p class="small" style="text-align:center">Ginny reads aloud and every word lights up. Or tap words and read it yourself!</p>
  <div class="books">${BOOKS.map(card).join('')}</div>
@@ -2881,7 +2972,7 @@ function viewBookQ(b){
 }
 function viewBookEnd(b){
  const p=P();
- return `<section class="screen center"><div class="card">${gin('cheer','lg')}<h2>The end! 🌟</h2><p>You finished <b>${esc(b.t)}</b>.</p><p class="small">${p.books[b.id]?`${Object.keys(p.books).length} book${Object.keys(p.books).length>1?'s':''} read so far.`:''}</p></div>
+ return `<section class="screen center"><div class="card">${gin('cheer','lg')}<h2>The end! 🌟</h2><p>You finished <b>${esc(b.t)}</b>.</p>${b.moral?`<p class="moral">🦉 ${esc(b.moral)}</p>`:''}<p class="small">${p.books[b.id]?`${Object.keys(p.books).length} book${Object.keys(p.books).length>1?'s':''} read so far.`:''}</p></div>
  <div class="row"><button class="btn" data-act="bagain">📖 Read again</button><button class="btn primary" data-act="lib">📚 More stories</button></div></section>`;
 }
 function bookAnswer(v,el){
@@ -2898,7 +2989,7 @@ function bookAnswer(v,el){
 }
 function finishBook(b){
  const p=P();if(!p.books[b.id]){p.books[b.id]={d:today(),n:BK.right};}save();
- sfx('win');bigCheer(2);BK.stage='end';go('book');
+ sfx('win');bigCheer(2);BK.stage='end';go('book');{const bb=BOOKS.find(x=>x.id===BK.id);if(bb&&bb.moral)later(()=>say(bb.moral,'bkm_'+P2(bookIdx(bb.id))),900);}
 }
 /* ---- bedtime mode: breaths, a sleepy story read slowly, then Ginny falls asleep and the screen dims ---- */
 function viewBed(){
@@ -3276,7 +3367,7 @@ function humNotes(s){const r=s.getBoundingClientRect();for(let i=0;i<3;i++){cons
 const SUBJ_NAME={math:['🔢','Numbers'],words:['🔤','Words and stories'],think:['🧩','Think and play'],heart:['💛','Feelings and life'],world:['🔭','Our world']};
 function worldBtn(p,W){return `<button class="world ${W.cls}" data-act="world" data-w="${W.id}"><span class="wem" aria-hidden="true">${W.emoji}</span><span class="wtx"><b>${W.name}</b><small>${W.tag}</small><small>${gemRow(Math.min(p.gems[W.id],GEMS),GEMS)} <span class="sr"> ${Math.min(p.gems[W.id],GEMS)} of ${GEMS} gems</span> · ${LV_NAME[p.skill[W.id]]}</small></span></button>`;}
 function hubTiles(p){
- const v=visWorlds(p),L=[['road','🛤️','My road'],['lib','📚','Stories'],['bed','🌙','Bedtime'],['studio','🎨','Studio'],['cave','🏠',"Ginny's home"]];
+ const v=visWorlds(p),L=[['road','🛤️','My road'],['hgStart','🐉','Help Ginny'],['lib','📚','Stories'],['bed','🌙','Bedtime'],['studio','🎨','Studio'],['cave','🏠',"Ginny's home"]];
  if(v.includes('phonics'))L.push(['phon','🔊','Phonics Path']);
  L.push(['track','🧮','Maths Track']);
  if(v.includes('explore')||p.journal.length)L.push(['journal','🔬','Journal']);
@@ -3297,7 +3388,7 @@ function themeOf(){
  if(screen==='play'||screen==='end')return R.w;if(screen==='story')return ST.w||'home';if(screen==='calm'||screen==='sleep')return 'night';
  if(screen==='book')return BK.bed?'night':'book';if(screen==='bed')return 'night';if(screen==='lib')return 'book';if(screen==='studio')return 'studio';
  if(screen==='cave'||screen==='album')return 'house';
- if(['map','road','stickers','songs','path','phon','journal','track','cert',...CORNER].includes(screen))return 'map';
+ if(['map','road','hg','hgEnd','stickers','songs','path','phon','journal','track','cert',...CORNER].includes(screen))return 'map';
  if(['parent','gate','newProfile'].includes(screen))return 'plain';return 'home';
 }
 function musicFor(){
@@ -3399,7 +3490,7 @@ function viewSongs(){
  <p class="small" style="text-align:center">Tap play, then sing and count along.</p></section>`;
 }
 /* ---- tap feedback: every tap answers at once with a squish and a tiny burst ---- */
-const TAPSEL='.item,.ans-btn,.tile-b,.gchip,.tk,.bigletter,.lt,.phbig,.bl,.bigdigits span,.numrow span,.fr-peek,.fcam';
+const TAPSEL='.world,.hubt,.stop,.book,.item,.ans-btn,.tile-b,.gchip,.tk,.bigletter,.lt,.phbig,.bl,.bigdigits span,.numrow span,.fr-peek,.fcam';
 function tapBurst(x,y){
  if(noMotion())return;
  for(let i=0;i<5;i++){const s=document.createElement('i');s.className='tb';const a=Math.PI*2*i/5+Math.random()*.6;s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.round(Math.cos(a)*26)}px;--dy:${Math.round(Math.sin(a)*26)}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),480);}
@@ -3423,7 +3514,7 @@ function reactTo(el){
 }
 /* ---- living backgrounds: hills drift, a sun or moon follows the clock, weather is a gentle choice ---- */
 const FX_FULL=['home','map','cave','album','lib','phon','journal','track','songs','stickers','path','road','corner','cert'];
-const FX_LIGHT=['play','end','story','book','studio','hatch'];
+const FX_LIGHT=['play','end','story','book','studio','hatch','hg','hgEnd'];
 let lastWx=null;
 function ensureFx(){
  if(document.getElementById('bgfx'))return;
@@ -3448,7 +3539,7 @@ function setWeather(){
 }
 let lastScr=null;
 function afterPolish(){
- updateTod();setWeather();
+ updateTod();setWeather();afterFeel2();afterTeach();afterHG();
  if(lastScr!==screen){lastScr=screen;const s=document.querySelector('#app>.screen');if(s&&!noMotion()){s.classList.add('enter');setTimeout(()=>s.classList.remove('enter'),450);}}
  document.body.dataset.fx=FX_FULL.includes(screen)?'full':(FX_LIGHT.includes(screen)&&!(screen==='book'&&BK.bed))?'light':'off';
  if(screen==='play'||screen==='map'){const l=document.querySelector('.bigletter,.phbig,.bigdigits span:first-child');if(l&&screen==='play')setTimeout(()=>persPlay(l),500);}
@@ -3461,6 +3552,12 @@ setInterval(()=>{if(screen==='play'&&R&&R.patient){const g=document.querySelecto
 function act4(a,el,d){
  switch(a){
   case 'road':go('road');return true;
+  case 'teachSkip':{const p=P();if(R&&R.mode==='teach'){p.tc[R.w]=1;save();beginRound(R.w);}return true;}
+  case 'hgStart':hgStart();return true;
+  case 'hgJudge':hgJudge(d.v);return true;
+  case 'hgPick':hgPick(d.v,el);return true;
+  case 'hgNext':hgNext();return true;
+  case 'arcsay':arcSay();return true;
   case 'doInstall':doInstall();return true;
   case 'swUpdate':swUpdate();return true;
   case 'fpeek':{const f=friendOf(d.id);if(!f)return true;sfx('giggle');say(SPECIAL['fr_'+f.id+'_tap'],'fr_'+f.id+'_tap');const sv=el.querySelector('svg');if(sv){sv.classList.remove('hoppy');void sv.getBoundingClientRect();sv.classList.add('hoppy');}return true;}
@@ -3503,27 +3600,55 @@ function roadStrip(p){
  return `<div class="card roadstrip" aria-label="Ginny's road"><div class="rhead"><b>🛤️ Ginny's road</b><button class="btn small" data-act="road">See all</button></div>
  <div class="rtrack">${win.map(s=>`<div class="rcell ${s.st}">${s.st==='now'?roadGinny(p,s.i):''}${roadStop(s)}</div>`).join('')}</div>
  <div class="rbar" role="img" aria-label="${n} of ${R2.stops.length} stops"><i style="width:${Math.round(100*(R2.now<0?R2.stops.length:R2.now)/R2.stops.length)}%"></i></div>
- <p class="small">${R2.now<0?'You walked the whole road! Pick any stop.':left>0?left+' more stop'+(left>1?'s':'')+' on the road':'The last stop!'}</p></div>`;
+ <p class="small">${R2.now<0?'You walked the whole road! Pick any stop.':left>0?left+' more stop'+(left>1?'s':'')+' on the road':'The last stop!'}</p>${arcCard(p,R2)}</div>`;
 }
 function viewRoad(){
- const p=P(),R2=roadStops(p),n=R2.stops.length,H=n*128+90;
- const pts=R2.stops.map((s,i)=>[i%2?72:28,60+i*128]);
+ const p=P(),R2=roadStops(p),n=R2.stops.length,H=n*128+150;
+ const pts=R2.stops.map((s,i)=>[i%2?72:28,112+i*128]);
  const d=pts.map((q,i)=>i?`C ${pts[i-1][0]} ${q[1]-64}, ${q[0]} ${q[1]-64}, ${q[0]} ${q[1]}`:`M ${q[0]} ${q[1]}`).join(' ');
  return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Ginny's road</h2></header>
  <div class="card pill pathsum">${R2.now<0?'🏆 You walked the whole road!':'📍 Stop '+(R2.now+1)+' of '+n}</div>
  <div class="roadmap" id="roadmap" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" class="rpath"/><path d="${d}" class="rdash"/></svg>
+ ${R2.stops.map((s,i)=>i%5===0?`<div class="rchap" style="top:${pts[i][1]-90}px;${i%2===0?'right':'left'}:6px"><span>${arcOfStop(i).piece} Chapter ${Math.floor(i/5)+1}: ${esc(arcOfStop(i).title)}</span></div>`:'').join('')}
  ${R2.stops.map((s,i)=>`<div class="rpos ${s.st}" style="left:${pts[i][0]}%;top:${pts[i][1]}px">${s.st==='now'?roadGinny(p,i):''}${roadStop(s,true)}${(i+1)%5===0&&i<n-1?'<span class="rsign" aria-hidden="true">🏮</span>':''}</div>`).join('')}
- <div class="rpos end" style="left:50%;top:${60+n*128}px"><span class="rtrophy" aria-hidden="true">🏆</span></div></div>
+ <div class="rpos end" style="left:50%;top:${112+n*128}px"><span class="rtrophy" aria-hidden="true">🏆</span></div></div>
  <p class="small" style="text-align:center">Walk the road one stop at a time. No hurry!</p></section>`;
 }
 Object.assign(V3,{road:viewRoad});
+let arcSpoke=false;
 function afterRoad(){
+ arcSpoke=false;
  const p=P();if(!p||(screen!=='map'&&screen!=='road'))return;
  const R2=roadStops(p),n=R2.now<0?R2.stops.length-1:R2.now;
  if(screen==='road'){const el=document.querySelector('.rpos.now');if(el&&el.scrollIntoView)setTimeout(()=>el.scrollIntoView({block:'center',behavior:noMotion()?'auto':'smooth'}),80);}
- if(R2.stops.length&&p.roadAt!==n){const adv=p.roadAt!=null&&p.roadAt<n;p.roadAt=n;save();if(adv&&screen==='map'){later(()=>{bigCheer(2);sfx('win');},500);}}
+ if(R2.stops.length&&p.roadAt!==n){const adv=p.roadAt!=null&&p.roadAt<n;p.roadAt=n;save();if(adv&&screen==='map'){later(()=>{bigCheer(2);sfx('win');},500);}
+  if(screen==='map')arcSpoke=arcBeat(p,R2,adv);}
  const cur=R2.stops[n];
- if(cur&&R2.now>=0&&!ROAD_SPOKEN[cur.w]&&screen==='map'){ROAD_SPOKEN[cur.w]=1;const g=gen;later(()=>{if(screen==='map')say(SPECIAL['rd_'+cur.w],'rd_'+cur.w);},900);}
+ if(cur&&R2.now>=0&&!ROAD_SPOKEN[cur.w]&&screen==='map'&&!arcSpoke){ROAD_SPOKEN[cur.w]=1;const g=gen;later(()=>{if(screen==='map')say(SPECIAL['rd_'+cur.w],'rd_'+cur.w);},900);}
+}
+
+/* ===== story arcs: every five stops of the road is one chapter with a friend ===== */
+const arcOfStop=i=>ARCS[Math.floor(i/5)%ARCS.length];
+function arcState(p,R2){
+ const dc=R2.now<0?R2.stops.length:R2.now,ca=Math.floor(Math.min(dc,Math.max(0,R2.stops.length-1))/5),a=ARCS[ca%ARCS.length];
+ const inCh=R2.now<0?Math.min(5,R2.stops.length-ca*5):dc-ca*5,key=inCh<=0?'i':ARC_KEYS[Math.min(inCh,5)];
+ return {dc,ca,a,inCh,key,line:a.lines[ARC_KEYS.indexOf(key)],id:'arc_'+(ca%ARCS.length)+'_'+key};
+}
+function arcCard(p,R2){
+ const s=arcState(p,R2),pcs=Array.from({length:5},(_,i)=>`<i class="${i<s.inCh?'on':''}">${s.a.piece}</i>`).join('');
+ return `<div class="arccard"><button class="fcam arcb" data-act="arcsay" aria-label="Hear the story">${friendSVG(s.a.friend)}<span class="bubble sm"><b>📖 Chapter ${s.ca+1}: ${esc(s.a.title)}</b><span>${esc(s.line)}</span></span></button><div class="pieces" role="img" aria-label="${s.inCh} of 5 pieces found">${pcs}</div></div>`;
+}
+function arcSay(){const p=P(),s=arcState(p,roadStops(p));sfx('giggle');say(s.line,s.id);}
+function arcBeat(p,R2,adv){
+ /* called after the road has moved. Speaks each new chapter line once; a finished chapter gets a small celebration. */
+ const s=arcState(p,R2);p.arcSaid=p.arcSaid||{};const said=p.arcSaid;
+ const finished=[];for(let c=0;(c+1)*5<=s.dc;c++)if(!p.arcDone[c])finished.push(c);
+ if(adv&&finished.length){
+  const c=finished[0],a=ARCS[c%ARCS.length];finished.forEach(x=>{p.arcDone[x]=1;});said['arc_'+(c%ARCS.length)+'_f']=1;save();
+  later(()=>{if(screen==='map')story({w:'home',st:'cheer',text:a.lines[5],btn:'Next chapter!',act:'mapGo',friend:a.friend,say:true,sid:'arc_'+(c%ARCS.length)+'_f'});},2200);return true;
+ }
+ if(!said[s.id]){said[s.id]=1;save();later(()=>{if(screen==='map')say(s.line,s.id);},adv?2400:1400);return true;}
+ return false;
 }
 
 /* ===== 16-install.js : offline pack and install. Only the web version (with a manifest) installs; the preview inside Claude does not. ===== */
@@ -3553,6 +3678,202 @@ function installCard(){
  }
  return `<div class="lbl">Offline and install</div><div class="card instc"><p>${st}</p>${how}${SW_STATE==='update'?'<button class="btn" data-act="swUpdate">🔄 Update ready: restart Gintora</button>':''}
  <p class="small">Gintora saves only its own files on this device. Nothing is sent anywhere. Your child's progress stays here too.</p></div>`;
+}
+
+/* ===== 17-feel2.js : counting that sings, world-flavoured taps, Ginny's little quirks, calm during questions, cloud transitions ===== */
+/* 1. counting that sings: right answers on counting questions play a tune, item by item */
+const SING_TYPES=new Set(['count','give','add','sub','add2','sub2','flash','pick2']);
+function singItems(sel){
+ const els=[...document.querySelectorAll(sel||'#scene .item')].filter(e=>!e.classList.contains('leaving')).slice(0,10);
+ if(!els.length)return 0;
+ const step=els.length>6?150:230;
+ els.forEach((e,i)=>later(()=>{if(!noMotion()){e.classList.remove('sing');void e.offsetWidth;e.classList.add('sing');}sfxNum(i+1);},i*step));
+ return els.length*step+250;
+}
+function singCorrect(){return R&&R.q&&SING_TYPES.has(R.q.type)?singItems('#scene .item'):0;}
+/* 2. taps flavoured by the world: sprouts in the garden, bubbles in the sea, stars in space */
+const TAPFX={garden:['🌱','🌼'],meadow:['🍃'],ocean:['🫧'],space:['✨','⭐'],pond:['💧'],bakery:['☁️'],market:['🪙'],trail:['🍂'],tower:['✨'],little:['🌈'],feel:['💛'],tales:['📖'],life:['🌟'],phonics:['🔤'],wonder:['🔭'],explore:['🍃'],puzzle:['🧩'],hop:['⭐'],clock:['⏰'],bonds:['🤝'],map:['⭐'],house:['⭐'],home:['⭐']};
+function tapBurst(x,y){
+ if(noMotion())return;
+ const set=TAPFX[document.body.dataset.theme]||null;
+ for(let i=0;i<5;i++){
+  const s=document.createElement(set?'span':'i');s.className=set?'tbe':'tb';if(set)s.textContent=set[i%set.length];
+  const a=Math.PI*2*i/5+Math.random()*.6,r=set?30:26;
+  s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.round(Math.cos(a)*r)}px;--dy:${Math.round(Math.sin(a)*r-(set?14:0))}px`;
+  document.body.appendChild(s);setTimeout(()=>s.remove(),620);
+ }
+}
+/* 3. Ginny has quirks: a sneeze, a hiccup, a tummy rumble, a yawn at night. Never the same one twice in a row. */
+let lastQuirk=null;
+const QUIRK_SCREENS=['map','road','home','cave','songs','album'];
+function ginRect(){const g=document.querySelector('.screen .ginny, #gin .ginny, .ginny');if(!g)return null;const r=g.getBoundingClientRect();return r.width?{r,g}:null;}
+function qfx(txt,r,dx,dy,cls){
+ const s=document.createElement('span');s.className='qfx '+(cls||'');s.textContent=txt;
+ s.style.cssText=`left:${r.left+r.width*(dx==null?.5:dx)}px;top:${r.top+r.height*(dy==null?.25:dy)}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),1700);
+}
+function rumbleSfx(){if(!DB.settings.sound)return;const c=ctx();if(!c)return;const t=c.currentTime;tone(92,t,.35,{type:'sine',vol:.09});tone(84,t+.3,.4,{type:'sine',vol:.08});}
+const QUIRKS={
+ sneeze(o){const{r,g}=o;g.classList.add('qk-sneeze');setTimeout(()=>g.classList.remove('qk-sneeze'),700);qfx('🔥',r,.85,.35,'flame');qfx('Achoo!',r,.5,.05,'word');sfx('sparkle');},
+ hiccup(o){const{r,g}=o;g.classList.add('qk-hic');setTimeout(()=>g.classList.remove('qk-hic'),900);['🫧','🫧','🫧'].forEach((b,i)=>setTimeout(()=>qfx(b,r,.7+i*.08,.3,'bub'),i*220));qfx('hic!',r,.5,.05,'word');sfx('pop');},
+ rumble(o){const{r,g}=o;g.classList.add('qk-rum');setTimeout(()=>g.classList.remove('qk-rum'),1100);qfx('grrr…',r,.5,.55,'word');rumbleSfx();},
+ yawn(o){const{r,g}=o;g.classList.add('qk-yawn');setTimeout(()=>g.classList.remove('qk-yawn'),1400);qfx('🥱',r,.55,.2,'bub');qfx('zzz',r,.8,.05,'word');},
+ peek(o){const{r}=o;qfx('👀',r,.5,.0,'bub');qfx('hm?',r,.2,.1,'word');}
+};
+function quirkPick(){
+ const tod=document.body.dataset.tod,pool=['sneeze','hiccup','rumble','peek'];
+ if(tod==='night'||tod==='evening')pool.push('yawn','yawn');
+ const ok=pool.filter(q=>q!==lastQuirk);return ok[Math.floor(Math.random()*ok.length)];
+}
+function quirkTick(){
+ setTimeout(quirkTick,11000+Math.random()*9000);
+ if(document.hidden||!DB||noMotion()||!QUIRK_SCREENS.includes(screen)||document.querySelector('.modal'))return;
+ const o=ginRect();if(!o)return;const q=quirkPick();lastQuirk=q;QUIRKS[q](o);
+}
+setTimeout(quirkTick,12000);
+/* 4. calm during questions: the background stands still while the child thinks */
+function setFocus(){document.body.classList.toggle('qfocus',screen==='play'||screen==='hg');}
+/* 5. transitions with meaning: clouds part when Ginny takes you into a world */
+function cloudReveal(){
+ if(noMotion())return;let w=document.getElementById('cwipe');if(w)w.remove();
+ w=document.createElement('div');w.id='cwipe';w.setAttribute('aria-hidden','true');w.innerHTML='<i class="cw l"></i><i class="cw r"></i>';document.body.appendChild(w);setTimeout(()=>w.remove(),1000);
+}
+/* wired from afterPolish */
+let lastScrFx=null;
+function afterFeel2(){
+ setFocus();
+ if(lastScrFx!==screen){const prev=lastScrFx;lastScrFx=screen;if(['map','road'].includes(prev)&&['story','play','hg'].includes(screen))cloudReveal();}
+}
+
+/* ===== 18-teach.js : a 15-second teach card before each new skill: watch Ginny, then try together ===== */
+function startTeach(w){
+ const p=P();if(!p)return go('home');p.tc=p.tc||{};
+ if(p.tc[w])return beginRound(w);
+ R={w,mode:'teach',i:0,total:2,firstTry:0,attempts:0,locked:false,q:null,last:null,counted:0,basket:new Set(),result:null,memWant:null,hidden:false,peeked:false,forceL:LVMIN[w]};
+ nextQ(true);
+}
+function finishTeach(){
+ const p=P(),w=R.w;p.tc[w]=1;save();sfx('gem');
+ story({w,st:'cheer',costume:WORLDS[w].costume,text:SPECIAL.tc_done,btn:'Let us play!',act:'storyRound',say:true,sid:'tc_done'});
+}
+function tcBar(txt,sid){
+ const old=document.getElementById('tcbar');if(old)old.remove();
+ const sc=document.querySelector('#app .screen');if(!sc)return;
+ const d=document.createElement('div');d.id='tcbar';d.className='tcbar';d.innerHTML=`<span>${txt}</span><button class="btn small" data-act="teachSkip">Skip</button>`;
+ const hd=sc.querySelector('header');if(hd)hd.insertAdjacentElement('afterend',d);else sc.prepend(d);
+}
+function teachGlowAnswer(q){
+ const b=[...document.querySelectorAll('.ans-btn')].find(x=>x.dataset.v===String(q.ans));
+ if(b){b.classList.add('glow');reactTo(b);}return b;
+}
+function afterTeach(){
+ if(screen!=='play'||!R||R.mode!=='teach'||R.tcKey===R.i)return;
+ R.tcKey=R.i;const q=R.q,w=R.w,key=R.i;
+ if(R.i===0){
+  R.locked=true;tcBar('👀 '+SPECIAL.tc_watch);
+  later(()=>{
+   const b=teachGlowAnswer(q);let end;
+   if(b){const t=`${SPECIAL.tc_ans} ${ansLabel(q)}!`;msg(t);say(`${SPECIAL.tc_ans} ${ansLabel(q,true)}!`);setG('happy',2000);end=3200;}
+   else{end=Math.min(hint(300)||3000,9000);}
+   later(()=>{if(R&&R.mode==='teach'&&R.i===key){sfx('ok');bigCheer(1);}},end);
+   later(()=>{if(R&&R.mode==='teach'&&R.i===key)nextQ();},end+1300);
+  },4200);
+ }else{
+  tcBar('🙌 '+SPECIAL.tc_try);msg(SPECIAL.tc_try);
+  later(()=>{if(R&&R.mode==='teach'&&!R.locked&&R.attempts===0){teachGlowAnswer(q);hint(300);}},7000);
+ }
+}
+
+/* ===== 19-help.js : Help Ginny. Ginny makes a claim and sometimes gets it wrong. The child checks her work and fixes it. ===== */
+const HG_W=[['🍎','apple','A'],['🏀','ball','B'],['🐱','cat','C'],['🐶','dog','D'],['🥚','egg','E'],['🐟','fish','F'],['🐐','goat','G'],['🎩','hat','H'],['🪁','kite','K'],['🦁','lion','L'],['🌙','moon','M'],['🐷','pig','P'],['☀️','sun','S'],['🌳','tree','T'],['🚐','van','V'],['🦓','zebra','Z']];
+const HG_C=[['🍌','banana','yellow','#ffd93d'],['🍎','apple','red','#ff6b6b'],['🌿','leaf','green','#6bcb77'],['🌊','sea','blue','#4d96ff'],['🍊','orange','orange','#ff9f43'],['🍇','grapes','purple','#9b5de5']];
+const HG_E=['🍎','🐟','⭐','🌸','🍪','🐥','🎈','🧸'];
+let HG=null,hgSaid='';
+const hgPick3=(arr,n)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);};
+function hgMake(p){
+ const b=p.band,kinds=b<=0?['count','colour']:b===1?['count','colour','letter']:b===2?['count','add','letter','colour']:['add','sub','count','letter'];
+ const kind=kinds[rnd(0,kinds.length-1)],right=Math.random()<.5;
+ const e=HG_E[rnd(0,HG_E.length-1)];
+ if(kind==='count'){
+  const max=b<=1?5:10,k=rnd(1,max);let c=k;if(!right){c=k+(Math.random()<.5&&k>1?-1:1);if(c>max+1)c=k-1;if(c<1)c=k+1;}
+  const opts=hgPick3([...new Set([k,k+1,k-1,k+2,k-2].filter(x=>x>=1&&x<=max+2))].filter(x=>x!==k),2).concat([k]);
+  return {kind,right,truth:String(k),claimed:String(c),scene:`<div class="hgitems">${Array.from({length:k},()=>`<span class="item hgi">${e}</span>`).join('')}</div>`,
+   claim:`I counted ${c}. Am I right?`,parts:[[SPECIAL.hg_count_a,'hg_count_a'],[String(c),'n_'+c],[SPECIAL.hg_count_b,'hg_count_b']],opts:hgPick3(opts,3),lab:v=>`<b class="hgnum">${v}</b>`,reveal:`There are ${k}!`,sing:true,spk:`There are ${k}!`};
+ }
+ if(kind==='add'||kind==='sub'){
+  const mx=b<=2?5:b===3?10:20,x=rnd(1,mx),y=rnd(1,Math.min(mx,kind==='sub'?x:mx)),T=kind==='add'?x+y:x-y;
+  let c=T;if(!right){c=T+(Math.random()<.5&&T>0?-1:1);if(c<0)c=T+1;}
+  const op=kind==='add'?'+':'−',opw=kind==='add'?'plus':'minus',oid=kind==='add'?'hg_plus':'hg_minus';
+  const pool=[...new Set([T+1,T-1,T+2,T-2].filter(z=>z>=0))].filter(z=>z!==T);const opts=hgPick3(pool,2).concat([T]);
+  return {kind,right,truth:String(T),claimed:String(c),scene:`<div class="hgeq">${x} ${op} ${y} = <b>${c}</b></div>`,claim:`${x} ${opw} ${y} is ${c}. Am I right?`,
+   parts:[[String(x),'n_'+x],[SPECIAL[oid],oid],[String(y),'n_'+y],[SPECIAL.hg_is,'hg_is'],[String(c),'n_'+c],[SPECIAL.hg_count_b,'hg_count_b']],opts:hgPick3(opts,3),lab:v=>`<b class="hgnum">${v}</b>`,reveal:`${x} ${opw} ${y} is ${T}!`,sing:false,spk:`${x} ${opw} ${y} is ${T}!`};
+ }
+ if(kind==='colour'){
+  const it=HG_C[rnd(0,HG_C.length-1)],other=HG_C.filter(z=>z[2]!==it[2]),c=right?it:other[rnd(0,other.length-1)];
+  const opts=hgPick3(HG_C.filter(z=>z[2]!==it[2]),2).map(z=>z[2]).concat([it[2]]);
+  return {kind,right,truth:it[2],claimed:c[2],scene:`<div class="hgbig">${it[0]}</div>`,claim:`A ${it[1]} is ${c[2]}. Am I right?`,parts:null,opts:hgPick3(opts,3),
+   lab:v=>{const z=HG_C.find(y=>y[2]===v);return `<span class="hgdot" style="background:${z[3]}"></span><b>${v}</b>`;},reveal:`A ${it[1]} is ${it[2]}!`,sing:false,spk:`A ${it[1]} is ${it[2]}!`};
+ }
+ const it=HG_W[rnd(0,HG_W.length-1)],others=HG_W.filter(z=>z[2]!==it[2]),c=right?it:others[rnd(0,others.length-1)];
+ const opts=hgPick3(others,2).map(z=>z[2]).concat([it[2]]);
+ return {kind:'letter',right,truth:it[2],claimed:c[2],scene:`<div class="hgbig">${it[0]}</div>`,claim:`${it[1]} starts with ${c[2]}. Am I right?`,parts:null,opts:hgPick3(opts,3),lab:v=>`<b class="hgnum">${v}</b>`,reveal:`${it[1]} starts with ${it[2]}!`,sing:false,spk:`${it[1]} starts with ${it[2]}!`};
+}
+function hgStart(){HG={i:0,total:5,ok:0,q:null,step:'judge',tries:0,locked:false};hgNext(true);}
+function hgNext(first){
+ if(!first)HG.i++;
+ if(HG.i>=HG.total)return hgFinish();
+ HG.q=hgMake(P());HG.step='judge';HG.tries=0;hgSaid='';go('hg');
+}
+function viewHG(){
+ const q=HG.q,st=HG.step;
+ const h=st==='judge'?esc(q.claim):st==='fix'?esc(SPECIAL.hg_fixme+' '+SPECIAL.hg_which):esc(q.reveal);
+ const body=st==='judge'?`<div class="answers two"><button class="ans-btn hgbtn" data-act="hgJudge" data-v="yes"><span>👍</span><b>Yes</b></button><button class="ans-btn hgbtn" data-act="hgJudge" data-v="no"><span>🤔</span><b>Not quite</b></button></div>`
+  :st==='fix'?`<div class="answers">${q.opts.map(v=>`<button class="ans-btn hgbtn" data-act="hgPick" data-v="${esc(v)}">${q.lab(v)}</button>`).join('')}</div>`
+  :`<div class="row"><button class="btn primary" data-act="hgNext">${HG.i+1>=HG.total?'Finish ➡️':'Next ➡️'}</button></div>`;
+ return `<section class="screen hgs"><header class="bar"><button class="btn" data-act="map" aria-label="Back to worlds">⬅️</button>
+ <div class="dots" role="img" aria-label="Question ${HG.i+1} of ${HG.total}">${Array.from({length:HG.total},(_,i)=>`<i class="${i<HG.i?'d':i===HG.i?'c':''}"></i>`).join('')}</div><span style="width:56px"></span></header>
+ <div class="tagrow"><span class="chip">🐉 Help Ginny</span></div>
+ <div class="card pq">${gin('think','sm','gin',{})}<h2 class="prompt">${h}</h2></div>
+ <div class="card scene" id="scene">${q.scene}</div><div class="msg" id="msg" aria-live="polite"></div>${body}</section>`;
+}
+function hgAfter(good,msgText,ms){
+ sfx(good?'ok':'oops');if(good){bigCheer(1);setG('cheer',1500);}msg(msgText);
+}
+function hgJudge(v){
+ const q=HG.q,sayRight=v==='yes';if(HG.locked)return;
+ if(sayRight===q.right){
+  if(q.right){HG.locked=true;sfx('ok');bigCheer(1);setG('cheer',1500);msg('🎉 '+SPECIAL.hg_right);say(SPECIAL.hg_right,'hg_right');if(HG.tries===0)HG.ok++;logToday(true);later(()=>{HG.locked=false;hgNext();},2200);}
+  else{HG.step='fix';hgSaid='';go('hg');}
+ }else{
+  HG.tries++;logToday(false);HG.step='show';go('hg');
+  later(()=>{msg(SPECIAL.hg_together);say(SPECIAL.hg_together,'hg_together');},500);
+  later(()=>{const d=q.sing?singItems('#scene .item'):0;later(()=>{msg(q.reveal);say(q.spk);setG('happy',1800);},d+300);},1800);
+ }
+}
+function hgPick(v,el){
+ const q=HG.q;if(HG.locked)return;
+ if(v===q.truth){HG.locked=true;sfx('ok');bigCheer(1);setG('cheer',1500);if(el)el.classList.add('right');msg('🎉 '+SPECIAL.hg_thanks);say(SPECIAL.hg_thanks,'hg_thanks');if(HG.tries===0)HG.ok++;logToday(true);later(()=>{HG.locked=false;hgNext();},2200);}
+ else{HG.tries++;if(el){el.disabled=true;el.classList.add('miss');}sfx('oops');setG('oops',1200);
+  if(HG.tries>=2){HG.step='show';logToday(false);go('hg');later(()=>{msg(q.reveal);say(q.spk);if(q.sing)singItems('#scene .item');},600);}
+  else{const i=rnd(0,RETRY.length-1);msg(RETRY[i]);say(RETRY[i],idx('retry',i));}}
+}
+function hgFinish(){
+ const p=P(),stars=HG.ok>=4?3:HG.ok>=2?2:1;p.help.n++;p.help.ok+=HG.ok;save();
+ HG.stars=stars;sfx('gem');go('hgEnd');
+}
+function viewHGEnd(){
+ const p=P();
+ return `<section class="screen center"><div class="card">${gin('cheer','lg',null,{costume:'badge'})}<h2>${esc(SPECIAL.hg_end)}</h2>
+ <div class="stars" role="img" aria-label="${HG.stars} of 3 stars">${[1,2,3].map(i=>`<span class="${i<=HG.stars?'on':'off'}">⭐</span>`).join('')}</div>
+ <p class="small">You checked Ginny's work ${p.help.n} time${p.help.n>1?'s':''}. Helping others learn helps you learn too.</p>${friendCameo('hoot','cheer')}</div>
+ <div class="row"><button class="btn" data-act="map">🗺️ Worlds</button><button class="btn primary" data-act="hgStart">🐉 Help again</button></div></section>`;
+}
+Object.assign(V3,{hg:viewHG,hgEnd:viewHGEnd});
+function afterHG(){
+ if(screen==='hgEnd'&&hgSaid!=='end'){hgSaid='end';later(()=>say(SPECIAL.hg_end,'hg_end'),500);return;}
+ if(screen!=='hg'||!HG)return;
+ const key=HG.i+HG.step+HG.tries;if(hgSaid===key)return;hgSaid=key;
+ if(HG.step==='judge'){const q=HG.q;later(()=>{if(q.parts)sayParts(q.parts);else say(q.claim);},500);}
+ else if(HG.step==='fix'){later(()=>say(SPECIAL.hg_fixme+' '+SPECIAL.hg_which),400);}
 }
 
 /* ===== 06-flow.js : render, game flow, events ===== */
@@ -3624,7 +3945,7 @@ function finishQuest(){
 function startRound(w){
  const p=P();if(!p)return go('home');
  if(!p.seen[w]){p.seen[w]=1;save();return story({w,st:'wave',costume:WORLDS[w].costume,text:STORY[w].intro,btn:'Let us go!',act:'storyRound',say:true,sid:'story_'+w+'_intro',friend:WORLD_FRIEND[w]});}
- beginRound(w);
+ startTeach(w);
 }
 function beginRound(w){
  const p=P(),miss=p.lastMiss[w]||null;
@@ -3635,7 +3956,7 @@ function beginRound(w){
 function nextQ(first){
  gen++;
  if(!first)R.i++;
- if(R.i>=R.total)return R.mode==='quest'?finishQuest():R.mode==='mission'?finishMission():R.mode==='review'?finishReview():R.mode==='check'?finishCheck():finishRound();
+ if(R.i>=R.total)return R.mode==='teach'?finishTeach():R.mode==='quest'?finishQuest():R.mode==='mission'?finishMission():R.mode==='review'?finishReview():R.mode==='check'?finishCheck():finishRound();
  const lim=DB.settings.breakMin;
  if((R.mode==='round'||R.mode==='mission')&&lim&&playMs>=lim*60000){playMs=0;return go('break');}
  if(R.steps&&R.mode!=='round'){const stp=R.steps[R.i];if(typeof stp==='string')R.w=stp;else{R.w=stp.w;R.forceL=stp.L;}}
@@ -3644,6 +3965,7 @@ function nextQ(first){
  go('play');
 }
 function rec(ok){
+ if(R.mode==='teach')return;
  logToday(ok);
  if(R.mode==='quest'){const w=R.w;R.qs[w].push({lv:R.lv[w],ok});R.lv[w]=clamp(R.lv[w]+(ok?1:-1),LVMIN[w],LVMAX[w]);save();return;}
  const p=P(),w=R.w,st=p.stats[w];st.a++;if(ok)st.c++;
@@ -3676,7 +3998,8 @@ function success(btn){
  else if(R.q.fact){m='Yes! '+R.q.fact;say(m,R.q.fid||('wf_'+R.q.lv+'_'+String(R.q.idx+1).padStart(2,'0')));if(R.q.type==='xplore')addJournal(R.q);}
  else{const i=rnd(0,PRAISE.length-1);m=PRAISE[i];say(m,idx('praise',i));if(i===0)sfx('roar');}
  if(R.lvUp){R.lvUp=false;m+=' '+SPECIAL.level_up;bigCheer(2);}else if(R.streak>=5&&R.streak%5===0){bigCheer(2);say(SPECIAL.streak,'streak');}else if(ok)bigCheer(1);
- msg('🎉 '+m);later(()=>nextQ(),R.q.fact?3600:1700);
+ msg('🎉 '+m);try{if(ok&&navigator.vibrate&&!noMotion())navigator.vibrate(12);}catch(e){}
+ const sd=singCorrect();later(()=>nextQ(),Math.max(R.q.fact?3600:1700,sd+800));
 }
 function hintText(q){
  const seq=(s,c)=>Array.from({length:c},(_,i)=>s*(i+1)).join(', ');
@@ -3801,10 +4124,10 @@ document.addEventListener('click',e=>{
   case 'saveNew':{
    const name=(F.name||'').trim().slice(0,12)||('Player '+(DB.profiles.length+1));
    const p=Object.assign({id:'p'+Date.now().toString(36)+rnd(0,999),name,avatar:F.avatar,band:F.band},blankProfile(F.band));
-   DB.profiles.push(p);DB.last=p.id;save();playMs=0;H={taps:0};go('hatch');break;}
+   extraProfile(p);DB.profiles.push(p);DB.last=p.id;save();playMs=0;H={taps:0};go('hatch');break;}
   case 'egg':H.taps++;sfx(H.taps>=3?'hatch':'crack');if(H.taps>=3)say(SPECIAL.ginny_hello,'ginny_hello');render();break;
   case 'hatchGo':{const p=P();p.hatched=true;save();questIntro();break;}
-  case 'storyGo':{const s=ST;if(s.act==='storyRound')beginRound(s.w);else if(s.act==='questStart')startQuest();else if(s.act==='firstRound')startRound(s.w2);else go('map');break;}
+  case 'storyGo':{const s=ST;if(s.act==='storyRound')startTeach(s.w);else if(s.act==='questStart')startQuest();else if(s.act==='firstRound')startRound(s.w2);else go('map');break;}
   case 'storyGo2':{const s=ST,p=P();if(s.act2==='questSkip'){p.quest=true;save();go('map');}else go('map');break;}
   case 'questAgain':{DB.last=d.id;const p=P();p.quest=false;save();questIntro();break;}
   case 'world':startRound(d.w);break;
@@ -3841,7 +4164,7 @@ document.addEventListener('change',e=>{if(e.target.id==='voiceSel'){DB.settings.
  if(e.target.id==='festSel'){DB.settings.fest=e.target.value;save();render();return;}
  if(e.target.id==='breakSel'){DB.settings.breakMin=+e.target.value;save();}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gate-in'){const b=document.querySelector('[data-act=gateGo]');if(b)b.click();}});
-if(location.hash==='#qa'){window.__lh=()=>LH;window.__txt=()=>({PRAISE,RETRY,STEMS,SPECIAL,SONGS,FRIENDS});window.__qa=()=>({q:R&&R.q,screen});window.__mk=(w,L,b)=>makeQ(w,L,b);window.__start=b=>START[b];window.__clip=v=>{CLIP_PACK=!!v;};window.__say=(t,id)=>say(t,id);window.__audio=()=>curAudio?{paused:curAudio.paused,t:curAudio.currentTime}:null;window.__R=()=>R;window.__go=(s)=>go(s);window.__db=()=>DB;window.__save=()=>save();window.__mk2=(w,L,b)=>makeQ(w,L,b);window.__chk=(q,wrong)=>{R=R||{hidden:false,peeks:0,basket:new Set()};return{prompt:promptOf(q),parts:partsOf(q),scene:sceneHTML(q),ans:answersHTML(q),diag:diagnose(q,wrong),hint:null};};window.__quest=()=>startQuest();window.__ans=()=>{const a=document.querySelector('.ans-btn[data-v="'+R.q.ans+'"]');if(a)a.click();else onAnswer(String(R.q.ans),{disabled:0,classList:{add(){}}});};window.__fix=p=>fixProfile(p);window.__learn=()=>({sr:P().sr,mast:P().mast,pg:P().pg});window.__vis=(b)=>{const p={band:b,gems:Object.fromEntries(WIDS.map(w=>[w,0])),stars:Object.fromEntries(WIDS.map(w=>[w,0]))};const o=DB.settings.allWorlds;DB.settings.allWorlds=false;const v=visWorlds(p);DB.settings.allWorlds=o;return v;};}
+if(location.hash==='#qa'){window.__lh=()=>LH;window.__txt=()=>({PRAISE,RETRY,STEMS,SPECIAL,SONGS,FRIENDS,BOOKS,ARCS});window.__hg=()=>HG;window.__quirk=()=>{const o=ginRect();if(!o)return 0;['sneeze','hiccup','rumble','yawn','peek'].forEach(k=>QUIRKS[k](o));return document.querySelectorAll('.qfx').length;};window.__rset=o=>{R=o;};window.__tstart=w=>startTeach(w);window.__qa=()=>({q:R&&R.q,screen});window.__mk=(w,L,b)=>makeQ(w,L,b);window.__start=b=>START[b];window.__clip=v=>{CLIP_PACK=!!v;};window.__say=(t,id)=>say(t,id);window.__audio=()=>curAudio?{paused:curAudio.paused,t:curAudio.currentTime}:null;window.__R=()=>R;window.__go=(s)=>go(s);window.__db=()=>DB;window.__save=()=>save();window.__mk2=(w,L,b)=>makeQ(w,L,b);window.__chk=(q,wrong)=>{R=R||{hidden:false,peeks:0,basket:new Set()};return{prompt:promptOf(q),parts:partsOf(q),scene:sceneHTML(q),ans:answersHTML(q),diag:diagnose(q,wrong),hint:null};};window.__quest=()=>startQuest();window.__ans=()=>{const a=document.querySelector('.ans-btn[data-v="'+R.q.ans+'"]');if(a)a.click();else onAnswer(String(R.q.ans),{disabled:0,classList:{add(){}}});};window.__fix=p=>fixProfile(p);window.__learn=()=>({sr:P().sr,mast:P().mast,pg:P().pg});window.__vis=(b)=>{const p={band:b,gems:Object.fromEntries(WIDS.map(w=>[w,0])),stars:Object.fromEntries(WIDS.map(w=>[w,0]))};const o=DB.settings.allWorlds;DB.settings.allWorlds=false;const v=visWorlds(p);DB.settings.allWorlds=o;return v;};}
 render();
 
 })();

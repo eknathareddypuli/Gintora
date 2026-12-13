@@ -21,7 +21,7 @@ with sync_playwright() as p:
     # skip quest quickly: mark done in db
     pg.evaluate("()=>{const d=window.__db();d.profiles[0].quest=true;window.__save();window.__go('map');}")
     pg.wait_for_selector('.worlds')
-    pg.click('[data-w=feel]'); pg.wait_for_selector('[data-act=storyGo]'); pg.click('[data-act=storyGo]'); pg.wait_for_selector('#scene')
+    pg.click('[data-w=feel]'); pg.wait_for_selector('[data-act=storyGo]'); pg.click('[data-act=storyGo]'); pg.wait_for_selector('[data-act=teachSkip],#scene'); (pg.click('[data-act=teachSkip]') if pg.query_selector('[data-act=teachSkip]') else None); pg.wait_for_selector('#scene')
     seen=set();n=0
     for w in NEW+OLD:
         for L in range(1 if w in('trail','bakery') else 0,LV[w]+1):

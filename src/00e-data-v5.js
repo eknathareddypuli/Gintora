@@ -1,0 +1,40 @@
+/* ===== 00e-data-v5.js : story arcs, teach-card and Help Ginny lines, fables, more songs. All original. ===== */
+const ARCS=[
+ {id:'lantern',title:'The Lost Lantern',friend:'hoot',piece:'🏮',lines:['Oh no! Hoot\'s night lantern broke into five pieces. Will you help find them?','Piece one! It was hiding under a big leaf.','Piece two! It was glowing in the pond.','Piece three! Hoot is hooting happily.','Piece four! Just one more to find.','Piece five! The lantern is whole again. Thank you, helper!']},
+ {id:'glow',title:'Zip\'s Glow Party',friend:'zip',piece:'✨',lines:['Zip is planning a glow party, but the fireflies\' lights are dim. Let us find five sparkles!','One sparkle! It twinkled in the grass.','Two sparkles! Zip does a happy zoom.','Three sparkles! The fireflies are starting to glow.','Four sparkles! Almost time for the party.','Five sparkles! The whole sky is glowing. What a party!']},
+ {id:'sea',title:'Tilly\'s Walk to the Sea',friend:'tilly',piece:'🐚',lines:['Tilly wants to see the sea. It is a long way, and she walks slowly. Walk with her!','Step one! Tilly found a shell on the path.','Step two! A cool stream to splash in.','Step three! Tilly can smell salty air.','Step four! Tilly can hear the waves.','The sea! Tilly dips her toes. Slow and steady got her here.']},
+ {id:'market',title:'Mira\'s Market Day',friend:'mira',piece:'🧺',lines:['Mira\'s market stall is empty! Help her find five baskets of good things.','A basket of shiny apples!','A basket of warm bread!','A basket of sweet mangoes!','A basket of crunchy carrots!','The last basket is full! Mira\'s stall is ready. Everyone shares and smiles.']},
+ {id:'tree',title:'Fenn\'s Story Tree',friend:'fenn',piece:'🍃',lines:['Fenn wants to grow a story tree. Each leaf is a new word. Help find five leaves!','Leaf one! The word is sun.','Leaf two! The word is moon.','Leaf three! The word is star.','Leaf four! The word is home.','Leaf five! The story tree is tall and green. Fenn tells the first story.']}
+];
+const ARC_KEYS=['i','b1','b2','b3','b4','f'];
+ARCS.forEach((a,ai)=>a.lines.forEach((l,k)=>{SPECIAL['arc_'+ai+'_'+ARC_KEYS[k]]=l;}));
+Object.assign(SPECIAL,{
+ tc_watch:'Watch me!',tc_try:'Now we try it together!',tc_ans:'The answer is',tc_done:'You learned it! Now it is your turn to play.',
+ hg_intro:'I am still learning! Can you check my work?',hg_right:'Yes, I was right! Thank you for checking.',hg_fixme:'Oh! Can you fix it for me?',
+ hg_thanks:'Thank you for fixing it! Now I know.',hg_together:'Let us check it together.',hg_count_a:'I counted',hg_count_b:'Am I right?',
+ hg_plus:'plus',hg_minus:'minus',hg_is:'is',hg_end:'You are a great helper! Thank you!',hg_yes:'Yes, you are right',hg_no:'Hmm, not quite',hg_which:'What is the right answer?'
+});
+/* ---- six original fables: a short lesson at the end, read aloud like any other book ---- */
+BOOKS.push(
+ {id:'tillyrace',t:'Tilly and the Big Race',e:'🐢',lv:2,cat:'fable',bg:'#e0f6e4',moral:'Keep going and you will get there.',pages:[['Zip the firefly zoomed around the pond. "I am the fastest!" he said.','✨💨'],['Tilly the turtle smiled. "Let us race to the big rock."','🐢🪨'],['Zoom! Zip flew off. Tilly walked, step by step.','✨🐢'],['Zip stopped to look at the flowers. Then he stopped to chase a moth.','🌼🦋'],['Tilly did not stop. Step by step, she kept walking.','🐢👣'],['Tilly touched the big rock first. Zip could not believe it!','🪨🐢'],['"Going slowly is fine," said Tilly. "What matters is that we keep going."','🐢💚']],
+  q:[['Who touched the rock first?','Tilly','Zip','Nobody'],['Why did Zip lose?','He kept stopping','He was too slow','He fell asleep']]},
+ {id:'berries',t:'Fenn and the Shiny Berries',e:'🍓',lv:2,cat:'fable',bg:'#ffe6e6',moral:'Sharing makes everyone happy.',pages:[['Fenn the fox found a bush full of shiny berries.','🦊🍓'],['"All mine!" said Fenn. He picked every berry.','🧺🍓'],['He ate and ate. Soon his tummy felt too full.','😮‍💨🍓'],['Mira the mouse came by. She was hungry and had no food.','🐭😟'],['Fenn looked at his basket. There were so many berries!','🧺🍓🍓'],['"Please, take some," said Fenn. Mira smiled a big smile.','🐭😊'],['Fenn felt warm inside. Sharing felt better than eating alone.','🦊💛']],
+  q:[['What did Fenn find?','Shiny berries','A big rock','A small drum'],['What did Fenn do in the end?','He shared','He hid them','He threw them']]},
+ {id:'button',t:'Mira and the Lost Button',e:'🔘',lv:1,cat:'fable',bg:'#fff0d8',moral:'Be kind and help others.',pages:[['Mira finds a red button.','🐭🔴'],['It is not hers.','🤔🔘'],['She asks Hoot. "Not mine," says Hoot.','🦉🔘'],['She asks Fenn. "Not mine," says Fenn.','🦊🔘'],['Tilly has a coat with no button.','🐢🧥'],['Mira gives it to Tilly.','🐭🎁'],['Tilly smiles. Mira smiles too.','🐢😊🐭']],
+  q:[['What did Mira find?','A button','A shell','A nut']]},
+ {id:'hootask',t:'Hoot Asks for Help',e:'🦉',lv:2,cat:'fable',bg:'#e6e6ff',moral:'Asking for help is brave.',pages:[['Hoot had a big bag of acorns to carry home.','🦉🌰'],['The bag was very heavy. Hoot\'s wings felt tired.','🎒😓'],['"I can do it alone," he said. But he could not lift it.','🦉💪'],['Tilly came by. "Do you need help?" she asked.','🐢💬'],['Hoot felt shy. Then he took a breath. "Yes, please."','🦉🌬️'],['Tilly pushed and Hoot pulled. Together, they got the bag home.','🐢🦉🏡'],['"Asking for help is brave," said Hoot. "Thank you, friend."','🦉💛']],
+  q:[['What was Hoot carrying?','Acorns','Books','Shells'],['Who helped Hoot?','Tilly','Zip','Fenn']]},
+ {id:'zipglow',t:'Zip\'s Little Light',e:'✨',lv:1,cat:'fable',bg:'#1f2350',moral:'Small things matter too.',pages:[['Zip is a tiny firefly.','🪰✨'],['His light is very small.','✨'],['The big lamps are bright.','💡💡'],['Zip feels too tiny.','😔✨'],['Night comes. The lamps go dark.','🌙🌑'],['Zip glows. Glow, glow, glow.','✨✨✨'],['Now everyone can see the way home.','🏡✨']],
+  q:[['What is Zip?','A firefly','A bee','A bird']]},
+ {id:'boast',t:'Fenn and the Big Boast',e:'🦊',lv:3,cat:'fable',bg:'#dff1ff',moral:'Think first, and laugh at your mistakes.',pages:[['One sunny day, Fenn the fox told his friends, "I can jump over the whole river!"','🦊🌊'],['"It looks very wide," said Tilly. "Maybe you should check first."','🐢🤔'],['"I do not need to check," said Fenn. "I am the best jumper in the forest."','🦊😎'],['He took a big run and leaped as high as he could.','🏃🦊'],['Splash! He landed in the shallow water, and it was only up to his knees.','💦🦊'],['Everyone laughed, and Fenn laughed with them. He felt a little silly.','😄🦊'],['"Next time, I will look at the river first," he said. "Then I will jump."','🦊👀']],
+  q:[['What did Tilly tell Fenn to do?','Check the river first','Jump faster','Go home'],['How did Fenn feel at the end?','A little silly, but happy','Very angry','Very sleepy']]}
+);
+/* ---- six more original songs, one for each friend and one for kindness ---- */
+Object.assign(SONGS,{
+ lantern:S4('Hoot\'s Lantern Song','🏮',84,['tower','garden'],['Hoot has a little lantern.','Glow, glow, glow in the night.','Count the pieces, one, two, three.','Four, five, shining bright!','Thank you, thank you, helper friend.']),
+ glow:S4('Zip, Zip, Glow','✨',92,['puzzle','hop'],['Zip, zip, little light.','Blink, blink, shining bright.','Small things matter, yes they do.','One little glow can see us through.']),
+ slow:S4('Step by Step','🐢',78,['explore','wonder','little','trail'],['Step by step I go.','Slow and steady, nice and slow.','Over the stone and by the stream.','Step by step, I reach the sea.']),
+ mkt:S4('Market Day','🧺',100,['market','bakery'],['Apples, apples, red and round.','Coins go clink, clink, clink.','Mira counts and Mira shares.','Everyone gets a turn today.']),
+ wtree:S4('The Word Tree','🍃',90,['tales','pond'],['Plant a word and watch it grow.','Cat and hat and bat and mat.','Little words make bigger words.','Big words make a story tree.']),
+ kind:S4('Kind Hands','💛',80,['feel','bonds','life'],['Kind hands help, kind hands share.','Kind words say, I care.','Wave hello, give a smile.','Kindness makes the whole day shine.'])
+});

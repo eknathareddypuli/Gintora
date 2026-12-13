@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm');
-const src=fs.readFileSync('00-data.js','utf8')+'\n'+fs.readFileSync('00b-data-worlds.js','utf8')+'\n'+fs.readFileSync('00c-data-v3.js','utf8')+'\n'+fs.readFileSync('00d-data-v4.js','utf8')+`
+const src=fs.readFileSync('00-data.js','utf8')+'\n'+fs.readFileSync('00b-data-worlds.js','utf8')+'\n'+fs.readFileSync('00c-data-v3.js','utf8')+'\n'+fs.readFileSync('00d-data-v4.js','utf8')+'\n'+fs.readFileSync('00e-data-v5.js','utf8')+`
 ;globalThis.D={PUNITS,PG,PSND,PWORDS,PSENT,EXPLORE,XTOPICS,LH,BOOKS,STAGES,NW,DEN,WORLDS,PRAISE,RETRY,STEMS,DIAG,SPECIAL,STORY,FINALE,SONGS,idx,LETTERS,INIT,LETNAME,LETSND,WORDS3,WORDS4,RHYMES,ANIMALS,COLOURS,SHAPES,WONDER,KIND,LIFE,FSIT,FEELS,BLEND,SIGHT,FILL,READP,SEQS,COMP,ITEMS};`;
 const ctx={};vm.createContext(ctx);vm.runInContext(src,ctx);const D=ctx.D;
 const rows=[];const add=(id,cat,text,dir)=>rows.push([id,cat,text,dir]);
@@ -50,6 +50,7 @@ const kw=new Set();Object.values(D.PG).forEach(v=>kw.add(v[2]));D.PWORDS.forEach
 D.PSENT.forEach((s,i)=>add('psn_'+P3(i),'sentence',s[0],'Read slowly and clearly, like a first reader'));
 D.EXPLORE.forEach((lv,L)=>lv.forEach((k,i)=>{add('xq_'+L+'_'+P3(i),'explorer question',k[1],'Curious, clear question');add('xf_'+L+'_'+P3(i),'explorer fact','Yes! '+k[5],'Delighted, then a clear friendly fact');add('xj_'+L+'_'+P3(i),'explorer fact',k[5],'Clear friendly fact');}));
 D.LH.forEach((k,i)=>{add('lh_'+P3(i),'life skill',k[2],'Warm and clear, like a friend asking a question');add('lhf_'+P3(i),'life skill','Yes! '+k[5],'Warm, gentle reason');});
+D.BOOKS.forEach((b,bi)=>{if(b.moral)add('bkm_'+P2(bi),'storybook',b.moral,'Storyteller, warm, a short pause before the lesson');});
 D.BOOKS.forEach((b,bi)=>b.pages.forEach((p,i)=>add('bk_'+P3(bi)+'_'+P3(i),'storybook',p[0],'Storyteller, '+(b.cat==='sleepy'?'slow, soft and sleepy, getting quieter':'warm and expressive')+'. One beat before the end of each page')));
 fs.writeFileSync('/home/claude/out/voice-script.csv','id,category,text,direction\n'+rows.map(r=>r.map(csv).join(',')).join('\n')+'\n');
 console.log('rows',rows.length);

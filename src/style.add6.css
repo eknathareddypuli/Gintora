@@ -1,0 +1,47 @@
+/* ===== style.add6.css : counting tune, world taps, quirks, calm during questions, cloud transitions, teach card, Help Ginny, story arcs ===== */
+/* counting that sings: items bounce one by one with their note */
+.item.sing{animation:itemSing .5s var(--spring)}@keyframes itemSing{0%{transform:scale(1)}30%{transform:translateY(-14px) scale(1.2,.9)}60%{transform:translateY(0) scale(.92,1.1)}100%{transform:scale(1)}}
+/* world-flavoured tap bursts */
+.tbe{position:fixed;z-index:70;pointer-events:none;font-size:15px;line-height:1;margin:-8px 0 0 -8px;animation:tbe .6s var(--ease-out) forwards}
+@keyframes tbe{0%{transform:scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
+/* Ginny's quirks */
+.qfx{position:fixed;z-index:65;pointer-events:none;transform:translate(-50%,0);font-size:1.5rem;animation:qfxUp 1.5s var(--ease-out) forwards}
+.qfx.word{font-size:.95rem;font-weight:800;color:var(--ink);background:#fff;border-radius:12px;padding:2px 8px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.qfx.flame{font-size:1.1rem;animation:qfxFlame 1s var(--ease-out) forwards}.qfx.bub{animation:qfxUp 1.6s ease-out forwards}
+@keyframes qfxUp{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-48px) scale(1)}}
+@keyframes qfxFlame{0%{opacity:0;transform:translate(-50%,0) scale(.3)}30%{opacity:1;transform:translate(10px,-4px) scale(1.2)}100%{opacity:0;transform:translate(40px,-14px) scale(.6)}}
+.qk-sneeze{animation:qkSneeze .6s ease-in-out}@keyframes qkSneeze{0%{transform:none}30%{transform:translateY(3px) scale(1.04,.94) rotate(-4deg)}50%{transform:translateY(-6px) scale(.96,1.06) rotate(6deg)}100%{transform:none}}
+.qk-hic{animation:qkHic .8s ease-out}@keyframes qkHic{0%,40%{transform:none}10%{transform:translateY(-8px)}50%{transform:translateY(-6px)}}
+.qk-rum{animation:qkRum 1s ease-in-out}@keyframes qkRum{0%,100%{transform:none}20%,60%{transform:scale(1.03,.98)}40%,80%{transform:scale(.98,1.02)}}
+.qk-yawn{animation:qkYawn 1.3s ease-in-out}@keyframes qkYawn{0%,100%{transform:none}40%,60%{transform:translateY(-4px) scale(.96,1.08)}}
+/* calm during questions: background stands still */
+body.qfocus .amb *,body.qfocus #bgfx *,body.qfocus .fr,body.qfocus .fr *,body.qfocus #wx span{animation-play-state:paused!important}
+/* clouds part when Ginny takes you into a world */
+#cwipe{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
+.cw{position:absolute;top:-10%;bottom:-10%;width:62%;background:radial-gradient(closest-side,#fff 55%,rgba(255,255,255,0) 100%);will-change:transform}
+.cw.l{left:-12%;animation:cwL .9s var(--ease-io) .08s both}.cw.r{right:-12%;animation:cwR .9s var(--ease-io) .08s both}
+@keyframes cwL{to{transform:translateX(-115%)}}@keyframes cwR{to{transform:translateX(115%)}}
+/* hills move with transform only (cheaper than animating a mask) */
+@keyframes hillx{to{transform:translateX(-600px)}}
+/* teach card */
+.tcbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 8px 6px;padding:8px 12px;border-radius:18px;background:#fff6d6;border:3px solid #ffd36b;font-weight:800;animation:scrIn .3s var(--ease-out)}
+.tcbar .btn.small{padding:6px 12px;font-size:.85rem;min-height:0;opacity:.85}
+.ans-btn.glow{outline:5px solid #ffd36b;animation:ansGlow 1s ease-in-out infinite}@keyframes ansGlow{50%{transform:scale(1.06)}}
+/* Help Ginny */
+.hgitems{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:2.2rem;padding:6px}.hgeq{font-size:2.6rem;font-weight:900;text-align:center;padding:12px}.hgbig{font-size:5rem;text-align:center;line-height:1.1;padding:6px}
+.hgbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:88px}.hgbtn span{font-size:2.2rem}.hgbtn b{font-size:1.25rem}.hgbtn .hgnum{font-size:2rem}
+.hgdot{display:inline-block;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.answers.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* story arcs */
+.arccard{margin-top:10px;border-top:3px dotted rgba(120,100,70,.25);padding-top:8px}
+.arcb{width:100%}.arcb .bubble.sm{display:flex;flex-direction:column;gap:2px;font-size:.92rem}.arcb .bubble.sm span{font-weight:600}
+.pieces{display:flex;justify-content:center;gap:10px;font-size:1.6rem;margin-top:2px}.pieces i{font-style:normal;opacity:.22;filter:grayscale(1);transition:opacity .5s,transform .5s var(--spring)}.pieces i.on{opacity:1;filter:none;animation:gpop .5s var(--spring) both}
+.rchap{position:absolute;z-index:0;pointer-events:none}.rpos{z-index:1}.rchap span{display:inline-block;background:#fff;border-radius:16px;padding:5px 12px;font-weight:800;font-size:.85rem;box-shadow:0 3px 0 rgba(0,0,0,.12);border:2px solid #ffd36b}
+/* fables */
+.book.fable small:after{content:' · 🦉 fable'}
+.moral{margin:10px 8px;padding:10px 14px;border-radius:18px;background:#fff6d6;border:3px solid #ffd36b;font-weight:800;text-align:center}
+body.calm .item.sing,body.calm .tbe,body.calm .qfx,body.calm .tcbar,body.calm .ans-btn.glow,body.calm .pieces i.on,body.calm #cwipe *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.item.sing,.tbe,.qfx,.ans-btn.glow,.pieces i.on,#cwipe *{animation:none!important}}
+
+.hgbtn{background:#fff;border:0;border-radius:24px;box-shadow:0 5px 0 rgba(0,0,0,.12);color:var(--ink);font:inherit;cursor:pointer}.hgbtn:active{transform:scale(.95,.92)}.hgbtn.right{outline:5px solid #6bcb77}.hgbtn.miss{opacity:.45}
+.hgs .answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.hgs .answers.two{grid-template-columns:1fr 1fr}
