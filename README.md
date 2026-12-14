@@ -26,3 +26,6 @@ Build the web version with `PWA=1 python3 src/build.py` (set `OUT`). Serve the r
 
 ## Ginny's road
 The map shows Ginny's road: one glowing next stop, a short strip on the map and a full winding road under My road. Stops finish at 3 gems.
+
+## v7: return visits
+A different greeting by time away, a free daily nest gift, a seed that grows with real time, weekday mission twists with a storybook, three doors that open with learning, and Ginny's journal. See `docs/return-visits.md`. No streaks, countdowns or loss messages; `tests/run29.py` checks this.

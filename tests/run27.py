@@ -23,7 +23,7 @@ with sync_playwright() as p:
             chk(not BAN.search(pgx[0]),f"fable banned word {bk['id']} p{i+1}")
         chk(bool(bk.get('moral')),'moral '+bk['id']);chk(len(bk['pages'])==7,'7 pages '+bk['id'])
         for q in bk['q']:chk(len(set(q[1:4]))==3 and len(q)==4,'fable question options '+bk['id'])
-    chk(sum(1 for b2 in t['BOOKS'] if b2.get('cat')=='fable')==6,'six fables')
+    chk(sum(1 for b2 in t['BOOKS'] if b2.get('cat')=='fable')==9,'nine fables')
     chk(len(t['ARCS'])==5,'five arcs')
     for a in t['ARCS']:
         chk(len(a['lines'])==6,'arc lines '+a['id'])

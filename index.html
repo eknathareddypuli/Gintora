@@ -646,6 +646,90 @@ body.calm .item.sing,body.calm .tbe,body.calm .qfx,body.calm .tcbar,body.calm .a
 .hgbtn{background:#fff;border:0;border-radius:24px;box-shadow:0 5px 0 rgba(0,0,0,.12);color:var(--ink);font:inherit;cursor:pointer}.hgbtn:active{transform:scale(.95,.92)}.hgbtn.right{outline:5px solid #6bcb77}.hgbtn.miss{opacity:.45}
 .hgs .answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.hgs .answers.two{grid-template-columns:1fr 1fr}
 
+/* return-visit styles: transform and opacity only */
+.rtcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;padding:12px 14px}.rtcard b{flex:1}.rtcard small{display:block;opacity:.75}.rte{font-size:30px;line-height:1}
+.giftbox{display:inline-block;animation:giftw 2.6s ease-in-out 1.2s 3}.giftc{border:2px dashed #ffb347}.bloomc{border:2px solid #ff9ecb}
+@keyframes giftw{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-9deg) scale(1.08)}84%{transform:rotate(9deg) scale(1.08)}92%{transform:rotate(-5deg)}}
+.doorc{padding:10px 14px}.drow{display:flex;gap:12px;align-items:center}.drow small{display:block;opacity:.75}.dbar{height:8px;border-radius:6px;background:rgba(0,0,0,.1);margin-top:8px;overflow:hidden}.dbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd166,#ff9ecb);border-radius:6px}
+.twl{margin:2px 0 4px;font-weight:700}.plot{display:flex;justify-content:center;align-items:flex-end;height:110px;background:linear-gradient(#e8f7ff 0,#e8f7ff 62%,#9bd16f 62%,#7bb85a 100%);border-radius:14px;margin:6px 0}
+.pl{font-size:64px;line-height:1;transform-origin:50% 100%;margin-bottom:10px;display:inline-block}.pl.bloom{animation:bloomp .8s ease-out both}.pl.wig{animation:plwig .6s ease-in-out}
+@keyframes bloomp{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}@keyframes plwig{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}60%{transform:rotate(8deg)}}
+.ngrid{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.ni{font-size:34px;line-height:1;padding:6px;background:rgba(255,255,255,.7);border-radius:12px;border:0;min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center}button.ni{cursor:pointer}
+.seeds .btn{font-size:26px}.mom{margin:4px 0}.motm{border:2px solid #ffd166}
+body.calm .giftbox,body.calm .pl.bloom,body.calm .pl.wig{animation:none}@media(prefers-reduced-motion:reduce){.giftbox,.pl.bloom,.pl.wig{animation:none}}
+.room-moon{background:linear-gradient(#1e2750 0,#3b4a8a 60%,#2a3566 60%,#1a2347 100%)}.room-rainbow{background:linear-gradient(#cfe8ff 0,#ffe0ef 55%,#b9e6a8 55%,#8fd17f 100%)}.room-dsky{background:linear-gradient(#ff9a6c 0,#ffd0a0 45%,#8fc4ff 45%,#5aa0e8 100%)}
+.ngrid.garden{margin-top:14px;justify-content:center}
+
+/* v8: quiet play, theatre, movement, routines, kind and brave, accessibility, big-kid mode. Animations use transform and opacity only. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}.qtoy{aspect-ratio:1;border:0;border-radius:26px;background:rgba(255,255,255,.75);font-size:64px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center}
+.qarea{position:relative;height:calc(100vh - 120px);min-height:380px;border-radius:24px;background:linear-gradient(#f7efe4,#efe2cf);overflow:hidden;touch-action:manipulation;user-select:none}
+.qa-board{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:14px;align-content:center}.bcell{aspect-ratio:1;border:0;border-radius:22px;background:#fff;font-size:44px;box-shadow:0 5px 0 rgba(0,0,0,.1);cursor:pointer}.bi{display:inline-block;transition:transform .4s ease}
+.bump{animation:bump .25s ease-out}@keyframes bump{0%{transform:scale(1)}50%{transform:scale(.88)}100%{transform:scale(1)}}
+.qa-bubbles{background:linear-gradient(#cfeeff,#e9f8ff)}.qb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.35) 40%,rgba(120,200,255,.35));border:2px solid rgba(255,255,255,.8);animation:qbup 3.4s linear forwards;cursor:pointer}
+@keyframes qbup{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(-70vh);opacity:.2}}.qb.pop{animation:qbpop .2s ease-out forwards}@keyframes qbpop{to{transform:scale(1.4);opacity:0}}
+.qa-blobs{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px;align-content:center;background:#fdf4ff}.blob{aspect-ratio:1;border:0;border-radius:50% 50% 46% 54%;background:var(--c);cursor:pointer;box-shadow:inset 0 -10px 0 rgba(0,0,0,.08)}.blob.squish{animation:squish .5s ease-out}
+@keyframes squish{0%{transform:scale(1)}30%{transform:scale(1.18,.8)}60%{transform:scale(.92,1.1)}100%{transform:scale(1)}}
+.qa-sand{background:linear-gradient(#f6e7c8,#ecd7a8)}.qa-creature{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#eef9ee}.cslot{border:0;background:transparent;font-size:88px;line-height:1;cursor:pointer}
+.qa-stack{background:linear-gradient(#e7f1ff,#f4faff);display:flex;align-items:flex-end;justify-content:center}.stk{display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:26px;animation:stksway 6s ease-in-out infinite;transform-origin:50% 100%}
+.sb{border:0;width:92px;height:44px;background:var(--c);border-radius:10px;margin-top:-2px;animation:drop .35s ease-out;cursor:pointer}.sb.ci{border-radius:30px;width:74px}.sb.tr{clip-path:polygon(50% 0,100% 100%,0 100%);height:50px}
+@keyframes drop{from{transform:translateY(-120px);opacity:.3}to{transform:translateY(0);opacity:1}}@keyframes stksway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+.shows{display:flex;flex-direction:column;gap:10px;margin:10px 0}.showc{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:12px 14px;cursor:pointer}.showc b{display:block}.showc small{display:block;opacity:.75}
+.stage{position:relative;height:300px;border-radius:24px;overflow:hidden}.bg-day,.bg-meadow{background:linear-gradient(#bfe9ff 0,#e5f7ff 60%,#9bd16f 60%,#7bb85a 100%)}.bg-night{background:linear-gradient(#1e2750 0,#3b4a8a 65%,#2a3566 65%,#1a2347 100%)}.bg-rain{background:linear-gradient(#9fb6c8 0,#c6d4de 60%,#7fae6a 60%,#689a58 100%)}
+.rain i{position:absolute;top:-20px;width:3px;height:22px;background:rgba(255,255,255,.7);border-radius:3px;animation:rainf .9s linear infinite}@keyframes rainf{to{transform:translateY(330px)}}
+.actors{position:absolute;inset:auto 0 18px 0;display:flex;justify-content:center;align-items:flex-end;gap:6px}.actor{width:104px;animation:aenter .6s ease-out both;animation-delay:calc(var(--k)*.12s)}.actor.n4,.actor.n5{width:70px}.actor.n3{width:88px}.actor svg{width:100%;height:auto;display:block}
+@keyframes aenter{from{transform:translateX(60px);opacity:0}to{transform:translateX(0);opacity:1}}
+.mv-hop svg{animation:ahop 1s ease-in-out infinite}.mv-jolt svg{animation:ajolt 1.4s ease-in-out infinite}.mv-sway svg{animation:asway 2.6s ease-in-out infinite}.mv-float svg{animation:afloat 3s ease-in-out infinite}.mv-glow svg{animation:aglow 2.4s ease-in-out infinite}
+@keyframes ahop{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}@keyframes ajolt{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-10px) scale(1.04)}86%{transform:translateY(0)}}@keyframes asway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}@keyframes afloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}@keyframes aglow{0%,100%{opacity:.75}50%{opacity:1}}
+.props{position:absolute;inset:0;pointer-events:none}.prop{position:absolute;font-size:34px;animation:pfloat 4s ease-in-out infinite}.pk0{left:8%;top:14%}.pk1{right:10%;top:18%;animation-delay:.6s}.pk2{left:24%;top:38%;animation-delay:1.1s}.pk3{right:26%;top:36%;animation-delay:1.6s}.pk4{left:46%;top:10%;animation-delay:2s}
+@keyframes pfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.cap{font-size:1.2em;font-weight:700;text-align:center;margin:12px 6px;min-height:3.4em;line-height:1.4}.dots{display:flex;justify-content:center;gap:6px;margin:4px 0}.dots i{width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.15)}.dots i.on{background:#ff9ecb}
+.thc{justify-content:center}.mvpose{height:260px;display:flex;align-items:center;justify-content:center}.mvem{font-size:130px;display:inline-block;line-height:1}
+.mvx-reach{animation:mreach 2.4s ease-in-out infinite}.mvx-sway{animation:asway 2.2s ease-in-out infinite}.mvx-bow{animation:mbow 2.6s ease-in-out infinite}.mvx-spin{animation:mspin 3s ease-in-out infinite}.mvx-shake{animation:mshake .5s ease-in-out infinite}.mvx-breath{animation:mbreath 4s ease-in-out infinite}.mvx-hop{animation:ahop .7s ease-in-out infinite}.mvx-stomp{animation:mstomp .6s ease-in-out infinite}.mvx-tiptoe{animation:mtip 1.2s ease-in-out infinite}.mvx-clap{animation:mshake .4s ease-in-out infinite}
+@keyframes mreach{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-16px) scale(1.12)}}@keyframes mbow{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg) translateY(10px)}}@keyframes mspin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}@keyframes mshake{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}@keyframes mbreath{0%,100%{transform:scale(.9)}50%{transform:scale(1.15)}}@keyframes mstomp{0%,100%{transform:translateY(0)}50%{transform:translateY(8px) scale(1.06,.94)}}@keyframes mtip{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.rtn{display:flex;flex-direction:column;gap:10px;margin:10px 0}.rstep{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:20px;background:rgba(255,255,255,.85);padding:14px 16px;font-size:1.05em;text-align:left;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.08)}.rstep b{flex:1}.rse{font-size:36px}.rck{font-size:28px}.rstep.done{background:#e3f8e8}
+.rchips{display:flex;flex-wrap:wrap;gap:6px}.actcard{text-align:center;padding:16px}.actt{font-size:1.15em;line-height:1.45}
+/* accessibility */
+:focus-visible{outline:4px solid #3b3bff;outline-offset:3px}
+body.a11y-clear,body.a11y-clear *{font-family:Verdana,Tahoma,"Trebuchet MS",Arial,sans-serif!important;letter-spacing:.04em;word-spacing:.12em}body.a11y-clear p,body.a11y-clear .bubble,body.a11y-clear .cap,body.a11y-clear .small{line-height:1.65}
+body.a11y-big{font-size:112%}body.a11y-big .btn,body.a11y-big .ans-btn,body.a11y-big .hubt,body.a11y-big .world,body.a11y-big .book,body.a11y-big .rstep,body.a11y-big .qtoy{min-height:64px;padding-top:14px;padding-bottom:14px}body.a11y-big .hub{gap:12px}
+body.a11y-con .card,body.a11y-con .bubble,body.a11y-con .world,body.a11y-con .hubt,body.a11y-con .rstep,body.a11y-con .book,body.a11y-con .showc{background:#fff!important;color:#000!important;border:2px solid #000!important}body.a11y-con .btn{border:2px solid #000!important;color:#000}body.a11y-con .small,body.a11y-con small{color:#222!important;opacity:1!important}
+body.bigkid .bubble{font-size:.95em;border-radius:14px}body.bigkid .hubt b{font-weight:600}
+body.calm .actor svg,body.calm .prop,body.calm .mvem,body.calm .stk,body.calm .rain i{animation:none}@media(prefers-reduced-motion:reduce){.actor svg,.prop,.mvem,.stk,.rain i,.qb{animation:none}}
+body.a11y-big .btn.small{min-height:48px!important;padding-top:10px;padding-bottom:10px}
+
+/* v9 : welcome, magic, sky, ripple, vocabulary, sound circuit, rest card */
+.welb{display:inline-block;background:#fff;border-radius:99px;padding:4px 12px;font-weight:800;font-size:.85rem;margin:0 0 6px;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.promise{list-style:none;padding:0;margin:12px 0;text-align:left;display:grid;gap:8px;font-weight:700}
+.promise li{background:#fff;border-radius:16px;padding:10px 14px}
+.btn.sel{outline:3px solid var(--teal,#2fb59b)}
+.magic{position:relative}.mgfield{position:relative;height:220px;margin:6px 0}
+.mgs{position:absolute;font-size:2.8rem;background:none;border:0;min-width:64px;min-height:64px;cursor:pointer;animation:mgf 2.4s ease-in-out infinite;transform-origin:center}
+.mgs:nth-child(2){animation-delay:-.6s}.mgs:nth-child(3){animation-delay:-1.1s}.mgs:nth-child(4){animation-delay:-1.6s}
+@keyframes mgf{50%{transform:translateY(-8px) scale(1.08)}}
+.mgs.pop{animation:mgp .35s ease-out forwards;pointer-events:none}@keyframes mgp{to{transform:scale(1.8);opacity:0}}
+.hstars{display:flex;gap:14px;justify-content:center;margin:2px 0 4px}
+.hst{font-size:2.2rem;background:none;border:0;min-width:56px;min-height:56px;cursor:pointer;animation:hsf 2.6s ease-in-out infinite}.hst.h1{animation-delay:-.9s}.hst.h2{animation-delay:-1.7s}
+@keyframes hsf{50%{transform:translateY(-6px) rotate(8deg)}}.hst.pop{animation:mgp .5s ease-out}
+.skycard{margin:10px 0}.skyh{display:flex;gap:8px;align-items:center}.skye{font-size:1.6rem}.skyl{margin:.3em 0}
+.skyrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.wxb{font-size:1.6rem;min-width:56px;min-height:56px;padding:6px 10px}
+.wxl{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.wxl i{position:absolute;top:-10%;font-style:normal;opacity:.55;animation:wxf 12s linear infinite}
+@keyframes wxf{to{transform:translate3d(30px,115vh,0) rotate(40deg)}}
+body.wx-rainy{background-blend-mode:multiply}body.wx-snowy .wxl i{opacity:.8}
+.rp{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:3px solid rgba(255,255,255,.9);pointer-events:none;z-index:60;animation:rpa .5s ease-out forwards}
+@keyframes rpa{to{transform:scale(4.5);opacity:0}}
+.vw{text-decoration:underline dotted 3px var(--coral,#ff7b5c);text-underline-offset:5px}
+.vtoast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,460px);background:#243044;color:#fff;border-radius:18px;padding:12px 16px;font-weight:800;z-index:80;animation:vta .3s ease-out}
+@keyframes vta{from{opacity:0;transform:translate(-50%,10px)}}
+.vwrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.vwchip{font-size:1.1rem}
+.circuit h3{margin:.1em 0 .4em}.mvline{background:#fff;border-radius:16px;padding:10px 14px;font-weight:800;margin:8px 0}.mvemo{display:inline-block;font-size:1.8rem;animation:mvb .7s ease-in-out infinite}
+@keyframes mvb{50%{transform:translateY(-6px) rotate(-10deg)}}
+.tcw{display:grid;gap:8px;justify-items:center;margin-top:8px}.tcw canvas{width:100%;max-width:340px;background:#fff;border-radius:20px;touch-action:none;box-shadow:inset 0 0 0 3px #e3eef0}
+.stopc .big2{margin:.4em 0}
+body.calm .wxl,body.calm .rp,.a11y-calm .wxl{display:none}
+@media (prefers-reduced-motion:reduce){.mgs,.hst,.mvemo,.wxl i{animation:none!important}.rp{display:none}}
+
 </style>
 </head>
 <body data-theme="home">
@@ -1316,6 +1400,167 @@ Object.assign(SONGS,{
  kind:S4('Kind Hands','💛',80,['feel','bonds','life'],['Kind hands help, kind hands share.','Kind words say, I care.','Wave hello, give a smile.','Kindness makes the whole day shine.'])
 });
 
+/* ===== 00f-data-v6.js : return-visit content. Greetings, nest gifts, postcards, mission twists, storybook, doors, three door fables. All original and positive. ===== */
+const RT_CATS=['now','day','few','week','long'];
+Object.assign(SPECIAL,{
+ rt_now_0:'Back so soon? I am so happy!',rt_now_1:'Hello again, my friend!',rt_now_2:'Yay! You are here!',
+ rt_day_0:'Hello! I am so glad you are here.',rt_day_1:'Good to see you! I have something for you.',rt_day_2:'You are here! The nest feels cosy.',
+ rt_few_0:'Hooray, you are back! I am so happy to see you.',rt_few_1:'Hello, my friend! I had a nice little rest.',rt_few_2:'You came! Look what grew in my garden.',
+ rt_week_0:'Welcome back! It is so lovely to see you.',rt_week_1:'Hello, hello! I saved a cosy spot for you.',rt_week_2:'You are here! Let us play, just like before.',
+ rt_long_0:'Welcome back, my friend! I am so happy.',rt_long_1:'Hello! Look how much fun we can have today.',rt_long_2:'You are here! Shall we start with something easy and fun?',
+ rt_tod_m:'Good morning!',rt_tod_a:'Good afternoon!',rt_tod_e:'Good evening!',
+ rt_mem_fr_hoot:'Last time you counted with Hoot. Hoo-hoo!',rt_mem_fr_fenn:'Last time you played with Fenn and his words.',rt_mem_fr_tilly:'Last time you went slowly with Tilly.',
+ rt_mem_fr_mira:'Last time you were kind with Mira.',rt_mem_fr_zip:'Last time you puzzled with Zip.',
+ rt_mem_world:'Last time we played together.',rt_mem_book:'Last time we read a story together.',rt_mem_song:'Last time we sang together. I loved it!',
+ rt_mem_studio:'Last time you made a lovely picture.',rt_mem_hg:'Last time you helped me. You are a great helper!',rt_mem_mission:'Last time we finished a mission together.',rt_mem_road:'Last time we walked along the road.',
+ rt_gift_intro:'A little gift is waiting in my nest!',rt_gift_open:'Look, I found this for you!',rt_gift_pc:'A friend sent you a postcard!',rt_gift_song:'I learned a new tune for you to sing!',rt_gift_hug:'I have a big dragon hug for you!',
+ rt_bloom:'Your flower has bloomed! Come and see.',rt_planted:'Grow, little seed!',rt_water:'Drip, drip! Thank you.',rt_picked:'What a beautiful flower!',
+ rt_door:'A new door has opened!',
+ mi_sleepy:'It is Sleepy Sunday! A short mission, then a cosy story.',mi_helper:'It is Helper Monday! After our mission, I need your help.',mi_song:'It is Song Tuesday! After our mission, we will sing.',
+ mi_friend:'It is Friend Wednesday! A friend is coming to say hello.',mi_story:'It is Story Thursday! After our mission, we will read a fable.',mi_picnic:'It is Picnic Friday! We will have a picnic after our mission.',mi_create:'It is Create Saturday! After our mission, let us make something.',
+ tw_sleepy:'Now, a cosy story to end the day.',tw_helper:'Now, will you help me check my work?',tw_song:'Now, let us sing a song together!',tw_friend:'Your friend has a message for you!',tw_story:'Now, let us read a story.',tw_picnic:'Time for our picnic! Look what we have.',tw_create:'Now, let us make something lovely.'
+});
+const TWISTS=[ /* index = weekday, 0 is Sunday */
+ {id:'sleepy',e:'😴',n:'Sleepy Sunday',b:'🌙 Cosy story'},{id:'helper',e:'🐉',n:'Helper Monday',b:'🐉 Help Ginny'},{id:'song',e:'🎵',n:'Song Tuesday',b:'🎵 Sing'},
+ {id:'friend',e:'🤝',n:'Friend Wednesday',b:'💌 See message'},{id:'story',e:'📖',n:'Story Thursday',b:'📖 Read'},{id:'picnic',e:'🧺',n:'Picnic Friday',b:'🧺 Picnic'},{id:'create',e:'🎨',n:'Create Saturday',b:'🎨 Create'}];
+const BTRIP=['Ginny packs a little bag. She is going to find the Moon Egg!','She walks past the sunflowers. They nod hello.','A friendly brook tickles her toes. Splish, splash!','Ginny meets a snail. "Slow and steady," says the snail.','The path goes up a hill. Ginny puffs, but she keeps going.','At the top, she sees a sea of twinkling lights.','A bunny shares a carrot snack. Crunch, crunch, yum!','The sun goes down. Ginny makes a cosy leaf bed.','In the night, the stars sing a quiet song.','Morning! A rainbow stretches across the valley.','Ginny crosses the rainbow bridge, one careful step at a time.','On the other side, a big glowing moon-flower is waiting.','Inside the flower is the Moon Egg, warm and bright!','Ginny hugs the egg. Something tiny goes tap, tap, tap...'];
+BTRIP.forEach((l,i)=>{SPECIAL['bt_'+i]=l;});
+const PICNIC=[['pk_sand','🥪','Sandwich'],['pk_melon','🍉','Watermelon slice'],['pk_juice','🧃','Juice box'],['pk_cookie','🍪','Cookie'],['pk_grape','🍇','Grapes'],['pk_cheese','🧀','Cheese'],['pk_pear','🍐','Pear'],['pk_pie','🥧','Little pie']];
+const GIFT_ST=[['🍭','Lollipop'],['🦖','Little dino'],['🌵','Cactus pal'],['🎠','Carousel'],['🍩','Donut'],['🐞','Ladybird'],['🛶','Boat'],['🌊','Wave'],['🍦','Ice cream'],['🦜','Parrot'],['🐘','Elephant'],['🏝️','Island'],['🎻','Fiddle'],['🥭','Mango'],['🪔','Diya'],['🧁','Cupcake'],['🐳','Whale'],['🌴','Palm tree'],['🎡','Big wheel'],['🦩','Flamingo'],['🐿️','Squirrel'],['🍄','Mushroom'],['🪁','Kite'],['🪅','Piñata']].map(x=>['st_'+x[0],x[0],x[1]]);
+const GIFT_DEC=[['🕯️','Candle'],['🧸','Teddy bear'],['🪴','Leafy plant'],['🧶','Wool ball'],['🔔','Tiny bell'],['🪟','Sunny window'],['🏮','Paper lantern'],['🛏️','Soft bed'],['🎐','Wind chime'],['🧺','Picnic basket'],['🪆','Little doll'],['🎀','Ribbon']].map(x=>['dc_'+x[0],x[0],x[1]]);
+const GIFT_WB=[['wb_scarf','🧣','Cosy scarf'],['wb_balloon','🎈','Welcome balloon'],['wb_rainbow','🌈','Little rainbow']];
+const PCARDS={hoot:['Hoo-hoo! I counted ten stars last night. Which number is your favourite?','I found a feather and a pebble. Two special things!','Counting makes me happy. Thank you for counting with me.'],
+ fenn:['I found a new word in the grass: sun. Can you say it?','Stories grow like trees. I think you are growing too.','Fox hugs from Fenn. Read something lovely today.'],
+ tilly:['I went slowly and saw a ladybird. Slow is a good speed.','I looked closely at a leaf. It had tiny lines!','Take your time, my friend. I am proud of you.'],
+ mira:['I shared my apples today. It made me feel warm.','Kind words are like little lanterns. Share one today!','Mira sends you a squeak and a smile.'],
+ zip:['I zoomed all around and thought of you!','My light glows brighter when we play together.','Zip says: puzzles are better with a friend.']};
+Object.keys(PCARDS).forEach(f=>PCARDS[f].forEach((l,i)=>{SPECIAL['rt_pc_'+f+'_'+i]=l;}));
+const SEEDS=[['sun','🌻','Sunflower'],['tulip','🌷','Tulip'],['lotus','🪷','Lotus'],['rose','🌹','Rose'],['hib','🌺','Hibiscus'],['blos','🌸','Blossom'],['mari','🏵️','Marigold'],['daisy','🌼','Daisy']];
+const SEED_H=[0,0.5,6,20,44],SEED_E=['🌰','🌱','🌿','🪴'],SEED_T=['A tiny seed is sleeping.','A little sprout!','It is growing taller!','A bud is on its way!','It bloomed!'];
+const DOORS=[{id:'moon',e:'🌙',n:'Moon Garden',g:50,room:{id:'moon',n:'Moon Garden',e:'🌙'},book:'moonpath'},{id:'rainbow',e:'🌈',n:'Rainbow Bridge',g:100,room:{id:'rainbow',n:'Rainbow Bridge',e:'🌈'},book:'rainbowbridge'},{id:'dsky',e:'🐉',n:'Dragon Sky',g:150,room:{id:'dsky',n:'Dragon Sky',e:'🐉'},book:'skydragon'}];
+DOORS.forEach(d=>ROOMS.push({id:d.room.id,n:d.room.n,e:d.room.e,g:d.g}));
+BOOKS.push(
+ {id:'moonpath',t:'Zip and the Moon Path',e:'🌙',lv:2,cat:'fable',door:'moon',bg:'#e4e9ff',moral:'Being brave is easier with a friend.',pages:[['Zip the firefly wanted to visit the moon garden. But the path was dark.','✨🌙'],['Zip\'s little light shook. "I am scared," he whispered.','✨😟'],['Tilly the turtle came slowly down the path. "I will walk with you."','🐢✨'],['They heard a rustle. It was only the wind in the leaves.','🍃💨'],['Zip glowed a little brighter. Tilly walked a little faster.','✨🐢'],['Soon the moon garden shone in front of them, silver and still.','🌙🌸'],['Zip was brave, and he was not alone. Being brave is easier with a friend.','✨💛']],
+  q:[['Who walked with Zip?','Tilly','Fenn','Mira'],['What was the rustle?','The wind','A big bear','A bird']]},
+ {id:'rainbowbridge',t:'Mira and the Rainbow Bridge',e:'🌈',lv:2,cat:'fable',door:'rainbow',bg:'#fff0f5',moral:'Waiting calmly can bring a lovely surprise.',pages:[['After the rain, Mira the mouse saw a rainbow over the hill.','🐭🌈'],['"I want to touch it now!" said Mira. She ran up the hill.','🐭⛰️'],['But the rainbow was still far away. Mira felt a bit cross.','🌈😤'],['Hoot the owl hooted softly. "Sit with me, and let us wait."','🦉🌿'],['They watched the clouds drift by. They counted seven colours.','☁️🌈'],['Slowly the rainbow glowed brighter and brighter over the whole valley.','🌈✨'],['"Waiting was hard," said Mira. "But the colours were worth it."','🐭💛']],
+  q:[['How many colours did they count?','Seven','Three','Ten'],['Who sat with Mira?','Hoot','Zip','Fenn']]},
+ {id:'skydragon',t:'Ginny\'s First Flight',e:'🐉',lv:3,cat:'fable',door:'dsky',bg:'#e6f3ff',moral:'Every try makes you stronger.',pages:[['Ginny the baby dragon had small wings. She wanted to fly high above the cave.','🐉🪽'],['She flapped and jumped. Thump! She landed on the soft grass.','🐉🌱'],['Hoot the owl said, "Birds fall many times before they fly. Try again."','🦉💬'],['Ginny flapped harder and hopped a little higher. Thump! She landed again, but this time she smiled.','🐉😊'],['Every day she tried one more time. Her wings grew stronger, little by little.','🐉💪'],['One bright morning, Ginny flapped, jumped, and the wind lifted her into the sky!','🐉☁️'],['"I am flying!" she laughed. Every try had made her stronger.','🐉🌤️']],
+  q:[['What did Hoot tell Ginny to do?','Try again','Give up','Go home'],['How did Ginny feel at the end?','Happy','Sad','Sleepy']]});
+
+/* ===== 00g-data-v7.js : theatre episodes, movement breaks, routines, kind and brave cards, big-kid lines. All original. ===== */
+const THEATRE=[
+ {id:'hic',e:'😮‍💨',t:"Ginny's Hiccup Day",tag:'counting to 5',sc:[
+  {bg:'meadow',who:['ginny'],props:['🌻','🌻','🦋'],mv:'hop',line:'It was a sunny morning. Ginny the baby dragon went for a walk.'},
+  {bg:'meadow',who:['ginny'],props:['💨'],mv:'jolt',line:'Hic! Ginny got the hiccups. That is one hiccup.'},
+  {bg:'meadow',who:['ginny','hoot'],props:['💨','💨'],mv:'jolt',line:'Hic, hic! Hoot the owl came by. That is two hiccups.'},
+  {bg:'meadow',who:['ginny','fenn'],props:['💧','💨'],mv:'jolt',line:'Hic, hic, hic! Fenn the fox said, "Sip some water." That is three hiccups.'},
+  {bg:'meadow',who:['ginny','tilly'],props:['🌬️'],mv:'sway',line:'Hic, hic, hic, hic! Tilly said, "Breathe in slowly. Breathe out slowly." That is four hiccups.'},
+  {bg:'meadow',who:['ginny','mira'],props:['🎵','🎶'],mv:'sway',line:'Ginny breathed in, and out. Mira hummed a gentle song.'},
+  {bg:'meadow',who:['ginny'],props:['✨'],mv:'jolt',line:'Hic... that was five hiccups. And then... no more hiccups!'},
+  {bg:'meadow',who:['ginny','hoot','fenn','tilly','mira'],props:['🌈','✨'],mv:'hop',line:'Ginny smiled. Slow breaths helped, and friends helped too. The end.'}]},
+ {id:'zlight',e:'✨',t:"Zip's Little Light",tag:'kindness',sc:[
+  {bg:'night',who:['zip'],props:['🌙','⭐'],mv:'float',line:'It was night in the meadow. Zip the firefly was ready to glow.'},
+  {bg:'night',who:['zip'],props:['✨'],mv:'glow',line:'But Zip had a very small light. It was only one tiny glow.'},
+  {bg:'night',who:['zip'],props:['💭'],mv:'sway',line:'Zip felt shy. "Other fireflies glow brighter," he said.'},
+  {bg:'night',who:['zip','tilly'],props:['🌿'],mv:'sway',line:'Tilly the turtle said, "A small light is good for small paths."'},
+  {bg:'night',who:['zip'],props:['🐞','🍃'],mv:'sway',line:'Then they heard a tiny voice. A baby ladybird could not find her leaf.'},
+  {bg:'night',who:['zip'],props:['🐞','🍃','✨'],mv:'glow',line:'Zip flew close. His little light shone on the leaf. The ladybird got home.'},
+  {bg:'night',who:['zip','tilly'],props:['🐞','🐞','🐞'],mv:'hop',line:'"Thank you, Zip!" said the ladybird. Her friends came out and cheered.'},
+  {bg:'night',who:['zip'],props:['✨','⭐','🌙'],mv:'glow',line:'Zip glowed warm and happy. A little light can do a big job. The end.'}]},
+ {id:'mrain',e:'🌧️',t:"Mira's Rainy Picnic",tag:'sharing',sc:[
+  {bg:'day',who:['mira'],props:['🍎','🧺'],mv:'hop',line:'Mira the mouse planned a picnic. She packed one big apple.'},
+  {bg:'rain',who:['mira'],props:['☁️','🍎'],mv:'sway',line:'Then the rain came, pitter-patter, pitter-patter!'},
+  {bg:'rain',who:['mira','fenn'],props:['🍃','🍎'],mv:'jolt',line:'Mira hid under a big leaf. Fenn the fox ran in, all wet.'},
+  {bg:'rain',who:['mira','fenn'],props:['🍃','💭'],mv:'sway',line:'"I have no snack," said Fenn. His tummy rumbled.'},
+  {bg:'rain',who:['mira','fenn'],props:['🍎','🔪'],mv:'hop',line:'Mira cut the apple in two halves. One half for Fenn, one half for Mira.'},
+  {bg:'rain',who:['mira','fenn','hoot'],props:['🍃','🍎'],mv:'jolt',line:'Then Hoot came by, with wet feathers. "Come in!" said Mira and Fenn.'},
+  {bg:'rain',who:['mira','fenn','hoot'],props:['🍎','🎵'],mv:'sway',line:'They shared the apple in three small pieces, and the rain sang a song.'},
+  {bg:'day',who:['mira','fenn','hoot'],props:['🌈','☀️'],mv:'hop',line:'The rain stopped. A rainbow shone. Sharing made a rainy day sunny. The end.'}]}];
+THEATRE.forEach(e=>e.sc.forEach((s,i)=>{SPECIAL['th_'+e.id+'_'+i]=s.line;}));
+const MOVES=[
+ {id:'wake',e:'⬆️',n:'Wake-up stretch',st:[['🌳','reach','Reach up high like a tall tree.'],['↔️','sway','Reach to the left. Now reach to the right.'],['🦶','bow','Touch your toes. Slowly, slowly.'],['⚙️','spin','Roll your shoulders like little wheels.'],['🙌','shake','Shake out your hands and feet.'],['🌬️','breath','Take one big breath in, and let it out.']]},
+ {id:'yoga',e:'🐱',n:'Animal yoga',st:[['🐱','bow','Cat. Round your back, like a sleepy cat.'],['🐄','reach','Cow. Lift your head up and let your tummy go soft.'],['🌲','sway','Tree. Stand on one foot. Wobbles are okay!'],['🐸','hop','Frog. Crouch low, and hop, hop, hop.'],['🦋','shake','Butterfly. Flap your arms like soft wings.'],['🌬️','breath','Sit down and breathe slowly.']]},
+ {id:'dino',e:'🦖',n:'Dino dance',st:[['🦖','stomp','Stomp like a big dinosaur. Stomp, stomp, stomp!'],['↔️','sway','Swing your long tail from side to side.'],['🤏','shake','Tiny arms! Wiggle them fast.'],['🤫','tiptoe','Tiptoe like a quiet dinosaur.'],['🗣️','reach','Roar softly. Raaar!'],['🗿','breath','Freeze like a statue. Then breathe.']]},
+ {id:'dragon',e:'🐉',n:"Ginny's dragon moves",st:[['🪽','shake','Flap your wings. Slow, slow, fast!'],['🌀','spin','Fly in a big circle. Wheee!'],['🦶','tiptoe','Land softly on your tiptoes.'],['🔥','breath','Breathe in. Puff out warm dragon air.'],['🥚','bow','Curl up small like a sleepy dragon.'],['😊','reach','Stretch out wide and smile.']]},
+ {id:'wiggle',e:'🎉',n:'Wiggle and shake',st:[['🙌','shake','Shake your hands. Shake, shake, shake!'],['💃','sway','Wiggle your hips. Wiggle, wiggle.'],['🐰','hop','Jump like a bunny. Hop, hop, hop!'],['🌀','spin','Turn slowly around one time.'],['👏','clap','Clap three times. One, two, three!'],['🌬️','breath','Rest, and breathe in and out.']]}];
+MOVES.forEach(m=>m.st.forEach((s,i)=>{SPECIAL['mv_'+m.id+'_'+i]=s[2];}));
+Object.assign(SPECIAL,{mv_intro:'Make a little space around you. Move in a way that feels good. You can stop any time.',mv_end:'Great moving! Your body feels awake.',th_end:'The end! Would you like to watch again?'});
+const RTN_LIB=[['wake','⏰','Wake up and stretch'],['teeth','🪥','Brush my teeth'],['face','🫧','Wash my face'],['dress','👕','Get dressed'],['breakfast','🥣','Eat breakfast'],['bag','🎒','Pack my bag'],['shoes','👟','Put on my shoes'],['hair','🪮','Brush my hair'],['water','💧','Drink some water'],['tidy','🧸','Tidy my toys'],['bath','🛁','Have a bath'],['pjs','🌙','Put on my pajamas'],['story','📖','Read a story'],['hug','🤗','Give a hug'],['lights','💡','Lights out'],['hands','🧼','Wash my hands'],['plate','🍽️','Put my plate in the sink'],['shower','🚿','Have a shower']];
+const RTN_DEF={morning:['wake','teeth','face','dress','breakfast','bag'],bedtime:['tidy','bath','pjs','teeth','story','hug']};
+RTN_LIB.forEach(r=>{SPECIAL['rtn_'+r[0]]=r[2]+'!';});
+Object.assign(SPECIAL,{rtn_intro:'Let us do it together, one step at a time.',rtn_step:'Well done!',rtn_morning_done:'All done! You are ready for a great day.',rtn_bedtime_done:'All done! Sleep well, and sweet dreams.'});
+const ACTS={kind:['Say thank you to someone today.','Share a toy or a snack with a friend.','Help a grown-up tidy up.','Give someone a gentle hug.','Draw a picture for someone you love.','Say something nice to a friend.','Water a plant.','Help to set the table.','Let someone else go first.','Smile at someone and say hello.','Wave or call a grandparent.','Help a younger child with something.'],
+ brave:['Try one new food. Just one small bite!','Say hello to someone new, with a grown-up nearby.','Ask for help when something is hard.','Tell a grown-up how you feel.','Try again after a mistake.','Say sorry and give a hug.','Take three deep breaths before something that feels scary.','Wave to a neighbour.','Speak up politely when you want something.','Try a new game with new friends.','Put your hand up to answer a question.','If something feels wrong, tell a grown-up you trust.']};
+Object.keys(ACTS).forEach(k=>ACTS[k].forEach((l,i)=>{SPECIAL['ac_'+k[0]+'_'+i]=l;}));
+Object.assign(SPECIAL,{ac_done_k:'That was kind! The world is a little warmer now.',ac_done_b:'That was brave! I am so proud of you.',ac_swap:'Here is another idea.',ac_intro:'Here is something kind or brave you can try today.'});
+Object.assign(SPECIAL,{pr_intro:'Pick a world and show me what you know! There is no wrong answer.',pr_up:'Wow, you already know a lot! I moved you up.',pr_same:'Thank you for showing me! We will start right where you are.'});
+const GREETS_BIG=['What shall we explore today?','Ready for a challenge?','Pick a world, explorer!','Let us see what you can do!'];
+const PRAISE_BIG=['Nice one!','Sharp thinking!','Nailed it!','Well done!','Exactly!','Smart!','Great work!','You got it!'];
+const BIG_NAMES={'Help Ginny':'Coach Ginny','Stories':'Story vault',"Ginny's home":'Base camp','Bedtime':'Wind down','My road':'Journey','Play Corner':'Arcade corner'};
+
+/* ===== 00h-data-v8.js : v9 content. Vocabulary words per story, a movement for every sound, seasons, weather, welcome and stop lines. All original. ===== */
+/* word stem, picture, a child-sized meaning (one short sentence) */
+const VOCAB={
+ balloon:[['whoosh','💨','Whoosh is the sound of something moving fast.'],['string','🧵','A string is a thin rope you can hold.'],['float','🎈','To float is to drift softly in the air.']],
+ moon:[['petal','🌸','Petals are the soft coloured parts of a flower.'],['sleepy','😴','Sleepy means ready to go to bed.'],['close','🤲','To close means to shut something gently.']],
+ pip:[['pond','🏞️','A pond is a small, still pool of water.'],['splash','💦','A splash is water jumping up and out.'],['log','🪵','A log is a thick piece of tree.']],
+ seed:[['shoot','🌱','A shoot is a baby plant pushing up from the soil.'],['soil','🟤','Soil is the soft earth where plants grow.'],['sunflower','🌻','A sunflower is a tall flower with a big yellow face.']],
+ picnic:[['picnic','🧺','A picnic is a meal you eat outside on a blanket.'],['blanket','🛏️','A blanket is a soft cover to sit or sleep on.'],['spoiled','😟','Spoiled means something got ruined.']],
+ mitten:[['mitten','🧤','A mitten keeps your hand warm in the cold.'],['baker','🧑‍🍳','A baker makes bread and cakes.'],['postman','📬','A postman brings letters to our homes.']],
+ stars:[['twinkle','✨','To twinkle is to shine with a tiny flicker.'],['slowly','🐢','Slowly means not fast, one gentle step at a time.'],['yawn','🥱','A yawn is a big open-mouth breath when you are sleepy.']],
+ zed:[['flour','🌾','Flour is a soft powder used to make bread and cakes.'],['broom','🧹','A broom is for sweeping the floor.'],['careful','🤲','Careful means slow and gentle so nothing breaks.']],
+ boat:[['harbour','⚓','A harbour is a safe place where boats rest.'],['lantern','🏮','A lantern is a lamp you can carry.'],['brave','🦁','Brave means doing something even when you feel scared.']],
+ owl:[['quiet','🤫','Quiet means with very little sound.'],['darkness','🌑','Darkness is when there is no light.'],['gentle','🪶','Gentle means soft and kind.']],
+ sand:[['sandcastle','🏰','A sandcastle is a little castle built from wet sand.'],['tower','🗼','A tower is a tall, thin building.'],['argu','🗣️','To argue is to say, no, mine is better.']],
+ tillyrace:[['turtle','🐢','A turtle is a slow animal with a shell on its back.'],['firefly','🪲','A firefly is a little bug that glows at night.'],['chase','🏃','To chase is to run after someone.']],
+ berries:[['berr','🫐','Berries are small, soft, sweet fruits.'],['basket','🧺','A basket holds things you carry.'],['sharing','🤝','Sharing means giving others a part of what you have.']],
+ button:[['button','🔘','A button is a small round thing that holds a coat closed.'],['smile','😊','A smile is a happy curve on your face.'],['give','🎁','To give is to let someone have something.']],
+ hootask:[['acorn','🌰','An acorn is a little nut from an oak tree.'],['heavy','🏋️','Heavy means hard to lift.'],['together','🫂','Together means with other people, not alone.']],
+ zipglow:[['lamp','💡','A lamp is a light you can switch on.'],['glow','🌟','To glow is to shine softly.'],['bright','☀️','Bright means full of light.']],
+ boast:[['leap','🐸','To leap is to jump high or far.'],['shallow','💧','Shallow water is not deep.'],['silly','🤪','Silly means funny and playful.']],
+ moonpath:[['rustle','🍃','A rustle is the soft sound of leaves moving.'],['silver','🥈','Silver is a shiny grey-white colour.'],['scared','😨','Scared means afraid.']],
+ rainbowbridge:[['rainbow','🌈','A rainbow has seven colours in an arch.'],['cross','🌉','To cross is to go from one side to the other.'],['valley','⛰️','A valley is low land between hills.']],
+ skydragon:[['flap','🪽','To flap is to move wings up and down.'],['thump','💥','A thump is a dull, heavy sound.'],['higher','⬆️','Higher means farther up.']]};
+const vwFind=(bid,raw)=>{const w=(raw||'').toLowerCase().replace(/[^a-z]/g,'');const l=VOCAB[bid]||[];return l.find(v=>w.startsWith(v[0])&&w.length<=v[0].length+4)||null;};
+Object.entries(VOCAB).forEach(([b,l])=>l.forEach(v=>{SPECIAL['vw_'+b+'_'+v[0]]=v[2];}));
+SPECIAL.vw_title='New words today.';
+/* a movement for every sound */
+const MOVEP={s:'Wiggle your arm like a snake. Sss!',a:'Take a big pretend bite of an apple. Aah!',t:'Stretch your arms up into a tent. Tuh, tuh!',i:'Tiptoe your fingers like a tiny insect. Ih!',p:'Puff your cheeks like a pig. Puh, puh!',n:'Cup your hands to make a nest. Nnn.',
+ c:'Make cat paws and scratch the air. Kuh!',k:'Turn an invisible key. Kuh!',e:'Curl up small like an egg. Eh!',h:'Tip your pretend hat. Huh!',r:'Hop like a rabbit. Rrr!',m:'Rub your tummy and hum. Mmm!',d:'Pat your knees like a drum. Duh, duh!',
+ g:'Make little goat horns with your fingers. Guh!',o:'Hold a round orange in both hands. Ah!',u:'Open an invisible umbrella over your head. Uh!',l:'Stretch like a lion and lick your lips. Lll!',f:'Swim your hand like a fish. Fff!',b:'Flap your arms like a bat. Buh!',
+ ai:'Wiggle your fingers down like rain. Ay!',j:'Zoom your arms out like a jet. Juh!',oa:'Sway side to side like a boat. Oh!',ie:'Pretend to eat a pie. Eye!',ee:'Buzz your finger round like a bee. Ee!',or:'Pretend to eat with a fork. Or!',
+ z:'Draw zig-zag stripes in the air. Zzz!',w:'Wiggle your fingers like a spider web. Wuh!',ng:'Twirl a pretend ring on your finger. Ng!',v:'Steer an invisible van. Vvv!',oo:'Scoop with a pretend spoon. Oo!',y:'Stretch your arms up to make a Y. Yuh!',
+ x:'Cross your arms to make an X. Ks!',ch:'Pop pretend chips into your mouth. Ch!',sh:'Put a finger to your lips. Shhh!',th:'Give a big thumbs up. Thh!',qu:'Place a pretend crown on your head. Kwuh!',
+ ou:'Make a fluffy cloud with your hands. Ow!',oi:'Flip an invisible coin. Oy!',ue:'Make a big blue circle with your arms. Oo!',er:'Creep like a tiger. Er!',ar:'Drive a pretend car. Ar!'};
+Object.keys(MOVEP).forEach(g=>{SPECIAL['mp_'+g]=MOVEP[g];});
+Object.assign(SPECIAL,{sc_intro:'Let us learn this sound three ways. Listen, move, and trace!',sc_listen:'Listen first.',sc_move:'Now move your body!',sc_trace:'Now draw it with your finger.',sc_done:'You learned that sound with your ears, your body and your fingers. Brilliant!'});
+/* seasons: four-season north and south, and a tropical wet and dry year */
+const SEASONS={
+ spring:{n:'Spring',e:'🌸',amb:['🌸','🦋','🌱'],line:'It is spring! Flowers are waking up.'},
+ summer:{n:'Summer',e:'☀️',amb:['☀️','🦋','🐝'],line:'It is summer! The sun is big and warm.'},
+ autumn:{n:'Autumn',e:'🍂',amb:['🍂','🍁','🌰'],line:'It is autumn! Leaves are dancing down.'},
+ winter:{n:'Winter',e:'❄️',amb:['❄️','⛄','🧣'],line:'It is winter! Time for warm scarves.'},
+ wet:{n:'Rainy season',e:'🌧️',amb:['💧','🐸','🌈'],line:'It is the rainy season! Puddles are for splashing.'},
+ hot:{n:'Hot season',e:'🌞',amb:['🌞','🍉','🦋'],line:'It is the hot season! Drink lots of water.'},
+ cool:{n:'Cool season',e:'🍃',amb:['🍃','🪁','🌼'],line:'It is the cool season! A nice breeze is blowing.'}};
+const seasonOf=(m,reg)=>{
+ if(reg==='t')return m>=5&&m<=8?'wet':m>=2&&m<=4?'hot':m>=9&&m<=10?'cool':'cool';
+ const n=m===11||m<=1?'winter':m<=4?'spring':m<=7?'summer':'autumn';
+ if(reg==='s')return{winter:'summer',spring:'autumn',summer:'winter',autumn:'spring'}[n];return n;};
+Object.entries(SEASONS).forEach(([k,s])=>{SPECIAL['season_'+k]=s.line;});
+/* the weather a child sees out of the window. Tapped by the child. No location, no network. */
+const WEATHER={
+ sunny:{n:'Sunny',e:'☀️',amb:['☀️','🦋'],line:'Sunny! Let us find some shade and a cool drink.',book:null},
+ rainy:{n:'Rainy',e:'🌧️',amb:['💧','💧','🌧️'],line:'Rainy! Splash splash. I know a story about a rainy day picnic.',book:'picnic'},
+ cloudy:{n:'Cloudy',e:'☁️',amb:['☁️','☁️'],line:'Cloudy! The sky is wearing a big grey blanket.',book:null},
+ windy:{n:'Windy',e:'💨',amb:['🍃','🪁','💨'],line:'Windy! Hold on to your hat. Whoosh!',book:'balloon'},
+ snowy:{n:'Snowy',e:'❄️',amb:['❄️','❄️','⛄'],line:'Snowy! Brrr. I know a story about a lost mitten.',book:'mitten'}};
+Object.entries(WEATHER).forEach(([k,w])=>{SPECIAL['wx_'+k]=w.line;});
+Object.assign(SPECIAL,{sky_ask:'What is it like outside today? Look out of the window and tap!',sky_thanks:'Thank you for telling me!',
+ wel_hand:'All set! Now pass me to your child. Hello! I am Ginny!',
+ magic_intro:'Tap the sparkles! Pop them all!',magic_done:'You made magic! Let us go!',home_star:'Tap a star!',
+ stop_title:'This is a good place to stop.',stop_say:'What a lovely time we had! My eyes are getting sleepy. Shall we rest now?',stop_bye:'See you soon. Sweet dreams!',stop_more:'Okay, one more little go!'});
+
 /* ===== 01-core.js : helpers, local-only storage, profile model ===== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1337,12 +1582,14 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){mem=D
 let DB=load();
 const P=()=>DB.profiles.find(p=>p.id===DB.last)||null;
 
+function retDefaults(){return {t:0,day:'',v:0,gift:{d:'',id:''},nest:[],garden:[],seed:null,fav:{},mem:null,doors:{},mo:null,newMo:false};}
+function retFix(p){const d=retDefaults(),r=p.ret=p.ret||d;Object.keys(d).forEach(k=>{if(r[k]===undefined)r[k]=d[k];});if(!r.gift)r.gift={d:'',id:''};return r;}
 function extraProfile(p){
  p.sr=p.sr||{};p.mast=p.mast||{};p.pg=p.pg||{};p.books=p.books||{};p.journal=p.journal||[];p.certs=p.certs||{};
  p.house=p.house||{room:'cave',items:[]};if(!p.house.items)p.house.items=[];p.dragon=p.dragon||null;if(p.stage==null)p.stage=0;if(p.revDone==null)p.revDone='';
- if(p.bedtime==null)p.bedtime=false;
+ if(p.bedtime==null)p.bedtime=false;p.pt=p.pt||{d:'',ms:0};p.sky=p.sky||{d:'',w:''};p.msc=p.msc||{};p.vocab=p.vocab||{};
  if(!p.tc){p.tc={};try{Object.keys(p.stats||{}).forEach(w=>{if(p.stats[w]&&p.stats[w].a>0)p.tc[w]=1;});}catch(e){}}
- p.help=p.help||{n:0,ok:0};p.arcDone=p.arcDone||{};p.arcSaid=p.arcSaid||{};
+ retFix(p);p.rt=p.rt||{};p.rt.done=p.rt.done||{};p.rt.fin=p.rt.fin||{};p.rt.sets=p.rt.sets||0;p.rt.steps=p.rt.steps||{};['morning','bedtime'].forEach(k=>{if(!p.rt.steps[k])p.rt.steps[k]=RTN_DEF[k].slice();});p.acts=p.acts||{};p.acts.n=p.acts.n||0;p.acts.d=p.acts.d||{};p.acts.skip=p.acts.skip||0;if(p.acts.kb===undefined)p.acts.kb=null;p.probe=p.probe||{n:0,up:0};if(p.big===undefined)p.big=null;p.mvN=p.mvN||0;p.help=p.help||{n:0,ok:0};p.arcDone=p.arcDone||{};p.arcSaid=p.arcSaid||{};
 }
 function fixProfile(p){
  if(p.bv!==2){p.band=[0,1,3,4][p.band]!=null?[0,1,3,4][p.band]:1;p.bv=2;}
@@ -1494,8 +1741,9 @@ function ctx(){
   if(AC.state==='suspended')AC.resume();return AC;
  }catch(e){return null;}
 }
+let keySnap=false;
 function tone(f,t,d,o){
- o=o||{};const c=ctx();if(!c)return;
+ o=o||{};const c=ctx();if(!c)return;if(keySnap&&!o.raw)f=snapKey(f);
  const os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.value=f;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.vol||.06,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
  os.connect(g);g.connect(o.dest||SF);os.start(t);os.stop(t+d+.03);
@@ -1527,7 +1775,8 @@ const FOLEY={
 const WFOLEY={garden:'sparkle',ocean:'bubble',space:'whoosh',trail:'chime',bakery:'chime',meadow:'sparkle',puzzle:'clack',little:'boing',feel:'chime',pond:'splash',wonder:'sparkle',tales:'page',bonds:'pop',hop:'boing',clock:'toot',market:'coin'};
 /* counting has a tune: number 1 is the lowest note and every number climbs the scale */
 function sfxNum(n){if(!DB.settings.sound)return;const c=ctx();if(!c)return;const sc=[0,2,4,7,9],k=Math.max(0,n-1),deg=sc[k%5]+12*Math.min(3,Math.floor(k/5));tone(261.63*Math.pow(2,deg/12),c.currentTime+.01,.32,{type:'triangle',vol:.075});}
-function sfx(n){if(!DB.settings.sound)return;if(FOLEY[n]){const c0=ctx();if(c0)FOLEY[n](c0.currentTime+.005);return;}const s=S[n];if(!s)return;const c=ctx();if(!c)return;let t=c.currentTime;for(const [f,d] of s){tone(f,t,d,{type:n==='sneeze'?'square':'sine',vol:n==='sneeze'?.025:.06});t+=d*.8;}}
+function sfx(n){keySnap=true;try{sfx0(n);}finally{keySnap=false;}}
+function sfx0(n){if(!DB.settings.sound)return;if(FOLEY[n]){const c0=ctx();if(c0)FOLEY[n](c0.currentTime+.005);return;}const s=S[n];if(!s)return;const c=ctx();if(!c)return;let t=c.currentTime;for(const [f,d] of s){tone(f,t,d,{type:n==='sneeze'?'square':'sine',vol:n==='sneeze'?.025:.06});t+=d*.8;}}
 const beep=seq=>{if(!DB.settings.sound)return;const c=ctx();if(!c)return;let t=c.currentTime;for(const [f,d] of seq){tone(f,t,d);t+=d*.8;}};
 
 /* ---- music: each world has its own gentle pentatonic loop, quieter while Ginny talks ---- */
@@ -1602,7 +1851,7 @@ function speak(t){
  const text=ttsPrep(t);if(!text)return;
  const st=VSTYLES[DB.settings.vstyle]||VSTYLES.gentle;
  clearTimeout(speakT);
- const go=()=>{try{const u=new SpeechSynthesisUtterance(text);u.voice=VOICE;u.lang=VOICE.lang;u.rate=st.rate;u.pitch=st.pitch;u.volume=1;
+ const go=()=>{try{const u=new SpeechSynthesisUtterance(text);u.voice=VOICE;u.lang=VOICE.lang;u.rate=st.rate*(DB.settings.rateMul||1);u.pitch=st.pitch;u.volume=1;
    u.onstart=()=>setTalking(true);u.onend=u.onerror=()=>{if(curUtt===u){setTalking(false);curUtt=null;}};
    curUtt=u;speechSynthesis.speak(u);   /* keep a reference: some browsers drop the end event if it is collected */
    clearTimeout(talkGuard);talkGuard=setTimeout(()=>setTalking(false),Math.max(1800,text.length*130));}catch(e){}};
@@ -2357,13 +2606,13 @@ const gemRow=(n,max)=>`<span class="gems" aria-hidden="true">${Array.from({lengt
 
 function viewHome(){
  const ps=DB.profiles;
- return `<section class="screen center"><div class="bubble">Hi! I'm Ginny!</div>${gin('wave','lg')}<h1 class="brand">Gintora</h1><p class="tagline">${TAG}</p>${festBanner()}
+ return `<section class="screen center"><div class="bubble">Hi! I'm Ginny!</div>${gin('wave','lg')}${homeStars()}<h1 class="brand">Gintora</h1><p class="tagline">${TAG}</p>${festBanner()}
  ${ps.length?`<h2 class="who">Who's playing?</h2><div class="plist">${ps.map(p=>`<button class="btn pbtn" data-act="pick" data-id="${p.id}"><span class="av">${p.avatar}</span><span>${esc(p.name)}</span></button>`).join('')}</div>`:`<div class="card note">Welcome! A grown-up needs to set up the first player.</div>`}
  <div class="row">${ps.length<4?`<button class="btn primary" data-act="newPlayer">➕ New player <small>(grown-ups)</small></button>`:''}<button class="btn ghost" data-act="grownups">👪 Grown-ups</button></div>
  <p class="foot">Ages 3–8 · Works offline · No ads · No tracking</p></section>`;
 }
 function viewNew(){
- return `<section class="screen"><div class="card"><h2>New player</h2>
+ return `<section class="screen"><div class="card"><h2>New player</h2>${welBadge(1)}
  <p class="small">For grown-ups: Gintora keeps only a nickname, an avatar and game progress. They are stored on this device only and are never sent anywhere. Please don't use a full name.</p>
  <label class="lbl" for="nick">Nickname</label><input id="nick" class="inp" maxlength="12" autocomplete="off" placeholder="e.g. Star" value="${esc(F.name)}">
  <div class="lbl">Avatar</div><div class="avs" role="radiogroup" aria-label="Avatar">${AVATARS.map(a=>`<button class="btn av-opt ${F.avatar===a?'sel':''}" role="radio" aria-checked="${F.avatar===a}" data-act="av" data-v="${a}">${a}</button>`).join('')}</div>
@@ -2447,7 +2696,7 @@ function viewPlay(){
  return `<section class="screen ${R.i>0?'pgin':''}"><header class="bar"><button class="btn" data-act="map" aria-label="Back to worlds">⬅️</button>
  <div class="dots" role="img" aria-label="Question ${R.i+1} of ${R.total}">${Array.from({length:R.total},(_,i)=>`<i class="${i<R.i?'d':i===R.i?'c':''}"></i>`).join('')}</div>
  ${canSpeak()?`<button class="btn" data-act="say" aria-label="Read the question aloud">🔊</button>`:'<span style="width:56px"></span>'}</header>
- ${R.mode==='quest'?'<div class="tagrow"><span class="chip">🗺️ Welcome quest</span></div>':R.mode==='mission'?`<div class="tagrow"><span class="chip">🗓️ Daily mission · ${WORLDS[R.w].emoji} ${WORLDS[R.w].name}</span></div>`:q.mem?'<div class="tagrow"><span class="chip">🧠 Memory Lane</span></div>':''}
+ ${R.mode==='probe'?'<div class="tagrow"><span class="chip">⭐ Show Ginny</span></div>':R.mode==='quest'?'<div class="tagrow"><span class="chip">🗺️ Welcome quest</span></div>':R.mode==='mission'?`<div class="tagrow"><span class="chip">🗓️ Daily mission · ${WORLDS[R.w].emoji} ${WORLDS[R.w].name}</span></div>`:q.mem?'<div class="tagrow"><span class="chip">🧠 Memory Lane</span></div>':''}
  <div class="card pq">${gin('happy','sm','gin',{costume:c})}<h2 class="prompt">${pr.h}</h2></div>
  <div class="card scene" id="scene">${sceneHTML(q)}</div>
  <div class="msg" id="msg" aria-live="polite"></div>
@@ -2508,6 +2757,7 @@ function viewParent(){
   <label class="lbl" for="wxSel">Weather decorations</label><select id="wxSel">${[['clouds','Soft clouds'],['off','None'],['petals','Falling petals'],['leaves','Drifting leaves'],['snow','Gentle snow'],['rain','Light rain']].map(([v,l])=>`<option value="${v}" ${(st.weather||'clouds')===v?'selected':''}>${l}</option>`).join('')}</select>
   <label class="lbl" for="festSel">Celebration decorations (dates change every year, so you choose)</label><select id="festSel">${[['auto','Automatic (gentle seasons)'],['off','None'],...Object.entries(FESTS).filter(([k])=>!['lights','spring','winter'].includes(k)).map(([k,f])=>[k,f.n])].map(([v,l])=>`<option value="${v}" ${(st.fest||'auto')===v?'selected':''}>${l}</option>`).join('')}</select>
   <label class="lbl" for="breakSel">Break reminder</label><select id="breakSel">${[[0,'Off'],[10,'Every 10 minutes'],[15,'Every 15 minutes'],[20,'Every 20 minutes']].map(([v,l])=>`<option value="${v}" ${st.breakMin===v?'selected':''}>${l}</option>`).join('')}</select>
+  ${a11yCard()}${wellCard()}
   ${installCard()}
   <div class="lbl">Players and data</div>
   ${DB.profiles.map(p=>`<div class="prm"><b>${p.avatar} ${esc(p.name)}</b> <label class="small">Age <select data-age="${p.id}" aria-label="Age for ${esc(p.name)}">${BANDS.map((b,i)=>`<option value="${i}" ${p.band===i?'selected':''}>${b}</option>`).join('')}</select></label><br><button class="btn" data-act="questAgain" data-id="${p.id}">Redo welcome quest</button><button class="btn danger" data-act="reset" data-id="${p.id}">${armed==='reset:'+p.id?'Tap again to confirm':'Reset progress'}</button><button class="btn danger" data-act="del" data-id="${p.id}">${armed==='del:'+p.id?'Tap again to confirm':'Remove player'}</button></div>`).join('')}
@@ -2672,7 +2922,7 @@ function missionPlan(p){
 const missionDone=p=>!!(p.mission&&p.mission.d===today());
 function missionCard(p){
  const ws=missionPlan(p),done=missionDone(p);
- return `<div class="card mission ${done?'done':''}"><div class="mhead"><b>🗓️ Today's mission</b><small>${p.stamps} stamp${p.stamps===1?'':'s'}</small></div>
+ return `<div class="card mission ${done?'done':''}"><div class="mhead"><b>🗓️ Today's mission</b><small>${p.stamps} stamp${p.stamps===1?'':'s'}</small></div><div class="small twl">Today: ${twistLabel()}</div>
  <div class="mrow">${ws.map(w=>`<span class="mw ${WORLDS[w].cls}" role="img" aria-label="${WORLDS[w].name}">${WORLDS[w].emoji}</span>`).join('<span class="mplus">+</span>')}</div>
  <div class="small">About 5 minutes: ${ws.map(w=>WORLDS[w].name).join(', ')}</div>
  <button class="btn primary" data-act="mission">${done?'✅ Done today · play for fun':'▶️ Start mission'}</button></div>`;
@@ -2680,7 +2930,7 @@ function missionCard(p){
 function startMission(){
  const p=P(),ws=missionPlan(p),steps=ws.flatMap(w=>[w,w,w]);
  R={w:steps[0],mode:'mission',steps,i:0,total:steps.length,firstTry:0,attempts:0,locked:false,q:null,last:null,counted:0,basket:new Set(),result:null,memWant:null,hidden:false,peeked:false,streak:0,bonus:missionDone(p)};
- story({w:'home',st:'wave',text:SPECIAL.mission_intro,btn:'Start!',act:'missionStart',say:true,sid:'mission_intro'});
+ {const tw=twistOf();story({w:'home',st:'wave',text:SPECIAL['mi_'+tw.id],btn:'Start!',act:'missionStart',say:true,sid:'mi_'+tw.id});}
 }
 const festivalReady=p=>{const v=visWorlds(p),lit=v.filter(x=>p.gems[x]>=GEMS).length;return !p.festival&&lit>=Math.min(5,v.length);};
 function finishMission(){
@@ -2694,7 +2944,7 @@ function finishMission(){
  }
  const fin=lit.length>0&&festivalReady(p);if(fin)p.festival=true;
  save();
- story({w:'home',st:'cheer',text:txt,btn:fin?'Hooray!':'Back to worlds',act:fin?'missionFin':'mapGo',say:true});
+ story({w:'home',st:'cheer',text:txt,btn:fin?'Hooray!':R.bonus?'Back to worlds':'Next',act:fin?'missionFin':R.bonus?'mapGo':'twistPage',say:true});
 }
 function stampsCard(p){
  return `<div class="card"><h3>🗓️ Mission stamps: ${p.stamps}</h3><div class="stk-row">${p.stamps?Array.from({length:Math.min(p.stamps,24)},(_,i)=>`<span class="stk">${STAMPS[i%STAMPS.length]}</span>`).join(''):'<small>Finish a daily mission to earn your first stamp.</small>'}</div></div>`;
@@ -2779,7 +3029,10 @@ function extrasAct(a,el,d){
   case 'snd':{sfx('pop');say(LETSND[d.c],'ls_'+d.c);return true;}
   case 'storyGo':
    if(ST&&ST.act==='missionStart'){nextQ(true);return true;}
-   if(ST&&ST.act==='missionFin'){story({w:'home',st:'cheer',text:FINALE,btn:'Hooray!',act:'mapGo',say:true,sid:'story_finale'});return true;}
+   if(ST&&['twistPage','twistGo','nestGo'].includes(ST.act)){act5(ST.act,el,d);return true;}
+   if(ST&&ST.act==='knowGo'){act6('knowGo',el,d);return true;}
+   if(ST&&ST.act==='songw'){act4('songw',el,{k:ST.k});return true;}
+   if(ST&&ST.act==='missionFin'){story({w:'home',st:'cheer',text:FINALE,btn:'Hooray!',act:(R&&!R.bonus)?'twistPage':'mapGo',say:true,sid:'story_finale'});return true;}
    return false;
  }
  return false;
@@ -2806,7 +3059,7 @@ function phonTrack(p,q,ok){
 }
 /* called for every finished question (right first time = ok) */
 function learnRec(ok){
- const p=P(),q=R&&R.q;if(!p||!q||R.mode==='quest')return;
+ const p=P(),q=R&&R.q;if(!p||!q||R.mode==='quest'||R.mode==='probe')return;
  const w=q.w||R.w,L=q.L!=null?q.L:p.skill[w],k=skey(w,L),td=today(),ms=R.qt?Date.now()-R.qt:99999;
  const m=p.mast[k]=p.mast[k]||{a:0,c:0,f:0,d:[]};
  m.a++;if(ok){m.c++;if(ms<=10000)m.f++;if(!m.d.includes(td)){m.d.push(td);if(m.d.length>6)m.d.shift();}}
@@ -2928,7 +3181,7 @@ function viewLib(){
  const card=b=>{const done=p.books[b.id];return `<button class="book ${done?'read':''} ${b.cat==='fable'?'fable':''}" data-act="book" data-id="${b.id}" style="--bg:${b.bg}"><span class="be">${b.e}</span><b>${esc(b.t)}</b><small>${lvLabel(b.lv)} story${b.cat==='sleepy'?' · 🌙 bedtime':b.cat==='science'?' · 🔬 science':''}</small>${done?'<span class="bdone" aria-label="Read">✅</span>':''}${b.lv<=rec&&!done?'<span class="bfor">For you</span>':''}</button>`;};
  return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Story Library</h2></header>${gin('happy','md')}
  <p class="small" style="text-align:center">Ginny reads aloud and every word lights up. Or tap words and read it yourself!</p>
- <div class="books">${BOOKS.map(card).join('')}</div>
+ ${monthBook(p)}<div class="books">${BOOKS.filter(b=>!b.door||(p.ret&&p.ret.doors[b.door])).map(card).join('')}</div>
  <div class="row"><button class="btn" data-act="bed">🌙 Bedtime mode</button></div></section>`;
 }
 function bookStart(id,bed){
@@ -2945,7 +3198,7 @@ function viewBook(){
  <div class="dots" role="img" aria-label="Page ${BK.pg+1} of ${n}">${b.pages.map((_,i)=>`<i class="${i<BK.pg?'d':i===BK.pg?'c':''}"></i>`).join('')}</div>
  <button class="btn" data-act="bmode" aria-label="Switch reading mode">${BK.mode==='listen'?'🎧':'📖'}</button></header>
  <div class="bkscene pgin" style="background:${b.bg}">${es.map((e,i)=>`<span class="bs a${i%3} n${es.length}">${e}</span>`).join('')}</div>
- <div class="card bktext" id="bktext" aria-live="polite">${pg[0].split(' ').map((w,i)=>`<i class="bw" data-act="bword" data-i="${i}">${esc(w)}</i>`).join(' ')}</div>
+ <div class="card bktext" id="bktext" aria-live="polite">${pg[0].split(' ').map((w,i)=>`<i class="bw${vwFind(b.id,w)?' vw':''}" data-act="bword" data-i="${i}" data-vw="${vwFind(b.id,w)?vwFind(b.id,w)[0]:''}">${esc(w)}</i>`).join(' ')}</div>
  <div class="row bkctl"><button class="btn" data-act="pgprev" ${BK.pg===0?'disabled':''} aria-label="Previous page">⬅️</button><button class="btn primary" data-act="bread">🔊 ${BK.mode==='listen'?'Read to me':'Hear the page'}</button><button class="btn" data-act="pgnext" aria-label="Next page">${BK.pg===n-1?'🏁':'➡️'}</button></div>
  ${BK.mode==='self'?'<p class="small" style="text-align:center">Tap a word to hear it.</p>':''}</section>`;
 }
@@ -2972,7 +3225,7 @@ function viewBookQ(b){
 }
 function viewBookEnd(b){
  const p=P();
- return `<section class="screen center"><div class="card">${gin('cheer','lg')}<h2>The end! 🌟</h2><p>You finished <b>${esc(b.t)}</b>.</p>${b.moral?`<p class="moral">🦉 ${esc(b.moral)}</p>`:''}<p class="small">${p.books[b.id]?`${Object.keys(p.books).length} book${Object.keys(p.books).length>1?'s':''} read so far.`:''}</p></div>
+ return `<section class="screen center"><div class="card">${gin('cheer','lg')}<h2>The end! 🌟</h2><p>You finished <b>${esc(b.t)}</b>.</p>${b.moral?`<p class="moral">🦉 ${esc(b.moral)}</p>`:''}${vocabCard(b)}<p class="small">${p.books[b.id]?`${Object.keys(p.books).length} book${Object.keys(p.books).length>1?'s':''} read so far.`:''}</p></div>
  <div class="row"><button class="btn" data-act="bagain">📖 Read again</button><button class="btn primary" data-act="lib">📚 More stories</button></div></section>`;
 }
 function bookAnswer(v,el){
@@ -3027,7 +3280,7 @@ function viewPhon(){
  const p=P(),L=p.skill.phonics,sel=PHSEL,all=PUNITS.flatMap(u=>u.g),secure=all.filter(g=>gState(p,g)==='ok').length;
  return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Phonics Path</h2></header>
  <div class="card phsel"><div class="phbig">${sel}</div><div class="phpic">${PG[sel][1]}</div><div class="small"><b>${sel}</b> says <b>${PG[sel][0]}</b> like in <b>${PG[sel][2]}</b></div><button class="btn primary" data-act="gsay" data-g="${sel}">🔊 Hear it</button></div>
- <div class="card pill pathsum">🔊 ${secure} of ${all.length} sounds secure</div>
+ ${circuitCard(sel)}<div class="card pill pathsum">🔊 ${secure} of ${all.length} sounds secure</div>
  ${PUNITS.map((u,i)=>{const open=i<=PMAXU[L],next=!open&&i===PMAXU[L]+1||(!open&&i===PMAXU[Math.min(4,L+1)]);return `<div class="card unit ${open?'':'lock'}"><h3>${open?'':'🔒 '}${u.n} <small>${u.g.length} sounds</small></h3>
  <div class="gchips">${u.g.map(g=>`<button class="gchip st-${gState(p,g)} ${g===sel?'sel':''}" data-act="gsay" data-g="${g}" aria-label="${g}, ${PG[g][2]}"><b>${g}</b><span>${PG[g][1]}</span></button>`).join('')}</div>
  <button class="btn ${open?'primary':''}" data-act="unit" data-u="${i}" ${open?'':'disabled'}>▶️ Practise ${u.n}</button></div>`;}).join('')}
@@ -3337,7 +3590,7 @@ setInterval(()=>{
   if(idle>=14&&!R.patient){R.patient=1;setG('think',3200);msg('Take your time. I am right here. 💛');say(SPECIAL.patient,'patient');}
   if(idle>=32&&!R.nudged){R.nudged=1;const h=document.querySelector('[data-act=help]');if(h)h.classList.add('glow');}
  }
- if(idle>=80&&!napping)ginnyNap();
+ if(idle>=(screen==='map'||screen==='home'?30:80)&&!napping)ginnyNap();
 },1000);
 document.addEventListener('pointerdown',()=>{lastAct=Date.now();},true);
 /* ---- drag the toys into the basket (tap still works) ---- */
@@ -3367,18 +3620,18 @@ function humNotes(s){const r=s.getBoundingClientRect();for(let i=0;i<3;i++){cons
 const SUBJ_NAME={math:['🔢','Numbers'],words:['🔤','Words and stories'],think:['🧩','Think and play'],heart:['💛','Feelings and life'],world:['🔭','Our world']};
 function worldBtn(p,W){return `<button class="world ${W.cls}" data-act="world" data-w="${W.id}"><span class="wem" aria-hidden="true">${W.emoji}</span><span class="wtx"><b>${W.name}</b><small>${W.tag}</small><small>${gemRow(Math.min(p.gems[W.id],GEMS),GEMS)} <span class="sr"> ${Math.min(p.gems[W.id],GEMS)} of ${GEMS} gems</span> · ${LV_NAME[p.skill[W.id]]}</small></span></button>`;}
 function hubTiles(p){
- const v=visWorlds(p),L=[['road','🛤️','My road'],['hgStart','🐉','Help Ginny'],['lib','📚','Stories'],['bed','🌙','Bedtime'],['studio','🎨','Studio'],['cave','🏠',"Ginny's home"]];
+ const v=visWorlds(p),L=[['road','🛤️','My road'],['hgStart','🐉','Help Ginny'],['lib','📚','Stories'],['bed','🌙','Bedtime'],['studio','🎨','Studio'],['cave','🏠',"Ginny's home"],['nest','🪺',"Ginny's nest"],['quiet','🫧','Quiet play'],['theatre','🎭','Ginny Theatre'],['move','🤸','Move with Ginny'],['routine','☀️','Routines'],['acts','💛','Kind and brave'],['know','⭐','Show Ginny'],['bigToggle','🧑‍🚀',bigOn(p)?'Little Ginny':"I'm bigger now"]];
  if(v.includes('phonics'))L.push(['phon','🔊','Phonics Path']);
  L.push(['track','🧮','Maths Track']);
  if(v.includes('explore')||p.journal.length)L.push(['journal','🔬','Journal']);
  L.push(['path','🗺️','My path'],['corner','🎈','Play Corner'],['songs','🎵','Songs'],['stickers','🌟','Stickers'],['calm','🧘','Calm Corner']);
- return `<div class="hub" role="group" aria-label="More things to do">${L.map(([a,e,n])=>`<button class="hubt" data-act="${a}"><span aria-hidden="true">${e}</span><b>${n}</b></button>`).join('')}</div>`;
+ return `<div class="hub" role="group" aria-label="More things to do">${L.map(([a,e,n])=>`<button class="hubt" data-act="${a}"><span aria-hidden="true">${e}</span><b>${bigName(n)}</b></button>`).join('')}</div>`;
 }
 function viewMap(){
  const p=P(),v=visWorlds(p),order=['math','words','think','heart','world'],by={};
  v.forEach(w=>{(by[SUBJ[w]]=by[SUBJ[w]]||[]).push(w);});
  return `<section class="screen"><header class="bar"><button class="btn" data-act="home" aria-label="Switch player"><span class="av">${p.avatar}</span> ${esc(p.name)}</button><div class="card pill" role="img" aria-label="${totalGems(p)} Number Gems">💎 ${totalGems(p)}</div></header>
- <div class="gwrap">${gin('happy','md')}<div class="bubble left">${esc(GREET)}</div></div>${lanterns(p)}${festBanner()}${roadStrip(p)}${missionCard(p)}${reviewCard(p)}${p.band>=2?factCard(p):''}
+ <div class="gwrap">${gin('happy','md')}<div class="bubble left">${esc(GREET)}</div></div>${lanterns(p)}${festBanner()}${skyCard(p)}${retCards(p)}${roadStrip(p)}${missionCard(p)}${reviewCard(p)}${p.band>=2?factCard(p):''}
  ${order.filter(k=>by[k]).map(k=>`<h3 class="grp-h">${SUBJ_NAME[k][0]} ${SUBJ_NAME[k][1]}</h3><div class="worlds">${by[k].map(w=>worldBtn(p,WORLDS[w])).join('')}</div>`).join('')}
  ${friendPeekHTML(p)}${hubTiles(p)}<div class="row"><button class="btn ghost" data-act="grownups">👪 Grown-ups</button></div></section>`;
 }
@@ -3387,8 +3640,8 @@ const V3={lib:viewLib,book:viewBook,bed:viewBed,sleep:viewSleep,phon:viewPhon,jo
 function themeOf(){
  if(screen==='play'||screen==='end')return R.w;if(screen==='story')return ST.w||'home';if(screen==='calm'||screen==='sleep')return 'night';
  if(screen==='book')return BK.bed?'night':'book';if(screen==='bed')return 'night';if(screen==='lib')return 'book';if(screen==='studio')return 'studio';
- if(screen==='cave'||screen==='album')return 'house';
- if(['map','road','hg','hgEnd','stickers','songs','path','phon','journal','track','cert',...CORNER].includes(screen))return 'map';
+ if(screen==='cave'||screen==='album'||screen==='nest')return 'house';
+ if(['map','road','hg','hgEnd','stickers','songs','path','phon','journal','track','cert','quiet','qp','theatre','show','move','mv','know','routine','rtn','rtnEdit','acts',...CORNER].includes(screen))return 'map';
  if(['parent','gate','newProfile'].includes(screen))return 'plain';return 'home';
 }
 function musicFor(){
@@ -3397,7 +3650,7 @@ function musicFor(){
  if(screen==='studio')return 'studio';if(screen==='cave'||screen==='album')return 'house';return 'home';
 }
 function afterRender3(){
- afterPolish();afterRoad();afterStudio();afterHouse();afterEvo();
+ afterPolish();afterRoad();afterStudio();afterRet();afterMore();afterHouse();afterEvo();afterV9();
  if(screen==='book'&&BK.stage==='read'&&(BK.mode==='listen'||BK.bed))later(()=>bookRead(),550);
  if(screen==='sleep')afterSleep();
  if(screen==='play'){R.qt=R.qt||Date.now();}
@@ -3415,7 +3668,7 @@ function act3(a,el,d){
   case 'pgnext':bookNext();return true;
   case 'bread':bookRead();return true;
   case 'bmode':BK.mode=BK.mode==='listen'?'self':'listen';clearBT();stopSay();render();return true;
-  case 'bword':{say((el.textContent||'').replace(/[^A-Za-z0-9']/g,''));el.classList.add('on');setTimeout(()=>el.classList.remove('on'),700);return true;}
+  case 'bword':{if(el.dataset.vw){vocabSay(BK.id,el.dataset.vw);return true;}say((el.textContent||'').replace(/[^A-Za-z0-9']/g,''));el.classList.add('on');setTimeout(()=>el.classList.remove('on'),700);return true;}
   case 'bans':bookAnswer(d.v,el);return true;
   case 'bagain':bookStart(BK.id,false);return true;
   case 'bed':go('bed');return true;
@@ -3513,7 +3766,7 @@ function reactTo(el){
  const g=$('#gin');if(!g)return;g.classList.toggle('pt-l',cx<window.innerWidth/2);setG('point',900);
 }
 /* ---- living backgrounds: hills drift, a sun or moon follows the clock, weather is a gentle choice ---- */
-const FX_FULL=['home','map','cave','album','lib','phon','journal','track','songs','stickers','path','road','corner','cert'];
+const FX_FULL=['home','map','cave','album','lib','phon','journal','track','songs','stickers','path','road','corner','cert','nest'];
 const FX_LIGHT=['play','end','story','book','studio','hatch','hg','hgEnd'];
 let lastWx=null;
 function ensureFx(){
@@ -3563,7 +3816,7 @@ function act4(a,el,d){
   case 'fpeek':{const f=friendOf(d.id);if(!f)return true;sfx('giggle');say(SPECIAL['fr_'+f.id+'_tap'],'fr_'+f.id+'_tap');const sv=el.querySelector('svg');if(sv){sv.classList.remove('hoppy');void sv.getBoundingClientRect();sv.classList.add('hoppy');}return true;}
   case 'songw':{const k=d.k;go('songs');later(()=>{const c=document.getElementById('sg_'+k);if(c)c.scrollIntoView({block:'center'});singNow(k);},450);return true;}
  }
- return false;
+ return act5(a,el,d);
 }
 document.addEventListener('change',e=>{if(e.target.id==='wxSel'){DB.settings.weather=e.target.value;save();lastWx=null;setWeather();}});
 
@@ -3876,9 +4129,556 @@ function afterHG(){
  else if(HG.step==='fix'){later(()=>say(SPECIAL.hg_fixme+' '+SPECIAL.hg_which),400);}
 }
 
+/* ===== 20-return.js : every visit feels fresh. Greeting by time away, a free daily nest gift, a seed that grows with real time, mission twists, doors that open with learning, Ginny's journal. Nothing here is ever lost, expires or counts days in a row. ===== */
+let RTV=null,RTP=null,lastRetScr='',lastSaveT=0,TWP=null;
+const dayNum=s=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(s||'');return m?Math.floor(Date.UTC(+m[1],+m[2]-1,+m[3])/864e5):null;};
+const awayDays=p=>{const a=dayNum(p.ret.day),b=dayNum(today());return a==null?0:Math.max(0,b-a);};
+const awayCat=dd=>dd<=0?'now':dd===1?'day':dd<7?'few':dd<30?'week':'long';
+const pickBy=(arr,seed)=>arr[Math.floor(seeded(seed)()*arr.length)%arr.length];
+const memLine=r=>{const m=r.mem;if(!m)return null;
+ if(m.k==='w'){const f=WORLD_FRIEND[m.w];return f?['rt_mem_fr_'+f,SPECIAL['rt_mem_fr_'+f]]:['rt_mem_world',SPECIAL.rt_mem_world];}
+ const k='rt_mem_'+m.k;return SPECIAL[k]?[k,SPECIAL[k]]:null;};
+const bloomed=p=>{const s=p.ret.seed;return !!s&&seedStage(s)>=4;};
+function seedStage(s){const h=Math.max(0,(Date.now()-s.t)/36e5);let st=0;SEED_H.forEach((x,i)=>{if(h>=x)st=i;});return st;}
+const giftReady=p=>p.ret.gift.d!==today();
+/* ---- a visit starts on the first map of a session, or after 30 quiet minutes. Returns true when Ginny has a special greeting. ---- */
+function retVisit(){
+ const p=P();if(!p)return false;const r=retFix(p),now=Date.now();
+ if(RTV&&RTV.pid===p.id&&now-r.t<30*60000)return false;
+ const first=!r.t;RTV={pid:p.id,fresh:true};
+ const dd=awayDays(p),cat=awayCat(dd),sd=hashS(today()+p.id+r.v);r.v++;RTV.dd=dd;
+ if(first){return false;}
+ const parts=[],h=new Date().getHours();
+ if(cat!=='now'&&sd%2===0){const k=h<12?'rt_tod_m':h<18?'rt_tod_a':'rt_tod_e';parts.push([SPECIAL[k],k]);}
+ const k=`rt_${cat}_${sd%3}`;parts.push([SPECIAL[k],k]);
+ if(bloomed(p))parts.push([SPECIAL.rt_bloom,'rt_bloom']);
+ else if(giftReady(p))parts.push([SPECIAL.rt_gift_intro,'rt_gift_intro']);
+ else{const m=memLine(r);if(m)parts.push([m[1],m[0]]);}
+ RTP=parts;GREET=parts.map(x=>x[0]).join(' ');GI=-2;return true;
+}
+/* ---- the daily nest gift ---- */
+function giftPick(p){
+ const r=p.ret,own=new Set(r.nest),rr=seeded(hashS(today()+p.id+r.nest.length)),dd=(RTV&&RTV.pid===p.id&&RTV.dd!=null)?RTV.dd:awayDays(p);
+ if(dd>=7){const w=GIFT_WB.filter(x=>!own.has(x[0]));if(w.length){const x=w[0];return {id:x[0],e:x[1],n:x[2],k:'dec'};}}
+ const kinds=['st','pc','dec','st','pc','song','dec'],fav=Object.entries(r.fav).sort((a,b)=>b[1]-a[1])[0];
+ let start=Math.floor(rr()*7);
+ if(fav&&rr()<.35){const want={song:'song',book:'pc',studio:'dec'}[fav[0]];if(want)start=kinds.indexOf(want);}
+ for(let i=0;i<7;i++){
+  const k=kinds[(start+i)%7];
+  if(k==='st'||k==='dec'){const L=(k==='st'?GIFT_ST:GIFT_DEC).filter(x=>!own.has(x[0]));if(L.length){const x=L[Math.floor(rr()*L.length)];return {id:x[0],e:x[1],n:x[2],k};}}
+  else if(k==='pc'){const fr=knownFriends(p).length?knownFriends(p):FRIENDS,L=[];fr.forEach(f=>PCARDS[f.id].forEach((l,n)=>{const id='pc_'+f.id+'_'+n;if(!own.has(id))L.push({id,e:'💌',n:f.name+'\'s postcard',k:'pc',f:f.id,line:l,sid:'rt_pc_'+f.id+'_'+n});}));if(L.length)return L[Math.floor(rr()*L.length)];}
+  else if(k==='song'){const vis=visWorlds(p),L=Object.entries(SONGS).filter(([sk,s])=>!own.has('sg_'+sk)&&(!s.w||s.w.some(w=>vis.includes(w))));if(L.length){const [sk,s]=L[Math.floor(rr()*L.length)];return {id:'sg_'+sk,e:s.emoji,n:s.title,k:'song',song:sk};}}
+ }
+ return {id:'hug',e:'🤗',n:'A big dragon hug',k:'hug'};
+}
+function giftOpen(){
+ const p=P();if(!p||!giftReady(p))return go('nest');const r=retFix(p),g=giftPick(p);
+ r.gift={d:today(),id:g.id};if(g.k!=='hug'&&!r.nest.includes(g.id))r.nest.push(g.id);save();sfx('gem');
+ if(g.k==='pc')story({w:'home',st:'cheer',friend:g.f,text:g.line,btn:'Thank you!',act:'mapGo',say:true,sid:g.sid});
+ else if(g.k==='song')story({w:'home',st:'cheer',text:SPECIAL.rt_gift_song+' It is called '+g.n+'.',btn:'Sing it now',act:'songw',k:g.song,say:true,sid:'rt_gift_song'});
+ else if(g.k==='hug')story({w:'home',st:'cheer',text:SPECIAL.rt_gift_hug,btn:'Hug!',act:'mapGo',say:true,sid:'rt_gift_hug'});
+ else story({w:'home',st:'cheer',text:SPECIAL.rt_gift_open+' '+g.e+' '+g.n,btn:'Thank you!',act:'mapGo',say:true});
+}
+const nestItem=(p,id)=>{
+ let m=GIFT_ST.concat(GIFT_DEC,GIFT_WB).find(x=>x[0]===id);if(m)return {id,e:m[1],n:m[2],k:id[0]==='s'?'st':'dec'};
+ m=PICNIC.find(x=>x[0]===id);if(m)return {id,e:m[1],n:m[2],k:'dec'};
+ let a=/^pc_(\w+)_(\d)$/.exec(id);if(a&&PCARDS[a[1]])return {id,e:'💌',n:FRIENDS.find(f=>f.id===a[1]).name+'\'s postcard',k:'pc',line:PCARDS[a[1]][+a[2]],sid:'rt_pc_'+a[1]+'_'+a[2]};
+ a=/^sg_(\w+)$/.exec(id);if(a&&SONGS[a[1]])return {id,e:SONGS[a[1]].emoji,n:SONGS[a[1]].title,k:'song',song:a[1]};
+ return null;};
+/* ---- mission twists and the storybook ---- */
+const twistOf=()=>TWISTS[new Date().getDay()];
+const twistLabel=()=>{const t=twistOf();return `${t.e} ${t.n}`;};
+function twistPage(){
+ const p=P(),n=((p.stamps-1)%BTRIP.length+BTRIP.length)%BTRIP.length,t=twistOf();
+ story({w:'home',st:'wave',text:`Ginny's Big Trip, page ${n+1} of ${BTRIP.length}. `+BTRIP[n],btn:'Next',act:'twistGo',say:true,sid:'bt_'+n});
+}
+function twistGo(){
+ const p=P(),t=twistOf(),r=retFix(p);
+ const say2=(txt,sid)=>story({w:'home',st:'cheer',text:txt,btn:'Back to worlds',act:'mapGo',say:true,sid});
+ switch(t.id){
+  case 'sleepy':{const sl=BOOKS.filter(b=>b.cat==='sleepy'),b=sl[hashS(today())%sl.length];bookStart(b.id,false);break;}
+  case 'helper':hgStart();break;
+  case 'song':{const ws=(R&&R.steps)?[...new Set(R.steps)]:[],e=Object.entries(SONGS).filter(([k,s])=>s.w&&s.w.some(w=>ws.includes(w)));const k=(e[0]||Object.entries(SONGS)[0])[0];go('songs');later(()=>{const c=document.getElementById('sg_'+k);if(c)c.scrollIntoView({block:'center'});singNow(k);},450);break;}
+  case 'friend':{const f=FRIENDS[hashS(today())%FRIENDS.length],n=hashS(today()+f.id)%3,id='pc_'+f.id+'_'+n;if(!r.nest.includes(id)){r.nest.push(id);save();}story({w:'home',st:'cheer',friend:f.id,text:PCARDS[f.id][n],btn:'Thank you!',act:'mapGo',say:true,sid:'rt_pc_'+f.id+'_'+n});break;}
+  case 'story':{const fa=BOOKS.filter(b=>b.cat==='fable'&&(!b.door||r.doors[b.door])),un=fa.filter(b=>!p.books[b.id]),b=(un.length?un:fa)[hashS(today())%(un.length?un.length:fa.length)];bookStart(b.id,false);break;}
+  case 'picnic':{const L=PICNIC.filter(x=>!r.nest.includes(x[0])),x=L.length?L[hashS(today())%L.length]:PICNIC[hashS(today())%PICNIC.length];if(L.length){r.nest.push(x[0]);save();}say2(SPECIAL.tw_picnic+' '+x[1]+' '+x[2]+'!','tw_picnic');break;}
+  case 'create':go('studio');break;
+ }
+}
+/* ---- doors, journal moments, favourites ---- */
+const MOM=[['m_gem','💎','Your first Number Gem',p=>totalGems(p)>=1],['m_mis1','🌟','Your first mission stamp',p=>p.stamps>=1],['m_mis5','🏅','Five mission stamps',p=>p.stamps>=5],['m_mis10','🥇','Ten mission stamps',p=>p.stamps>=10],
+ ['m_book','📖','You read a whole story',p=>Object.keys(p.books).length>=1],['m_fab','🦉','You read a fable',p=>BOOKS.some(b=>b.cat==='fable'&&p.books[b.id])],['m_help','🐉','You helped Ginny',p=>p.help.n>=1],
+ ['m_arc','🏮','You finished a road story',p=>Object.keys(p.arcDone).length>=1],['m_gift','🎁','Your first nest gift',p=>p.ret.nest.length>=1],['m_flower','🌼','Your first flower bloomed',p=>p.ret.garden.length>=1],
+ ['m_song','🎵','You sang with Ginny',p=>(p.ret.fav.song||0)>=1],['m_g25','✨','25 Number Gems',p=>totalGems(p)>=25],['m_g50','🌙','50 Number Gems',p=>totalGems(p)>=50],['m_g100','🌈','100 Number Gems',p=>totalGems(p)>=100],
+ ['m_door','🚪','You opened a new door',p=>Object.keys(p.ret.doors).length>=1]];
+function momentCheck(p){
+ const r=p.ret,base=r.mo==null;if(base)r.mo={};let n=0;
+ MOM.forEach(m=>{if(!r.mo[m[0]]&&m[3](p)){r.mo[m[0]]=base?'earlier':today();if(!base)n++;}});
+ if(n)r.newMo=true;return n;
+}
+const doorNext=p=>DOORS.find(d=>!p.ret.doors[d.id]&&totalGems(p)<d.g)||null;
+function doorCheck(p){
+ const r=p.ret,d=DOORS.find(x=>!r.doors[x.id]&&totalGems(p)>=x.g);if(!d)return false;
+ r.doors[d.id]=today();save();sfx('lantern');
+ story({w:'home',st:'cheer',text:`${SPECIAL.rt_door} ${d.e} ${d.n} is open. There is a new room in Ginny's home and a new story in the library.`,btn:'Hooray!',act:'mapGo',say:true,sid:'rt_door'});
+ return true;
+}
+const FAVK=s=>({songs:'song',book:'book',studio:'studio',hg:'hg',qp:'quiet',show:'theatre',mv:'move'})[s]||null;
+function afterRet(){
+ const p=P();if(!p)return;const r=retFix(p);
+ if(!RTV||RTV.pid!==p.id)return;
+ const now=Date.now();r.t=now;r.day=today();
+ if(screen!==lastRetScr){
+  lastRetScr=screen;
+  if(screen==='play'&&R){r.mem=R.mode==='mission'?{k:'mission'}:{k:'w',w:R.w};r.fav.math=(r.fav.math||0)+(R.mode==='mission'?1:0);}
+  else if(screen==='book')r.mem={k:'book'};else if(screen==='songs')r.mem={k:'song'};else if(screen==='studio')r.mem={k:'studio'};else if(screen==='hg')r.mem={k:'hg'};else if(screen==='road')r.mem={k:'road'};
+  const fk=FAVK(screen);if(fk)r.fav[fk]=(r.fav[fk]||0)+1;
+  if(now-lastSaveT>3000){lastSaveT=now;save();}
+ }
+ if(screen==='map'){
+  momentCheck(p);
+  if(RTV.fresh){RTV.fresh=false;}else if(doorCheck(p))return;
+ }
+}
+/* ---- views ---- */
+function retCards(p){
+ const r=retFix(p);momentCheck(p);let h='';
+ if(bloomed(p))h+=`<button class="card rtcard bloomc" data-act="nest"><span class="rte">${seedKind(r.seed).e}</span><b>Your flower has bloomed!</b></button>`;
+ else if(giftReady(p))h+=`<button class="card rtcard giftc" data-act="giftOpen"><span class="rte giftbox" aria-hidden="true">🎁</span><b>A little gift is waiting in the nest</b><small>Tap to open it</small></button>`;
+ const d=doorNext(p);
+ if(d){const t=totalGems(p),w=Math.min(100,Math.round(t/d.g*100));h+=`<div class="card doorc" role="group" aria-label="${d.n} door"><div class="drow"><span class="rte">🚪</span><div><b>${d.e} ${d.n}</b><small>${t} of ${d.g} 💎 — it opens as you learn</small></div></div><div class="dbar"><i style="width:${w}%"></i></div></div>`;}
+ if(r.newMo)h+=`<button class="card rtcard" data-act="nest"><span class="rte">📖</span><b>New in Ginny's journal</b></button>`;
+ return h;
+}
+const seedKind=s=>{const k=SEEDS.find(x=>x[0]===s.k)||SEEDS[0];return {id:k[0],e:k[1],n:k[2]};};
+function viewNest(){
+ const p=P(),r=retFix(p);momentCheck(p);r.newMo=false;save();
+ const own=r.nest.map(id=>nestItem(p,id)).filter(Boolean);
+ const grp=(k,t)=>{const L=own.filter(x=>x.k===k);return L.length?`<h3 class="grp-h">${t}</h3><div class="ngrid">${L.map(x=>x.k==='pc'?`<button class="ni" data-act="pcShow" data-id="${x.id}" aria-label="${esc(x.n)}">${x.e}</button>`:x.k==='song'?`<button class="ni" data-act="songw" data-k="${x.song}" aria-label="Sing ${esc(x.n)}">${x.e}</button>`:`<span class="ni" role="img" aria-label="${esc(x.n)}">${x.e}</span>`).join('')}</div>`:'';};
+ let plot;
+ if(r.seed){const st=seedStage(r.seed),sk=seedKind(r.seed),em=st>=4?sk.e:SEED_E[st];
+  plot=`<div class="plot"><span class="pl ${st>=4?'bloom':''}" id="plt">${em}</span></div><p class="small" style="text-align:center">${SEED_T[st]}</p><div class="row">${st>=4?'<button class="btn primary" data-act="pickFlower">🌼 Pick the flower</button>':'<button class="btn" data-act="water">💧 Water it</button>'}</div>`;}
+ else plot=`<p class="small" style="text-align:center">Pick a seed to plant. It grows a little each time you come back.</p><div class="row seeds">${SEEDS.map(s=>`<button class="btn" data-act="plant" data-k="${s[0]}" aria-label="Plant a ${s[2]} seed">${s[1]}</button>`).join('')}</div>`;
+ const mo=MOM.filter(m=>r.mo&&r.mo[m[0]]).sort((a,b)=>(r.mo[b[0]]==='earlier'?'':r.mo[b[0]]).localeCompare(r.mo[a[0]]==='earlier'?'':r.mo[a[0]]));
+ return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Ginny's nest</h2></header>
+ <div class="gwrap">${gin('happy','md')}<div class="bubble left">${giftReady(p)?esc(SPECIAL.rt_gift_intro):'Welcome to my cosy nest!'}</div></div>
+ ${giftReady(p)?'<div class="row"><button class="btn primary" data-act="giftOpen">🎁 Open today\'s gift</button></div>':''}
+ <div class="card"><h3>🌱 My seed</h3>${plot}${r.garden.length?`<div class="ngrid garden" aria-label="My flowers">${r.garden.map(k=>`<span class="ni" role="img" aria-label="${(SEEDS.find(s=>s[0]===k)||SEEDS[0])[2]}">${(SEEDS.find(s=>s[0]===k)||SEEDS[0])[1]}</span>`).join('')}</div>`:''}</div>
+ <div class="card"><h3>🪺 My nest things</h3>${own.length?grp('st','Stickers')+grp('dec','Cosy things')+grp('pc','Postcards')+grp('song','Songs'):'<p class="small">A new gift arrives each day. They all stay here, always.</p>'}</div>
+ <div class="card"><h3>🚪 Doors</h3>${DOORS.map(d=>r.doors[d.id]?`<p class="small">✅ ${d.e} ${d.n} is open</p>`:`<p class="small">🔒 ${d.e} ${d.n} · opens at ${d.g} 💎 (${totalGems(p)} so far)</p>`).join('')}</div>
+ <div class="card"><h3>📖 Ginny's journal</h3>${mo.length?mo.map(m=>`<p class="small mom">${m[1]} ${m[2]}${r.mo[m[0]]==='earlier'?'':' <small>· '+r.mo[m[0]]+'</small>'}</p>`).join(''):'<p class="small">Special moments will appear here.</p>'}</div>
+ <div class="msg" id="msg" aria-live="polite"></div></section>`;
+}
+Object.assign(V3,{nest:viewNest});
+/* ---- actions ---- */
+function act5(a,el,d){
+ const p=P();
+ switch(a){
+  case 'nest':go('nest');return true;
+  case 'giftOpen':giftOpen();return true;
+  case 'plant':{const r=retFix(p);r.seed={k:d.k,t:Date.now()};save();sfx('pop');say(SPECIAL.rt_planted,'rt_planted');render();return true;}
+  case 'water':{sfx('pop');say(SPECIAL.rt_water,'rt_water');const e=$('#plt');if(e){e.classList.remove('wig');void e.offsetWidth;e.classList.add('wig');}return true;}
+  case 'pickFlower':{const r=retFix(p);if(r.seed&&seedStage(r.seed)>=4){r.garden.push(r.seed.k);r.seed=null;save();sfx('win');say(SPECIAL.rt_picked,'rt_picked');}render();return true;}
+  case 'pcShow':{const x=nestItem(p,d.id);if(x&&x.line){const f=/^pc_(\w+)_/.exec(d.id)[1];story({w:'home',st:'cheer',friend:f,text:x.line,btn:'Back to my nest',act:'nestGo',say:true,sid:x.sid});}return true;}
+  case 'nestGo':go('nest');return true;
+  case 'twistPage':twistPage();return true;
+  case 'twistGo':twistGo();return true;
+ }
+ return act6(a,el,d);
+}
+/* ---- story of the month: a calendar rotation of the stories already in the library ---- */
+function monthBook(p){
+ const L=BOOKS.filter(b=>b.cat!=='sleepy'&&(!b.door||p.ret.doors[b.door])),d=new Date(),b=L[hashS(d.getFullYear()+'-'+d.getMonth())%L.length];
+ return `<button class="card rtcard motm" data-act="book" data-id="${b.id}"><span class="rte">⭐</span><b>Story of the month</b><small>${b.e} ${esc(b.t)}</small></button>`;
+}
+
+/* ===== 21-quiet.js : Quiet Play. Six open-ended toys with no words, no score, no timer, no winning or losing, soft sounds. ===== */
+let QP={k:null,t:0};
+const QTOYS=[['board','🎛️','Busy board'],['bubbles','🫧','Bubbles'],['blobs','🎵','Music blobs'],['sand','🏖️','Sand drawing'],['creature','🐙','Silly creature'],['stack','🧱','Stack and sway']];
+function qtone(f,d,v){if(!DB.settings.sound)return;const c=ctx();if(!c)return;tone(f,c.currentTime+.005,d||.5,{type:'sine',vol:v||.05});}
+const QNOTES=[261.63,293.66,329.63,392,440,523.25];
+function viewQuiet(){
+ return `<section class="screen qscreen"><header class="bar"><button class="btn" data-act="map" aria-label="Back to worlds">⬅️</button><h2 class="sr">Quiet play</h2></header>
+ <div class="qgrid" role="group" aria-label="Quiet play toys">${QTOYS.map(t=>`<button class="qtoy" data-act="qpOpen" data-k="${t[0]}" aria-label="${t[2]}"><span aria-hidden="true">${t[1]}</span></button>`).join('')}</div></section>`;
+}
+function viewQP(){
+ const T=QTOYS.find(t=>t[0]===QP.k)||QTOYS[0];
+ return `<section class="screen qscreen"><header class="bar"><button class="btn" data-act="quiet" aria-label="Back to quiet play toys">⬅️</button><h2 class="sr">${T[2]}</h2>${QP.k==='sand'?'<button class="btn" data-act="qpClear" aria-label="Clear the sand">🧹</button>':''}</header>
+ <div class="qarea qa-${QP.k}" id="qpa" role="application" aria-label="${T[2]}. Tap or drag to play."></div></section>`;
+}
+const QINIT={
+ board(a){
+  const cells=[['🔘','🟢'],['💡','🔆'],['⚙️','⚙️'],['🔔','🔔'],['🚪','🌈'],['🌀','🌀'],['😺','😸'],['🎚️','🎛️'],['🧲','⭐'],['🐝','🍯'],['🔦','✨'],['🎈','🎉']];
+  QP.s=cells.map(()=>0);
+  a.innerHTML=cells.map((c,i)=>`<button class="bcell" data-i="${i}" aria-label="Busy board control ${i+1}"><span class="bi">${c[0]}</span></button>`).join('');
+  a.addEventListener('pointerdown',e=>{const b=e.target.closest('.bcell');if(!b)return;const i=+b.dataset.i,c=cells[i];QP.s[i]=(QP.s[i]+1)%2;const sp=b.firstChild;
+   if(i===2||i===5||i===7){sp.style.transform=`rotate(${(QP.s[i]?1:0)*180+((sp._r=(sp._r||0)+90),sp._r)}deg)`;}else sp.textContent=c[QP.s[i]];
+   b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');qtone(QNOTES[i%6]*(QP.s[i]?1:.5),.25,.04);});
+ },
+ bubbles(a){
+  QP.n=0;const mk=(x,y)=>{if(a.children.length>22)return;const b=document.createElement('span');b.className='qb';const s=36+Math.random()*44;b.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px`;a.appendChild(b);setTimeout(()=>b.remove(),5200);};
+  const w=()=>a.clientWidth,h=()=>a.clientHeight;
+  a.addEventListener('pointerdown',e=>{const b=e.target.closest('.qb');if(b){b.classList.add('pop');qtone(520+Math.random()*300,.18,.05);setTimeout(()=>b.remove(),220);return;}
+   const r=a.getBoundingClientRect();for(let i=0;i<3;i++)mk(e.clientX-r.left-30+Math.random()*60,e.clientY-r.top-20+Math.random()*40);qtone(330+Math.random()*120,.22,.035);});
+  const amb=()=>{if(screen!=='qp'||QP.k!=='bubbles')return;mk(Math.random()*(w()-60),h()-70);later(amb,1600);};
+  for(let i=0;i<5;i++)mk(30+Math.random()*(w()-90),h()*.3+Math.random()*h()*.5);amb();
+ },
+ blobs(a){
+  const col=['#ff9ecb','#ffd166','#8fd9a8','#8ecae6','#c3a6ff','#ffb38a'];
+  a.innerHTML=col.map((c,i)=>`<button class="blob" data-i="${i}" style="--c:${c}" aria-label="Music blob ${i+1}"></button>`).join('');
+  a.addEventListener('pointerdown',e=>{const b=e.target.closest('.blob');if(!b)return;const i=+b.dataset.i;qtone(QNOTES[i],.9,.07);b.classList.remove('squish');void b.offsetWidth;b.classList.add('squish');});
+ },
+ sand(a){
+  const c=document.createElement('canvas');const r=a.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);c.width=Math.max(200,r.width)*dpr;c.height=Math.max(200,r.height)*dpr;c.style.cssText='width:100%;height:100%;touch-action:none;border-radius:18px';a.appendChild(c);
+  const g=c.getContext('2d');g.scale(dpr,dpr);g.lineCap='round';g.lineJoin='round';g.lineWidth=16;let on=false,hue=30,lx=0,ly=0;
+  const pt=e=>{const q=c.getBoundingClientRect();return [(e.clientX-q.left)*(c.width/dpr/q.width),(e.clientY-q.top)*(c.height/dpr/q.height)];};
+  c.addEventListener('pointerdown',e=>{on=true;[lx,ly]=pt(e);c.setPointerCapture&&c.setPointerCapture(e.pointerId);});
+  c.addEventListener('pointermove',e=>{if(!on)return;const [x,y]=pt(e);hue=(hue+.6)%360;g.strokeStyle=`hsl(${hue},60%,62%)`;g.beginPath();g.moveTo(lx,ly);g.lineTo(x,y);g.stroke();lx=x;ly=y;});
+  const off=()=>{on=false;};c.addEventListener('pointerup',off);c.addEventListener('pointercancel',off);
+  QP.clear=()=>{g.clearRect(0,0,c.width,c.height);};
+ },
+ creature(a){
+  const L=[['🐱','🐶','🐸','🐵','🦊','🐼','🦁','🐰','🐯','🦄'],['🎈','🍄','🥚','🪨','🎂','🧁','🍉','🏀'],['🦵','🐾','👟','🥾','🩴','🦿'],['🎩','👑','🧢','🎀','🕶️','🌸','⭐','🪽']];
+  QP.s=[0,0,0,0];const draw=()=>{a.innerHTML=[3,0,1,2].map(r=>`<button class="cslot" data-r="${r}" aria-label="Change part ${r+1}"><span>${L[r][QP.s[r]]}</span></button>`).join('');};draw();
+  a.addEventListener('pointerdown',e=>{const b=e.target.closest('.cslot');if(!b)return;const r=+b.dataset.r;QP.s[r]=(QP.s[r]+1)%L[r].length;b.firstChild.textContent=L[r][QP.s[r]];b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');qtone(200+r*70+Math.random()*60,.3,.05);});
+ },
+ stack(a){
+  const sh=['#ff9ecb','#ffd166','#8fd9a8','#8ecae6','#c3a6ff'],ty=['sq','ci','tr'];QP.n=0;
+  a.innerHTML='<div class="stk" id="stk"></div>';const s=a.firstChild;
+  a.addEventListener('pointerdown',e=>{const b=e.target.closest('.sb');if(b){b.remove();qtone(180,.2,.04);return;}
+   if(s.children.length>=9)s.firstChild.remove();const d=document.createElement('button');d.className='sb '+ty[QP.n%3];d.style.setProperty('--c',sh[QP.n%5]);d.setAttribute('aria-label','Block');QP.n++;s.appendChild(d);qtone(160+s.children.length*30,.35,.06);});
+ }};
+function afterQuiet(){
+ if(screen!=='qp')return;const a=$('#qpa');if(!a||a.dataset.init)return;a.dataset.init=1;(QINIT[QP.k]||QINIT.board)(a);
+}
+Object.assign(V3,{quiet:viewQuiet,qp:viewQP});
+
+/* ===== 22-stage.js : Ginny Theatre (short animated read-along episodes) and movement breaks ===== */
+let TH=null,MVS=null;
+const thMs=t=>1500+t.split(/\s+/).length*430;
+function viewTheatre(){
+ return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Ginny Theatre</h2></header>${gin('happy','md')}
+ <p class="small" style="text-align:center">Short shows with Ginny and friends. Ginny reads along.</p>
+ <div class="shows">${THEATRE.map(e=>`<button class="card showc" data-act="thOpen" data-id="${e.id}"><span class="rte" aria-hidden="true">${e.e}</span><span><b>${esc(e.t)}</b><small>about ${Math.max(1,Math.round(e.sc.reduce((a,s)=>a+thMs(s.line),0)/60000*2)/2)} min · ${e.tag}</small></span></button>`).join('')}</div></section>`;
+}
+function viewShow(){
+ const e=THEATRE.find(x=>x.id===TH.id);
+ return `<section class="screen show"><header class="bar"><button class="btn" data-act="theatre" aria-label="Back to Ginny Theatre">⬅️</button><h2 class="sr">${esc(e.t)}</h2><span class="chip">${esc(e.t)}</span></header>
+ <div class="stage bg-day" id="stg" role="img" aria-label="Show stage"><div class="rain" id="rn"></div><div class="props" id="prp"></div><div class="actors" id="act"></div></div>
+ <p class="cap" id="cap" aria-live="polite"></p>
+ <div class="dots" id="thd" aria-hidden="true">${e.sc.map(()=>'<i></i>').join('')}</div>
+ <div class="row thc"><button class="btn" data-act="thPrev" aria-label="Previous scene">⏮️</button><button class="btn primary" id="thp" data-act="thPlay" aria-label="Pause">⏸️</button><button class="btn" data-act="thNext" aria-label="Next scene">⏭️</button></div></section>`;
+}
+function thScene(i){
+ const e=THEATRE.find(x=>x.id===TH.id);if(!e||screen!=='show')return;
+ if(i>=e.sc.length){return thEnd(e);}
+ TH.i=i;const s=e.sc[i],stg=$('#stg');if(!stg)return;
+ stg.className='stage bg-'+s.bg;
+ $('#act').innerHTML=s.who.map((w,k)=>`<div class="actor mv-${s.mv} n${s.who.length}" style="--k:${k}">${w==='ginny'?ginny('happy',{costume:null}):friendSVG(w)}</div>`).join('');
+ $('#prp').innerHTML=s.props.map((p,k)=>`<span class="prop pk${k%5}" aria-hidden="true">${p}</span>`).join('');
+ $('#rn').innerHTML=s.bg==='rain'?Array.from({length:12},(_,k)=>`<i style="left:${k*8.5+2}%;animation-delay:${(k%5)*.25}s"></i>`).join(''):'';
+ $('#cap').textContent=s.line;
+ document.querySelectorAll('#thd i').forEach((d,k)=>d.classList.toggle('on',k<=i));
+ say(s.line,'th_'+e.id+'_'+i);
+ TH.tok=(TH.tok||0)+1;const tok=TH.tok;
+ later(()=>{if(TH&&TH.tok===tok){if(TH.paused){TH.pend=true;}else thScene(i+1);}},Math.max(5200,thMs(s.line)));
+}
+function thEnd(e){
+ const p=P();p.ret.fav.theatre=(p.ret.fav.theatre||0)+1;save();sfx('win');
+ $('#stg').className='stage bg-day';$('#act').innerHTML=gin('cheer','md');$('#prp').innerHTML='<span class="prop pk0">🎭</span><span class="prop pk2">✨</span>';$('#rn').innerHTML='';
+ $('#cap').textContent='The end!';say(SPECIAL.th_end,'th_end');
+ $('.thc').innerHTML='<button class="btn primary" data-act="thOpen" data-id="'+e.id+'">🔁 Watch again</button><button class="btn" data-act="theatre">🎭 More shows</button>';
+}
+/* ---- movement breaks ---- */
+function viewMove(){
+ return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Move with Ginny</h2></header>${gin('happy','md')}
+ <p class="small" style="text-align:center">Make a little space. Move in a way that feels good, and stop any time.</p>
+ <div class="shows">${MOVES.map(m=>`<button class="card showc" data-act="mvOpen" data-id="${m.id}"><span class="rte" aria-hidden="true">${m.e}</span><span><b>${esc(m.n)}</b><small>${m.st.length} moves</small></span></button>`).join('')}</div></section>`;
+}
+function viewMV(){
+ const m=MOVES.find(x=>x.id===MVS.id),s=m.st[Math.min(MVS.i,m.st.length-1)];
+ return `<section class="screen mvs"><header class="bar"><button class="btn" data-act="move" aria-label="Back to movement breaks">⬅️</button><span class="chip">${esc(m.n)}</span></header>
+ <div class="mvpose"><span class="mvem mvx-${s[1]}" id="mve" aria-hidden="true">${s[0]}</span></div>
+ <p class="cap" id="mvc" aria-live="polite">${esc(s[2])}</p>
+ <div class="dots" aria-hidden="true">${m.st.map((_,k)=>`<i class="${k<=MVS.i?'on':''}"></i>`).join('')}</div>
+ <div class="row thc"><button class="btn" data-act="mvPrev" aria-label="Previous move">⏮️</button><button class="btn primary" id="mvp" data-act="mvPlay" aria-label="Pause">⏸️</button><button class="btn" data-act="mvNext" aria-label="Next move">⏭️</button></div></section>`;
+}
+function mvStep(i,first){
+ const m=MOVES.find(x=>x.id===MVS.id);if(!m||screen!=='mv')return;
+ if(i>=m.st.length){return mvEnd(m);}
+ MVS.i=i;const s=m.st[i];MVS.tok=(MVS.tok||0)+1;const tok=MVS.tok;
+ const e=$('#mve');if(e){e.textContent=s[0];e.className='mvem mvx-'+s[1];}const c=$('#mvc');if(c)c.textContent=s[2];
+ document.querySelectorAll('.mvs .dots i').forEach((d,k)=>d.classList.toggle('on',k<=i));
+ const go2=()=>{say(s[2],'mv_'+m.id+'_'+i);later(()=>{if(MVS&&MVS.tok===tok){if(MVS.paused)MVS.pend=true;else mvStep(i+1);}},Math.max(7500,thMs(s[2])+2500));};
+ if(first){say(SPECIAL.mv_intro,'mv_intro');later(go2,thMs(SPECIAL.mv_intro)+600);}else go2();
+}
+function mvEnd(m){
+ const p=P();p.mvN=(p.mvN||0)+1;p.ret.fav.move=(p.ret.fav.move||0)+1;save();sfx('win');
+ const e=$('#mve');if(e){e.textContent='🌟';e.className='mvem mvx-reach';}$('#mvc').textContent='Great moving!';say(SPECIAL.mv_end,'mv_end');
+ $('.thc').innerHTML='<button class="btn primary" data-act="mvOpen" data-id="'+m.id+'">🔁 Again</button><button class="btn" data-act="move">🤸 More moves</button>';
+}
+function afterStage(){
+ if(screen==='show'&&TH&&TH.gen!==gen){TH.gen=gen;TH.paused=false;TH.pend=false;later(()=>thScene(0),400);}
+ if(screen==='mv'&&MVS&&MVS.gen!==gen){MVS.gen=gen;MVS.paused=false;MVS.pend=false;later(()=>mvStep(0,true),400);}
+}
+Object.assign(V3,{theatre:viewTheatre,show:viewShow,move:viewMove,mv:viewMV});
+
+/* ===== 23-more.js : Show Ginny what you know, routines, kind and brave cards, accessibility, and Ginny growing with the child ===== */
+/* ---- Show Ginny what you know: a short skip-ahead check that only ever moves a child up ---- */
+function viewKnow(){
+ const p=P(),v=visWorlds(p).filter(w=>LVMAX[w]>LVMIN[w]);
+ return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Show Ginny</h2></header><div class="gwrap">${gin('wave','md')}<div class="bubble left">${esc(SPECIAL.pr_intro)}</div></div>
+ <div class="worlds">${v.map(w=>`<button class="world ${WORLDS[w].cls}" data-act="probeGo" data-w="${w}"><span class="wem" aria-hidden="true">${WORLDS[w].emoji}</span><span class="wtx"><b>${WORLDS[w].name}</b><small>Show Ginny what you know</small></span></button>`).join('')}</div></section>`;
+}
+function startProbe(w){
+ const p=P(),s=clamp(p.skill[w]+1,LVMIN[w],LVMAX[w]),steps=[w,w,w,w];
+ R={w,mode:'probe',steps,i:0,total:4,firstTry:0,attempts:0,locked:false,q:null,last:null,counted:0,basket:new Set(),result:null,memWant:null,hidden:false,peeked:false,streak:0,lv:{[w]:s},qs:{[w]:[]}};
+ nextQ(true);
+}
+function finishProbe(){
+ const p=P(),w=R.w,qs=R.qs[w],ok=qs.filter(x=>x.ok),best=ok.length?Math.max(...ok.map(x=>x.lv)):p.skill[w],old=p.skill[w];
+ const nl=ok.length>=2?clamp(Math.min(best,old+3),LVMIN[w],LVMAX[w]):old;
+ p.probe=p.probe||{n:0,up:0};p.probe.n++;
+ if(nl>old){p.skill[w]=nl;p.recent[w]=[];p.tc=p.tc||{};p.tc[w]=1;p.probe.up++;}
+ save();sfx(nl>old?'win':'gem');
+ story({w:'home',st:'cheer',text:nl>old?SPECIAL.pr_up:SPECIAL.pr_same,btn:'Thank you!',act:'knowGo',say:true,sid:nl>old?'pr_up':'pr_same'});
+}
+/* ---- routines ---- */
+const rtnLib=id=>RTN_LIB.find(x=>x[0]===id)||RTN_LIB[0];
+const rtnKey=k=>today()+'_'+k;
+function viewRoutine(){
+ const p=P();
+ return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Routines</h2></header>${gin('happy','md')}
+ <div class="shows">${[['morning','☀️','Morning routine'],['bedtime','🌙','Bedtime routine']].map(([k,e,n])=>{const d=(p.rt.done[rtnKey(k)]||[]).length,t=p.rt.steps[k].length;return `<button class="card showc" data-act="rtnOpen" data-k="${k}"><span class="rte" aria-hidden="true">${e}</span><span><b>${n}</b><small>${d>=t?'All done today ✅':t+' steps'}</small></span></button>`;}).join('')}</div>
+ <div class="row"><button class="btn ghost" data-act="rtnEditGate">👪 Grown-ups: change steps</button></div></section>`;
+}
+function viewRtn(){
+ const p=P(),k=RT.k,steps=p.rt.steps[k],done=p.rt.done[rtnKey(k)]||[];
+ return `<section class="screen"><header class="bar"><button class="btn" data-act="routine" aria-label="Back to routines">⬅️</button><h2>${k==='morning'?'☀️ Morning':'🌙 Bedtime'}</h2></header>
+ <div class="rtn">${steps.map(id=>{const r=rtnLib(id),d=done.includes(id);return `<button class="rstep ${d?'done':''}" data-act="rtnTick" data-id="${id}" aria-pressed="${d}"><span class="rse" aria-hidden="true">${r[1]}</span><b>${r[2]}</b><span class="rck" aria-hidden="true">${d?'✅':'⚪'}</span></button>`;}).join('')}</div>
+ <div class="msg" id="msg" aria-live="polite"></div></section>`;
+}
+function viewRtnEdit(){
+ const p=P();
+ return `<section class="screen"><header class="bar"><button class="btn" data-act="routine">⬅️ Back</button><h2>Change steps</h2></header>
+ ${['morning','bedtime'].map(k=>`<div class="card"><h3>${k==='morning'?'☀️ Morning':'🌙 Bedtime'}</h3><div class="rchips">${RTN_LIB.map(r=>{const on=p.rt.steps[k].includes(r[0]);return `<button class="btn tg ${on?'sel':''}" data-act="rtnSet" data-k="${k}" data-id="${r[0]}" role="switch" aria-checked="${on}">${r[1]} ${r[2]}</button>`;}).join('')}</div></div>`).join('')}</section>`;
+}
+let RT={k:'morning'};
+/* ---- kind and brave ---- */
+function actOf(p){const kind=(p.acts.kb!=null?p.acts.kb:(hashS(today())%2)),arr=ACTS[kind?'kind':'brave'],i=(hashS(today())+p.acts.skip)%arr.length;return {kb:kind?'k':'b',i,text:arr[i],sid:'ac_'+(kind?'k':'b')+'_'+i};}
+function viewActs(){
+ const p=P(),a=actOf(p),done=p.acts.d[today()];
+ return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Kind and brave</h2></header><div class="gwrap">${gin(done?'cheer':'happy','md')}<div class="bubble left">${esc(done?(done[0]==='k'?SPECIAL.ac_done_k:SPECIAL.ac_done_b):SPECIAL.ac_intro)}</div></div>
+ <div class="card actcard"><div class="rte" aria-hidden="true">${a.kb==='k'?'💛':'🦁'}</div><p class="actt"><b>${a.kb==='k'?'Something kind':'Something brave'}</b><br>${esc(a.text)}</p>
+ <div class="row"><button class="btn primary" data-act="actDone">${done?'⭐ Do another one':'✅ I did it!'}</button><button class="btn" data-act="actSwap">🔄 Another idea</button></div></div>
+ <p class="small" style="text-align:center">${p.acts.n?`You have done ${p.acts.n} kind and brave thing${p.acts.n===1?'':'s'}. `:''}Nothing to win, just a good feeling.</p></section>`;
+}
+/* ---- accessibility and big-kid mode ---- */
+const A11=()=>DB.settings.a11y||(DB.settings.a11y={clear:false,big:false,contrast:false,slow:false});
+const bigOn=p=>!!p&&(p.big!=null?p.big:p.band>=3);
+const _G=GREETS.slice(),_P=PRAISE.slice();
+function applyA11y(){
+ const a=A11(),b=document.body,p=P(),big=bigOn(p);
+ b.classList.toggle('a11y-clear',!!a.clear);b.classList.toggle('a11y-big',!!a.big);b.classList.toggle('a11y-con',!!a.contrast);b.classList.toggle('bigkid',big);
+ DB.settings.rateMul=(a.slow?.8:1)*(big?1.06:1)*(DB.settings.vrate||1);
+ if(!CLIP_PACK){const g=big?GREETS_BIG:_G,pr=big?PRAISE_BIG:_P;GREETS.length=0;GREETS.push(...g);PRAISE.length=0;PRAISE.push(...pr);}
+}
+const bigName=n=>bigOn(P())&&BIG_NAMES[n]?BIG_NAMES[n]:n;
+function a11yCard(){
+ const a=A11(),tg=(k,l,d)=>`<button class="btn tg" role="switch" aria-checked="${!!a[k]}" data-act="a11y" data-k="${k}"><span>${l}</span><b>${a[k]?'ON':'OFF'}</b></button><p class="small">${d}</p>`;
+ return `<div class="lbl">Accessibility</div>${tg('clear','Clear reading text','Wider letters, words and lines, in a plain font that is easier to tell apart.')}${tg('big','Large buttons','Bigger tap targets and larger text.')}${tg('contrast','High contrast','Darker text and stronger borders.')}${tg('slow','Slower voice','Ginny speaks about 20% slower.')}<p class="small">Calm mode (above) reduces movement. Everything can be used with a keyboard, and buttons have spoken labels for screen readers.</p>`;
+}
+/* ---- actions ---- */
+function act6(a,el,d){
+ const p=P();
+ switch(a){
+  case 'quiet':go('quiet');return true;
+  case 'qpOpen':QP={k:d.k};go('qp');return true;
+  case 'qpClear':if(QP.clear)QP.clear();return true;
+  case 'theatre':go('theatre');return true;
+  case 'thOpen':TH={id:d.id,gen:-1};go('show');return true;
+  case 'thPlay':{if(!TH)return true;TH.paused=!TH.paused;const b=$('#thp');if(b){b.textContent=TH.paused?'▶️':'⏸️';b.setAttribute('aria-label',TH.paused?'Play':'Pause');}if(TH.paused)stopSay();else if(TH.pend){TH.pend=false;thScene(TH.i+1);}return true;}
+  case 'thNext':if(TH){TH.paused=false;thScene(TH.i+1);}return true;
+  case 'thPrev':if(TH){TH.paused=false;thScene(Math.max(0,TH.i-1));}return true;
+  case 'move':go('move');return true;
+  case 'mvOpen':MVS={id:d.id,i:0,gen:-1};go('mv');return true;
+  case 'mvPlay':{if(!MVS)return true;MVS.paused=!MVS.paused;const b=$('#mvp');if(b){b.textContent=MVS.paused?'▶️':'⏸️';b.setAttribute('aria-label',MVS.paused?'Play':'Pause');}if(MVS.paused)stopSay();else if(MVS.pend){MVS.pend=false;mvStep(MVS.i+1);}return true;}
+  case 'mvNext':if(MVS){MVS.paused=false;mvStep(MVS.i+1);}return true;
+  case 'mvPrev':if(MVS){MVS.paused=false;mvStep(Math.max(0,MVS.i-1));}return true;
+  case 'know':go('know');return true;
+  case 'probeGo':startProbe(d.w);return true;
+  case 'knowGo':go('know');return true;
+  case 'routine':go('routine');return true;
+  case 'rtnOpen':RT={k:d.k};go('rtn');return true;
+  case 'rtnTick':{const k=RT.k,key=rtnKey(k),dn=p.rt.done[key]=p.rt.done[key]||[],i=dn.indexOf(d.id);
+   if(i>=0)dn.splice(i,1);else{dn.push(d.id);sfx('ok');say(SPECIAL['rtn_'+d.id],'rtn_'+d.id);}
+   const all=p.rt.steps[k].every(x=>dn.includes(x));
+   if(all&&!p.rt.fin[key]){p.rt.fin[key]=1;p.rt.sets++;sfx('win');later(()=>say(SPECIAL['rtn_'+k+'_done'],'rtn_'+k+'_done'),900);}
+   save();render();if(all)msg(SPECIAL['rtn_'+k+'_done']);return true;}
+  case 'rtnEditGate':newGate('rtnEdit');go('gate');return true;
+  case 'rtnSet':{const L=p.rt.steps[d.k],i=L.indexOf(d.id);if(i>=0){if(L.length>2)L.splice(i,1);}else if(L.length<8)L.push(d.id);save();render();return true;}
+  case 'acts':go('acts');return true;
+  case 'actDone':{const t=today(),flip=()=>{p.acts.kb=p.acts.kb==null?(hashS(t)%2?0:1):(p.acts.kb?0:1);p.acts.skip=(p.acts.skip||0)+1;};
+   if(p.acts.d[t]){delete p.acts.d[t];flip();save();render();return true;}
+   p.acts.d[t]=actOf(p).kb;p.acts.n++;sfx('win');const kb=p.acts.d[t];flip();p.acts.d[t]=kb;save();render();say(kb==='k'?SPECIAL.ac_done_k:SPECIAL.ac_done_b,kb==='k'?'ac_done_k':'ac_done_b');return true;}
+  case 'actSwap':p.acts.skip=(p.acts.skip||0)+1;save();render();say(SPECIAL.ac_swap,'ac_swap');return true;
+  case 'a11y':{const a=A11();a[d.k]=!a[d.k];save();applyA11y();render();return true;}
+  case 'bigToggle':p.big=!bigOn(p);save();applyA11y();render();return true;
+ }
+ return act7(a,el,d);
+}
+function afterMore(){applyA11y();afterQuiet();afterStage();}
+Object.assign(V3,{know:viewKnow,routine:viewRoutine,rtn:viewRtn,rtnEdit:viewRtnEdit,acts:viewActs});
+MOM.push(['m_quiet','🫧','You played quietly with Ginny',p=>(p.ret.fav.quiet||0)>=1],['m_theatre','🎭','You watched a Ginny show',p=>(p.ret.fav.theatre||0)>=1],['m_move','🤸','You moved with Ginny',p=>(p.mvN||0)>=1],['m_rtn','☀️','You finished a routine',p=>p.rt&&p.rt.sets>=1],['m_kind','💛','Your first kind or brave thing',p=>p.acts&&p.acts.n>=1],['m_know','⭐','You showed Ginny what you know',p=>p.probe&&p.probe.n>=1]);
+
+/* ===== 24-v9.js : parent welcome in a minute, instant magic, season and weather, game feel, story vocabulary, three-way phonics, gentle play limit ===== */
+const VDISP={argu:'argue',berr:'berries',petal:'petals',acorn:'acorns',careful:'careful',leap:'leap',flap:'flap',glow:'glow',lamp:'lamps',shoot:'shoot',blanket:'blanket',give:'give',smile:'smile',log:'log',close:'close',sharing:'sharing',float:'float'};
+const vwName=v=>VDISP[v[0]]||v[0];
+const p9=()=>{const p=P();if(p){p.pt=p.pt||{d:'',ms:0};p.sky=p.sky||{d:'',w:''};p.msc=p.msc||{};p.vocab=p.vocab||{};}return p;};
+const wait9=(fn,ms)=>setTimeout(fn,ms);
+/* ---------- 1. a grown-up welcome in about a minute ---------- */
+let WELI={step:2},SCI={g:'',l:0,m:0,t:0,open:false,len:0},MGI={n:0};
+const welBadge=n=>DB.settings.welcomed?'':`<p class="welb" role="status">Step ${n} of 3 · about a minute</p>`;
+function welcomeOrHatch(){if(DB.settings.welcomed)return go('hatch');WELI={step:2};go('wel');}
+function viewWel(){
+ const st=DB.settings,vr=st.vrate||1,dm=st.dayMin==null?20:st.dayMin;
+ if(WELI.step===2)return `<section class="screen"><div class="card">${welBadge(2)}<h2>How should Ginny sound?</h2><p class="small">Tap one to hear it. You can change this later in Settings.</p>
+ <div class="row" role="radiogroup" aria-label="Voice speed">${[['slow','🐢 Calm',.85],['normal','🙂 Normal',1],['lively','🐇 Lively',1.1]].map(([k,l,v])=>`<button class="btn ${Math.abs(vr-v)<.01?'sel':''}" role="radio" aria-checked="${Math.abs(vr-v)<.01}" data-act="welVoice" data-v="${v}">${l}</button>`).join('')}</div>
+ <h2 style="margin-top:18px">Daily play goal</h2><p class="small">Ginny gently suggests a rest when it is reached. Nothing ever locks, and your child never sees a clock.</p>
+ <div class="row" role="radiogroup" aria-label="Daily play goal">${[[0,'Off'],[15,'15 min'],[20,'20 min'],[30,'30 min']].map(([v,l])=>`<button class="btn ${dm===v?'sel':''}" role="radio" aria-checked="${dm===v}" data-act="welMin" data-v="${v}">${l}</button>`).join('')}</div></div>
+ <div class="row"><button class="btn primary" data-act="welNext">Next ➡️</button></div></section>`;
+ return `<section class="screen center"><div class="card">${welBadge(3)}<h2>Our promise to you</h2>
+ <ul class="promise"><li>🚫 No ads, ever</li><li>🕵️ No tracking and no data sold</li><li>📵 Works offline. Nothing leaves this device</li><li>👪 Only you can change settings or make payments</li><li>💛 Calm play: no pressure and no clock shown to your child</li></ul>
+ <button class="btn primary big-btn" data-act="welGo">Hand to your child 🐉</button><button class="btn ghost" data-act="welBack">⬅️ Back</button></div></section>`;
+}
+/* ---------- 2. instant magic: sparkles to pop within ten seconds of meeting Ginny, and stars on the home screen ---------- */
+const MGPOS=[[18,22],[72,16],[44,48],[20,70],[76,66]];
+function magicStart(){MGI={n:0};go('magic');}
+function viewMagic(){
+ return `<section class="screen center"><div class="card magic">${gin('wave','lg')}<p class="big2" id="mgt">Tap the sparkles!</p><div class="mgfield" aria-label="Sparkles to tap">${MGPOS.map((p,i)=>`<button class="mgs" data-act="magicTap" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%" aria-label="Sparkle ${i+1}">✨</button>`).join('')}</div><button class="btn ghost" data-act="magicSkip">Skip</button></div></section>`;
+}
+function magicEnd(){const p=P();p.hatched=true;save();questIntro();}
+const homeStars=()=>`<div class="hstars" aria-label="Tap a star">${[0,1,2].map(i=>`<button class="hst h${i}" data-act="homeStar" data-i="${i}" aria-label="Star ${i+1}">⭐</button>`).join('')}</div>`;
+/* ---------- 3. season and weather, from the device date and the child's own eyes ---------- */
+function seasonNow(){const d=new Date();return seasonOf(d.getMonth(),DB.settings.region||'n');}
+function skyOf(p){p9();return p.sky.d===today()?p.sky.w:'';}
+function skyCard(p){
+ p9();const s=SEASONS[seasonNow()],w=skyOf(p),W=WEATHER[w];
+ return `<div class="card skycard" data-season="${seasonNow()}"><div class="skyh"><span class="skye" aria-hidden="true">${s.e}</span><b>${s.n}</b></div>
+ ${W?`<p class="small skyl">${W.e} ${esc(W.line)}</p>${W.book?`<button class="btn small" data-act="skyBook" data-b="${W.book}">📖 ${esc(BOOKS.find(b=>b.id===W.book).t)}</button>`:''}`
+ :`<p class="small skyl">${esc(SPECIAL.sky_ask)}</p><div class="skyrow" role="group" aria-label="Weather outside">${Object.entries(WEATHER).map(([k,x])=>`<button class="btn wxb" data-act="skyPick" data-w="${k}" aria-label="${x.n}">${x.e}</button>`).join('')}</div>`}</div>`;
+}
+let wxLayer=null;
+function applySky(){
+ const b=document.body,p=P();Object.keys(WEATHER).forEach(k=>b.classList.remove('wx-'+k));b.dataset.season=seasonNow();
+ const show=p&&['map','home'].includes(screen)&&!noMotion();let w=p?skyOf(p):'';
+ if(wxLayer){wxLayer.remove();wxLayer=null;}
+ if(!show)return;
+ if(w)b.classList.add('wx-'+w);
+ const list=(w&&WEATHER[w]?WEATHER[w].amb:SEASONS[seasonNow()].amb);
+ const L=document.createElement('div');L.className='wxl';L.setAttribute('aria-hidden','true');
+ for(let i=0;i<7;i++){const s=document.createElement('i');s.textContent=list[i%list.length];s.style.cssText=`left:${6+i*13}%;animation-delay:${-i*2.1}s;animation-duration:${11+(i%3)*3}s;font-size:${18+(i%3)*6}px`;L.appendChild(s);}
+ document.body.appendChild(L);wxLayer=L;
+}
+/* ---------- 4. game feel: one musical key, a soft ripple, and a sooner sleepy Ginny ---------- */
+const PENTA=[0,2,4,7,9];
+function snapKey(f){if(f<180||f>3200)return f;const m=12*Math.log2(f/261.63),oct=Math.floor(m/12),r=m-12*oct;let best=0,bd=99;PENTA.concat([12]).forEach(s=>{const d=Math.abs(s-r);if(d<bd){bd=d;best=s;}});return 261.63*Math.pow(2,(12*oct+best)/12);}
+document.addEventListener('pointerdown',e=>{
+ if(noMotion())return;const t=e.target.closest&&e.target.closest('.btn,.world,.item,.opt,.ans-btn,.tile');if(!t||t.disabled)return;
+ const r=document.createElement('i');r.className='rp';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),520);},{passive:true});
+/* ---------- 5. story vocabulary: three new words per story, with a picture ---------- */
+function vocabSay(bid,stem){const v=(VOCAB[bid]||[]).find(x=>x[0]===stem);if(!v)return;const el=document.querySelector(`[data-vw="${stem}"]`);if(el){el.classList.add('on');setTimeout(()=>el.classList.remove('on'),900);}
+ const p=p9();p.vocab[bid+'_'+stem]=1;save();sayParts([[vwName(v),null],[v[2],'vw_'+bid+'_'+stem]]);toast9(`${v[1]} ${vwName(v)}: ${v[2]}`);}
+function toast9(t){const o=document.querySelector('.vtoast');if(o)o.remove();const d=document.createElement('div');d.className='vtoast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4200);}
+function vocabCard(b){
+ const l=VOCAB[b.id];if(!l)return '';const p=p9(),n=Object.keys(p.vocab).length;
+ return `<div class="card vocab"><h3>📚 New words</h3><div class="vwrow">${l.map(v=>`<button class="btn vwchip" data-act="vwSay" data-b="${b.id}" data-w="${v[0]}"><span aria-hidden="true">${v[1]}</span> ${vwName(v)}</button>`).join('')}</div><p class="small">Tap a word to hear what it means.${n?` You know ${n} story word${n>1?'s':''}!`:''}</p></div>`;
+}
+/* ---------- 6. every sound three ways: listen, move, trace ---------- */
+function circuitCard(g){
+ if(SCI.g!==g)SCI={g,l:0,m:0,t:0,open:false,len:0};const p=p9(),n=p.msc[g]||0;
+ return `<div class="card circuit"><h3>Learn <b>${g}</b> three ways${n?` <small>· done ${n}×</small>`:''}</h3>
+ <div class="row"><button class="btn ${SCI.l?'sel':''}" data-act="scL" aria-pressed="${!!SCI.l}">👂 Listen</button><button class="btn ${SCI.m?'sel':''}" data-act="scM" aria-pressed="${!!SCI.m}">🕺 Move</button><button class="btn ${SCI.t?'sel':''}" data-act="scT" aria-pressed="${!!SCI.t}">✍️ Trace</button></div>
+ ${SCI.m?`<p class="mvline"><span class="mvemo" aria-hidden="true">${PG[g][1]}</span> ${esc(MOVEP[g])}</p>`:''}
+ ${SCI.open?`<div class="tcw"><canvas id="sct" width="300" height="190" aria-label="Trace the sound ${g} with your finger"></canvas><button class="btn primary" data-act="scDone">✔️ Done</button></div>`:''}</div>`;
+}
+function setupSct(){
+ const cv=$('#sct');if(!cv)return;const x=cv.getContext('2d');x.clearRect(0,0,300,190);
+ x.font='bold 150px "Trebuchet MS",system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='rgba(47,181,155,.28)';x.fillText(SCI.g,150,100,270);
+ x.setLineDash([2,10]);x.lineWidth=3;x.strokeStyle='rgba(47,181,155,.7)';x.strokeText(SCI.g,150,100,270);x.setLineDash([]);
+ let down=false,lx=0,ly=0;SCI.len=0;
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*190/r.height];};
+ cv.onpointerdown=e=>{down=true;[lx,ly]=pos(e);try{cv.setPointerCapture(e.pointerId);}catch(_){}};
+ cv.onpointermove=e=>{if(!down)return;const[px,py]=pos(e);x.strokeStyle='#ff7b5c';x.lineWidth=14;x.lineCap='round';x.beginPath();x.moveTo(lx,ly);x.lineTo(px,py);x.stroke();SCI.len+=Math.hypot(px-lx,py-ly);lx=px;ly=py;if(!noMotion()&&Date.now()-lastTrail>70){lastTrail=Date.now();trailSpark(e.clientX,e.clientY);}};
+ cv.onpointerup=cv.onpointercancel=()=>{down=false;};
+}
+function scCheck(){
+ if(SCI.l&&SCI.m&&SCI.t&&!SCI.done){SCI.done=1;const p=p9();p.msc[SCI.g]=(p.msc[SCI.g]||0)+1;save();sfx('win');say(SPECIAL.sc_done,'sc_done');toast9('✨ Sound learned three ways!');}
+}
+/* ---------- 7. a gentle play goal: Ginny suggests rest at a natural stopping place, never a lock ---------- */
+const SLI={until:0};
+const PLAYSCR=['play','book','trace','paint','memory','maze','tale','bridge','corner','quiet','qp','theatre','show','move','mv','studio','album','house','know','acts','rtn','phon','lib'];
+setInterval(()=>{const p=P();if(!p||document.hidden||!PLAYSCR.includes(screen))return;p9();if(p.pt.d!==today()){p.pt={d:today(),ms:0};}p.pt.ms+=1000;if(p.pt.ms%15000===0)save();},1000);
+function slDue(){
+ const p=P(),m=DB.settings.dayMin==null?20:DB.settings.dayMin;if(!p||!m||!DB.profiles.length)return false;
+ if(['bed','sleep','calm','stop','hatch','magic','wel'].includes(screen)||(typeof BED!=='undefined'&&BED.on))return false;
+ p9();if(p.pt.d!==today())return false;return p.pt.ms>=m*60000&&Date.now()>SLI.until;
+}
+function viewStop(){
+ return `<section class="screen center"><div class="card stopc">${gin('happy','lg',null,{costume:'nightcap'})}<h2>${esc(SPECIAL.stop_title)}</h2><p class="big2">${esc(SPECIAL.stop_say)}</p>
+ <button class="btn primary big-btn" data-act="stopBye">😴 Rest for now</button><button class="btn" data-act="stopBed">🌙 A bedtime story</button><button class="btn ghost" data-act="stopMore">➕ One more little go</button></div></section>`;
+}
+/* ---------- wellbeing and sky settings for grown-ups ---------- */
+function wellCard(){
+ const st=DB.settings,p=P(),m=st.dayMin==null?20:st.dayMin,vr=st.vrate||1,mins=p&&p9().pt.d===today()?Math.round(p.pt.ms/60000):0;
+ return `<div class="card wellc"><h3>Play, voice and sky</h3>
+ <label class="lbl" for="dayMinSel">Daily play goal (a gentle rest suggestion, never a lock)</label><select id="dayMinSel">${[[0,'Off'],[15,'15 minutes'],[20,'20 minutes'],[30,'30 minutes'],[45,'45 minutes']].map(([v,l])=>`<option value="${v}" ${m===v?'selected':''}>${l}</option>`).join('')}</select>
+ <p class="small">${p?`${esc(p.name)} has played about ${mins} minute${mins===1?'':'s'} today.`:''}</p>
+ <label class="lbl" for="vrateSel">Ginny's voice speed</label><select id="vrateSel">${[[.85,'Calm'],[1,'Normal'],[1.1,'Lively']].map(([v,l])=>`<option value="${v}" ${Math.abs(vr-v)<.01?'selected':''}>${l}</option>`).join('')}</select>
+ <label class="lbl" for="regionSel">Seasons where you live</label><select id="regionSel">${[['n','Four seasons, north of the equator'],['s','Four seasons, south of the equator'],['t','Tropics: rainy, hot and cool seasons']].map(([v,l])=>`<option value="${v}" ${(st.region||'n')===v?'selected':''}>${l}</option>`).join('')}</select>
+ <p class="small">Seasons use only the date on this device. Weather is whatever your child sees out of the window and taps. No location, no internet.</p></div>`;
+}
+document.addEventListener('change',e=>{const t=e.target,st=DB.settings;
+ if(t.id==='dayMinSel'){st.dayMin=+t.value;save();}
+ else if(t.id==='vrateSel'){st.vrate=+t.value;save();applyA11y();say('Hello! I am Ginny!');}
+ else if(t.id==='regionSel'){st.region=t.value;save();}});
+/* ---------- actions ---------- */
+function act7(a,el,d){
+ const p=P();
+ switch(a){
+  case 'welVoice':DB.settings.vrate=+d.v;save();applyA11y();render();say('Hello! I am Ginny!');return true;
+  case 'welMin':DB.settings.dayMin=+d.v;save();render();return true;
+  case 'welNext':WELI.step=3;render();return true;
+  case 'welBack':WELI.step=2;render();return true;
+  case 'welGo':DB.settings.welcomed=true;save();sfx('pop');say(SPECIAL.wel_hand,'wel_hand');H={taps:0};go('hatch');return true;
+  case 'magicTap':{if(el.dataset.done)return true;el.dataset.done='1';el.classList.add('pop');MGI.n++;sfxNum(MGI.n);const r=el.getBoundingClientRect();tapBurst(r.left+r.width/2,r.top+r.height/2);
+   if(MGI.n>=MGPOS.length){const t=$('#mgt');if(t)t.textContent='You made magic! ✨';sfx('win');say(SPECIAL.magic_done,'magic_done');const g=gen;setTimeout(()=>{if(g===gen)magicEnd();},1500);}return true;}
+  case 'magicSkip':magicEnd();return true;
+  case 'homeStar':{const i=+d.i;sfxNum(i*2+1);const r=el.getBoundingClientRect();tapBurst(r.left+r.width/2,r.top+r.height/2);el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),600);const s=document.querySelector('.ginny');if(s){s.classList.add('hop');setTimeout(()=>s.classList.remove('hop'),600);}return true;}
+  case 'skyPick':{p9();p.sky={d:today(),w:d.w};save();sfx('chime');say(WEATHER[d.w].line,'wx_'+d.w);render();return true;}
+  case 'skyBook':bookStart(d.b);return true;
+  case 'vwSay':vocabSay(d.b,d.w);return true;
+  case 'scL':SCI.l=1;sayParts([[PSND[SCI.g],'ps_'+SCI.g],[PG[SCI.g][2],'w_'+PG[SCI.g][2]]]);scCheck();render();return true;
+  case 'scM':SCI.m=1;say(MOVEP[SCI.g],'mp_'+SCI.g);scCheck();render();return true;
+  case 'scT':SCI.open=!SCI.open;render();return true;
+  case 'scDone':if(SCI.len<90){msg9('Try drawing the shape with your finger first. ✍️');return true;}SCI.t=1;SCI.open=false;sfx('ok');scCheck();render();return true;
+  case 'stopBye':say(SPECIAL.stop_bye,'stop_bye');SLI.until=0;go('home');return true;
+  case 'stopBed':go('bed');return true;
+  case 'stopMore':SLI.until=Date.now()+10*60000;say(SPECIAL.stop_more,'stop_more');go('map');return true;
+ }
+ return false;
+}
+function msg9(t){toast9(t);}
+V3.wel=viewWel;V3.magic=viewMagic;V3.stop=viewStop;
+function afterV9(){
+ applySky();
+ if(screen==='phon'&&SCI.open)setupSct();
+ if(screen==='magic')later(()=>{const t=$('#mgt');if(t&&MGI.n<MGPOS.length)t.textContent='Tap the sparkles!';},10);
+}
+
 /* ===== 06-flow.js : render, game flow, events ===== */
 let GI=0;
-function go(s){gen++;stopSong();screen=s;armed=null;if(s==='map'){GI=rnd(0,GREETS.length-1);GREET=GREETS[GI];if(isNight()&&Math.random()<.5){GI=-1;GREET=SPECIAL.night_greet;}}render();}
+function go(s){if(s==='map'&&slDue())s='stop';gen++;stopSong();screen=s;armed=null;if(s==='map'){GI=rnd(0,GREETS.length-1);GREET=GREETS[GI];if(isNight()&&Math.random()<.5){GI=-1;GREET=SPECIAL.night_greet;}retVisit();}render();}
 setInterval(()=>{if(screen==='play'&&!document.hidden)playMs+=1000;},1000);
 const themeFor=()=>musicFor();
 function render(){
@@ -3901,7 +4701,7 @@ function render(){
  else if(screen==='end'){later(()=>flyTo($('.gemget'),'.gems,.lants','💎'),500);const l=R.result.lantern;sayLater(l?STORY[R.w].win:SPECIAL.round_end,l?'story_'+R.w+'_win':'round_end');const fr=WORLD_FRIEND[R.w];if(fr)later(()=>say(SPECIAL['fr_'+fr+'_cheer'],'fr_'+fr+'_cheer'),3600);}
  else if(screen==='break'){breakTick(20);sayLater(SPECIAL.break_1,'break_1');}
  else if(screen==='story'&&ST.say){if(ST.friend)later(()=>sayParts([[ST.text,ST.sid],[SPECIAL['fr_'+ST.friend+'_hi'],'fr_'+ST.friend+'_hi']]),450);else sayLater(ST.text,ST.sid);}
- else if(screen==='map')sayLater(GREET,GI<0?'night_greet':idx('greet',GI));
+ else if(screen==='map'){if(GI===-2){if(RTP){const pp=RTP;RTP=null;later(()=>sayParts(pp),450);}}else sayLater(GREET,GI<0?'night_greet':idx('greet',GI));}
 }
 const sayLater=(t,id)=>later(()=>say(t,id),450);
 const sayQ=()=>sayParts(partsOf(R.q));
@@ -3956,7 +4756,7 @@ function beginRound(w){
 function nextQ(first){
  gen++;
  if(!first)R.i++;
- if(R.i>=R.total)return R.mode==='teach'?finishTeach():R.mode==='quest'?finishQuest():R.mode==='mission'?finishMission():R.mode==='review'?finishReview():R.mode==='check'?finishCheck():finishRound();
+ if(R.i>=R.total)return R.mode==='teach'?finishTeach():R.mode==='quest'?finishQuest():R.mode==='probe'?finishProbe():R.mode==='mission'?finishMission():R.mode==='review'?finishReview():R.mode==='check'?finishCheck():finishRound();
  const lim=DB.settings.breakMin;
  if((R.mode==='round'||R.mode==='mission')&&lim&&playMs>=lim*60000){playMs=0;return go('break');}
  if(R.steps&&R.mode!=='round'){const stp=R.steps[R.i];if(typeof stp==='string')R.w=stp;else{R.w=stp.w;R.forceL=stp.L;}}
@@ -3967,6 +4767,7 @@ function nextQ(first){
 function rec(ok){
  if(R.mode==='teach')return;
  logToday(ok);
+ if(R.mode==='probe'){const w=R.w;R.qs[w].push({lv:R.lv[w],ok});R.lv[w]=clamp(R.lv[w]+(ok?1:-1),LVMIN[w],LVMAX[w]);save();return;}
  if(R.mode==='quest'){const w=R.w;R.qs[w].push({lv:R.lv[w],ok});R.lv[w]=clamp(R.lv[w]+(ok?1:-1),LVMIN[w],LVMAX[w]);save();return;}
  const p=P(),w=R.w,st=p.stats[w];st.a++;if(ok)st.c++;
  try{learnRec(ok);}catch(e){}
@@ -4082,7 +4883,7 @@ function giveDone(){
  if(R.basket.size===q.n){success(null);return;}
  R.attempts++;sfx('oops');setG('oops');
  if(R.attempts>=2){
-  R.locked=true;rec(false);const p=P();if(R.mode!=='quest'){p.lastMiss[R.w]='give';save();}R.basket=new Set([...Array(q.n).keys()]);$('#scene').innerHTML=sceneHTML(q);
+  R.locked=true;rec(false);const p=P();if(R.mode!=='quest'&&R.mode!=='probe'){p.lastMiss[R.w]='give';save();}R.basket=new Set([...Array(q.n).keys()]);$('#scene').innerHTML=sceneHTML(q);
   const t=`Look, that is ${q.n}! Let us keep going.`;msg(t);say(t);const d=hint(2000);later(()=>nextQ(),d+1200);
  }else{const t='Almost! Let us count the basket together.';msg(t);say(t);hint(2200);}
 }
@@ -4124,9 +4925,9 @@ document.addEventListener('click',e=>{
   case 'saveNew':{
    const name=(F.name||'').trim().slice(0,12)||('Player '+(DB.profiles.length+1));
    const p=Object.assign({id:'p'+Date.now().toString(36)+rnd(0,999),name,avatar:F.avatar,band:F.band},blankProfile(F.band));
-   extraProfile(p);DB.profiles.push(p);DB.last=p.id;save();playMs=0;H={taps:0};go('hatch');break;}
+   extraProfile(p);DB.profiles.push(p);DB.last=p.id;save();playMs=0;H={taps:0};welcomeOrHatch();break;}
   case 'egg':H.taps++;sfx(H.taps>=3?'hatch':'crack');if(H.taps>=3)say(SPECIAL.ginny_hello,'ginny_hello');render();break;
-  case 'hatchGo':{const p=P();p.hatched=true;save();questIntro();break;}
+  case 'hatchGo':{magicStart();break;}
   case 'storyGo':{const s=ST;if(s.act==='storyRound')startTeach(s.w);else if(s.act==='questStart')startQuest();else if(s.act==='firstRound')startRound(s.w2);else go('map');break;}
   case 'storyGo2':{const s=ST,p=P();if(s.act2==='questSkip'){p.quest=true;save();go('map');}else go('map');break;}
   case 'questAgain':{DB.last=d.id;const p=P();p.quest=false;save();questIntro();break;}
@@ -4164,7 +4965,7 @@ document.addEventListener('change',e=>{if(e.target.id==='voiceSel'){DB.settings.
  if(e.target.id==='festSel'){DB.settings.fest=e.target.value;save();render();return;}
  if(e.target.id==='breakSel'){DB.settings.breakMin=+e.target.value;save();}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gate-in'){const b=document.querySelector('[data-act=gateGo]');if(b)b.click();}});
-if(location.hash==='#qa'){window.__lh=()=>LH;window.__txt=()=>({PRAISE,RETRY,STEMS,SPECIAL,SONGS,FRIENDS,BOOKS,ARCS});window.__hg=()=>HG;window.__quirk=()=>{const o=ginRect();if(!o)return 0;['sneeze','hiccup','rumble','yawn','peek'].forEach(k=>QUIRKS[k](o));return document.querySelectorAll('.qfx').length;};window.__rset=o=>{R=o;};window.__tstart=w=>startTeach(w);window.__qa=()=>({q:R&&R.q,screen});window.__mk=(w,L,b)=>makeQ(w,L,b);window.__start=b=>START[b];window.__clip=v=>{CLIP_PACK=!!v;};window.__say=(t,id)=>say(t,id);window.__audio=()=>curAudio?{paused:curAudio.paused,t:curAudio.currentTime}:null;window.__R=()=>R;window.__go=(s)=>go(s);window.__db=()=>DB;window.__save=()=>save();window.__mk2=(w,L,b)=>makeQ(w,L,b);window.__chk=(q,wrong)=>{R=R||{hidden:false,peeks:0,basket:new Set()};return{prompt:promptOf(q),parts:partsOf(q),scene:sceneHTML(q),ans:answersHTML(q),diag:diagnose(q,wrong),hint:null};};window.__quest=()=>startQuest();window.__ans=()=>{const a=document.querySelector('.ans-btn[data-v="'+R.q.ans+'"]');if(a)a.click();else onAnswer(String(R.q.ans),{disabled:0,classList:{add(){}}});};window.__fix=p=>fixProfile(p);window.__learn=()=>({sr:P().sr,mast:P().mast,pg:P().pg});window.__vis=(b)=>{const p={band:b,gems:Object.fromEntries(WIDS.map(w=>[w,0])),stars:Object.fromEntries(WIDS.map(w=>[w,0]))};const o=DB.settings.allWorlds;DB.settings.allWorlds=false;const v=visWorlds(p);DB.settings.allWorlds=o;return v;};}
+if(location.hash==='#qa'){window.__lh=()=>LH;window.__txt=()=>({PRAISE,RETRY,STEMS,SPECIAL,SONGS,FRIENDS,BOOKS,ARCS});window.__hg=()=>HG;window.__snap=snapKey;window.__sl=()=>SLI;window.__sd=slDue;window.__la=n=>{lastAct=Date.now()-n*1000;};window.__vf=(b,w)=>!!vwFind(b,w);window.__bs=(id,stage)=>{bookStart(id);if(stage){BK.stage=stage;render();}};window.__wel=()=>WELI;window.__sc=()=>SCI;window.__vx=()=>({VOCAB,MOVEP,BOOKS:BOOKS.map(b=>({id:b.id,text:b.pages.map(p=>p[0]).join(' ')})),PG:Object.keys(PG)});window.__fp=(w,a)=>{startProbe(w);R.qs[w]=a.map((ok,i)=>({lv:R.lv[w]+i,ok}));finishProbe();};window.__ptab=s=>{ptab=s;};window.__fm=()=>{startMission();finishMission();};window.__today=today;window.__rt=()=>({RTV,RTP,GREET,GI});window.__tw=()=>twistOf();window.__txt2=()=>({TWISTS,BTRIP,PCARDS,DOORS,GIFT_ST,GIFT_DEC,GIFT_WB,PICNIC,SEEDS,SPECIAL:Object.fromEntries(Object.entries(SPECIAL).filter(([k])=>/^(rt_|mi_|tw_|bt_)/.test(k)))});window.__quirk=()=>{const o=ginRect();if(!o)return 0;['sneeze','hiccup','rumble','yawn','peek'].forEach(k=>QUIRKS[k](o));return document.querySelectorAll('.qfx').length;};window.__rset=o=>{R=o;};window.__tstart=w=>startTeach(w);window.__qa=()=>({q:R&&R.q,screen});window.__mk=(w,L,b)=>makeQ(w,L,b);window.__start=b=>START[b];window.__clip=v=>{CLIP_PACK=!!v;};window.__say=(t,id)=>say(t,id);window.__audio=()=>curAudio?{paused:curAudio.paused,t:curAudio.currentTime}:null;window.__R=()=>R;window.__go=(s)=>go(s);window.__db=()=>DB;window.__save=()=>save();window.__mk2=(w,L,b)=>makeQ(w,L,b);window.__chk=(q,wrong)=>{R=R||{hidden:false,peeks:0,basket:new Set()};return{prompt:promptOf(q),parts:partsOf(q),scene:sceneHTML(q),ans:answersHTML(q),diag:diagnose(q,wrong),hint:null};};window.__quest=()=>startQuest();window.__ans=()=>{const a=document.querySelector('.ans-btn[data-v="'+R.q.ans+'"]');if(a)a.click();else onAnswer(String(R.q.ans),{disabled:0,classList:{add(){}}});};window.__fix=p=>fixProfile(p);window.__learn=()=>({sr:P().sr,mast:P().mast,pg:P().pg});window.__vis=(b)=>{const p={band:b,gems:Object.fromEntries(WIDS.map(w=>[w,0])),stars:Object.fromEntries(WIDS.map(w=>[w,0]))};const o=DB.settings.allWorlds;DB.settings.allWorlds=false;const v=visWorlds(p);DB.settings.allWorlds=o;return v;};}
 render();
 
 })();

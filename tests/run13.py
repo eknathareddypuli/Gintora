@@ -40,9 +40,10 @@ with sync_playwright() as p:
     a,b=[int(x) for x in re.findall(r'\d+',pg.inner_text('.gate .big'))[:2]]
     pg.fill('#gate-in',str(a*b)); pg.click('[data-act=gateGo]')
     pg.fill('#nick','Mia'); pg.click(f'[data-act=band][data-v="{BAND}"]'); pg.click('[data-act=saveNew]')
+    pg.click('[data-act=welNext]'); pg.click('[data-act=welGo]')
     pg.wait_for_selector('.egg')
     for _ in range(3): pg.click('.egg',force=True); pg.wait_for_timeout(150)
-    pg.click('[data-act=hatchGo]'); pg.wait_for_selector('[data-act=storyGo]'); pg.click('[data-act=storyGo]')
+    pg.click('[data-act=hatchGo]'); pg.click('[data-act=magicSkip]'); pg.wait_for_selector('[data-act=storyGo]'); pg.click('[data-act=storyGo]')
     # welcome quest: 6 questions
     pg.wait_for_selector('#scene'); play_questions(pg,pg.evaluate('window.__R().total'),'quest')
     pg.wait_for_selector('[data-act=storyGo2]'); print('first-run buttons:',pg.inner_text('.story .btn.primary,.story [data-act=storyGo]')); pg.click('[data-act=storyGo2]'); pg.wait_for_selector('.worlds')
@@ -54,7 +55,7 @@ with sync_playwright() as p:
     pg.click('[data-act=mission]'); pg.wait_for_selector('[data-act=storyGo]'); print('mission intro:',pg.inner_text('.bubble')); pg.click('[data-act=storyGo]'); pg.wait_for_selector('[data-act=teachSkip],#scene'); (pg.click('[data-act=teachSkip]') if pg.query_selector('[data-act=teachSkip]') else None)
     types=play_questions(pg,9,'mission')
     pg.wait_for_selector('.story'); print('mission end:',pg.inner_text('.bubble')); pg.screenshot(path=f'/home/claude/shots/v5_mission_end_b{BAND}.png')
-    pg.click('[data-act=storyGo]'); pg.wait_for_selector('.worlds')
+    pg.click('[data-act=storyGo]'); pg.wait_for_selector('.story'); print('storybook page:',pg.inner_text('.bubble')[:60]); pg.evaluate("window.__go('map')"); pg.wait_for_selector('.worlds')
     d=pg.evaluate("window.__db().profiles[0]")
     print('stamps',d['stamps'],'mission',d['mission'],'gems',{k:v for k,v in d['gems'].items() if v})
     assert d['stamps']==1 and d['mission'] and sum(d['gems'].values())>=3

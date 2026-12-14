@@ -15,9 +15,10 @@ with sync_playwright() as p:
     pg.goto(URL); pg.wait_for_timeout(300)
     pg.click('[data-act=newPlayer]'); a,b=[int(x) for x in re.findall(r'\d+',pg.inner_text('.gate .big'))[:2]]
     pg.fill('#gate-in',str(a*b)); pg.click('[data-act=gateGo]'); pg.fill('#nick','T'); pg.click('[data-act=band][data-v="3"]'); pg.click('[data-act=saveNew]')
+    pg.click('[data-act=welNext]'); pg.click('[data-act=welGo]')
     pg.wait_for_selector('.egg')
     for _ in range(3): pg.click('.egg',force=True); pg.wait_for_timeout(120)
-    pg.click('[data-act=hatchGo]'); pg.click('[data-act=storyGo]')
+    pg.click('[data-act=hatchGo]'); pg.click('[data-act=magicSkip]'); pg.click('[data-act=storyGo]')
     # skip quest quickly: mark done in db
     pg.evaluate("()=>{const d=window.__db();d.profiles[0].quest=true;window.__save();window.__go('map');}")
     pg.wait_for_selector('.worlds')

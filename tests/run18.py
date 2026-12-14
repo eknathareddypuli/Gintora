@@ -16,7 +16,7 @@ with sync_playwright() as p:
     d=pg.evaluate("window.__db().profiles[0]"); print('migrated fields',{k:d[k] for k in('stamps','wear','mission')},'skill keys',len(d['skill']),'gems',len(d['gems']))
     assert len(d['skill'])==20 and d['stamps']==0 and d['gems']['garden']==4
     # lantern + festival
-    pg.evaluate("()=>{const p=window.__db().profiles[0];['garden','meadow','puzzle','little','feel','ocean','pond','wonder'].forEach(w=>{p.gems[w]=10;});p.gems.pond=9;p.tc=p.tc||{};['garden','meadow','puzzle','little','feel','ocean','pond','wonder'].forEach(w=>p.tc[w]=1);window.__save();window.__go('map');}")
+    pg.evaluate("()=>{const p=window.__db().profiles[0];['garden','meadow','puzzle','little','feel','ocean','pond','wonder'].forEach(w=>{p.gems[w]=10;});p.gems.pond=9;p.ret.doors={moon:1,rainbow:1,dsky:1};p.tc=p.tc||{};['garden','meadow','puzzle','little','feel','ocean','pond','wonder'].forEach(w=>p.tc[w]=1);window.__save();window.__go('map');}")
     pg.wait_for_selector('.worlds')
     pg.click('[data-w=pond]'); pg.wait_for_selector('[data-act=storyGo]'); pg.click('[data-act=storyGo]')
     for i in range(5):

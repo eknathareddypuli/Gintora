@@ -15,6 +15,7 @@ with sync_playwright() as p:
     a,b=[int(x) for x in re.findall(r'\d+',pg.inner_text('.gate .big'))[:2]]
     pg.fill('#gate-in',str(a*b)); pg.click('[data-act=gateGo]')
     pg.fill('#nick','Mia'); pg.click('[data-act=saveNew]')
+    pg.click('[data-act=welNext]'); pg.click('[data-act=welGo]')
     pg.wait_for_selector('.egg'); pg.screenshot(path='/home/claude/shots/v4_egg.png')
     for _ in range(3): pg.click('.egg',force=True); pg.wait_for_timeout(150)
     pg.wait_for_selector('[data-act=hatchGo]'); pg.screenshot(path='/home/claude/shots/v4_hatched.png'); pg.click('[data-act=hatchGo]')
