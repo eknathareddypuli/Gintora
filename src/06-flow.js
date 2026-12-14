@@ -1,6 +1,6 @@
 /* ===== 06-flow.js : render, game flow, events ===== */
 let GI=0;
-function go(s){gen++;stopSong();screen=s;armed=null;if(s==='map'){GI=rnd(0,GREETS.length-1);GREET=GREETS[GI];if(isNight()&&Math.random()<.5){GI=-1;GREET=SPECIAL.night_greet;}}render();}
+function go(s){if(s==='map'&&slDue())s='stop';gen++;stopSong();screen=s;armed=null;if(s==='map'){GI=rnd(0,GREETS.length-1);GREET=GREETS[GI];if(isNight()&&Math.random()<.5){GI=-1;GREET=SPECIAL.night_greet;}retVisit();}render();}
 setInterval(()=>{if(screen==='play'&&!document.hidden)playMs+=1000;},1000);
 const themeFor=()=>musicFor();
 function render(){
@@ -23,7 +23,7 @@ function render(){
  else if(screen==='end'){later(()=>flyTo($('.gemget'),'.gems,.lants','💎'),500);const l=R.result.lantern;sayLater(l?STORY[R.w].win:SPECIAL.round_end,l?'story_'+R.w+'_win':'round_end');const fr=WORLD_FRIEND[R.w];if(fr)later(()=>say(SPECIAL['fr_'+fr+'_cheer'],'fr_'+fr+'_cheer'),3600);}
  else if(screen==='break'){breakTick(20);sayLater(SPECIAL.break_1,'break_1');}
  else if(screen==='story'&&ST.say){if(ST.friend)later(()=>sayParts([[ST.text,ST.sid],[SPECIAL['fr_'+ST.friend+'_hi'],'fr_'+ST.friend+'_hi']]),450);else sayLater(ST.text,ST.sid);}
- else if(screen==='map')sayLater(GREET,GI<0?'night_greet':idx('greet',GI));
+ else if(screen==='map'){if(GI===-2){if(RTP){const pp=RTP;RTP=null;later(()=>sayParts(pp),450);}}else sayLater(GREET,GI<0?'night_greet':idx('greet',GI));}
 }
 const sayLater=(t,id)=>later(()=>say(t,id),450);
 const sayQ=()=>sayParts(partsOf(R.q));
@@ -78,7 +78,7 @@ function beginRound(w){
 function nextQ(first){
  gen++;
  if(!first)R.i++;
- if(R.i>=R.total)return R.mode==='teach'?finishTeach():R.mode==='quest'?finishQuest():R.mode==='mission'?finishMission():R.mode==='review'?finishReview():R.mode==='check'?finishCheck():finishRound();
+ if(R.i>=R.total)return R.mode==='teach'?finishTeach():R.mode==='quest'?finishQuest():R.mode==='probe'?finishProbe():R.mode==='mission'?finishMission():R.mode==='review'?finishReview():R.mode==='check'?finishCheck():finishRound();
  const lim=DB.settings.breakMin;
  if((R.mode==='round'||R.mode==='mission')&&lim&&playMs>=lim*60000){playMs=0;return go('break');}
  if(R.steps&&R.mode!=='round'){const stp=R.steps[R.i];if(typeof stp==='string')R.w=stp;else{R.w=stp.w;R.forceL=stp.L;}}
@@ -89,6 +89,7 @@ function nextQ(first){
 function rec(ok){
  if(R.mode==='teach')return;
  logToday(ok);
+ if(R.mode==='probe'){const w=R.w;R.qs[w].push({lv:R.lv[w],ok});R.lv[w]=clamp(R.lv[w]+(ok?1:-1),LVMIN[w],LVMAX[w]);save();return;}
  if(R.mode==='quest'){const w=R.w;R.qs[w].push({lv:R.lv[w],ok});R.lv[w]=clamp(R.lv[w]+(ok?1:-1),LVMIN[w],LVMAX[w]);save();return;}
  const p=P(),w=R.w,st=p.stats[w];st.a++;if(ok)st.c++;
  try{learnRec(ok);}catch(e){}
@@ -204,7 +205,7 @@ function giveDone(){
  if(R.basket.size===q.n){success(null);return;}
  R.attempts++;sfx('oops');setG('oops');
  if(R.attempts>=2){
-  R.locked=true;rec(false);const p=P();if(R.mode!=='quest'){p.lastMiss[R.w]='give';save();}R.basket=new Set([...Array(q.n).keys()]);$('#scene').innerHTML=sceneHTML(q);
+  R.locked=true;rec(false);const p=P();if(R.mode!=='quest'&&R.mode!=='probe'){p.lastMiss[R.w]='give';save();}R.basket=new Set([...Array(q.n).keys()]);$('#scene').innerHTML=sceneHTML(q);
   const t=`Look, that is ${q.n}! Let us keep going.`;msg(t);say(t);const d=hint(2000);later(()=>nextQ(),d+1200);
  }else{const t='Almost! Let us count the basket together.';msg(t);say(t);hint(2200);}
 }
@@ -246,9 +247,9 @@ document.addEventListener('click',e=>{
   case 'saveNew':{
    const name=(F.name||'').trim().slice(0,12)||('Player '+(DB.profiles.length+1));
    const p=Object.assign({id:'p'+Date.now().toString(36)+rnd(0,999),name,avatar:F.avatar,band:F.band},blankProfile(F.band));
-   extraProfile(p);DB.profiles.push(p);DB.last=p.id;save();playMs=0;H={taps:0};go('hatch');break;}
+   extraProfile(p);DB.profiles.push(p);DB.last=p.id;save();playMs=0;H={taps:0};welcomeOrHatch();break;}
   case 'egg':H.taps++;sfx(H.taps>=3?'hatch':'crack');if(H.taps>=3)say(SPECIAL.ginny_hello,'ginny_hello');render();break;
-  case 'hatchGo':{const p=P();p.hatched=true;save();questIntro();break;}
+  case 'hatchGo':{magicStart();break;}
   case 'storyGo':{const s=ST;if(s.act==='storyRound')startTeach(s.w);else if(s.act==='questStart')startQuest();else if(s.act==='firstRound')startRound(s.w2);else go('map');break;}
   case 'storyGo2':{const s=ST,p=P();if(s.act2==='questSkip'){p.quest=true;save();go('map');}else go('map');break;}
   case 'questAgain':{DB.last=d.id;const p=P();p.quest=false;save();questIntro();break;}
@@ -286,5 +287,5 @@ document.addEventListener('change',e=>{if(e.target.id==='voiceSel'){DB.settings.
  if(e.target.id==='festSel'){DB.settings.fest=e.target.value;save();render();return;}
  if(e.target.id==='breakSel'){DB.settings.breakMin=+e.target.value;save();}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gate-in'){const b=document.querySelector('[data-act=gateGo]');if(b)b.click();}});
-if(location.hash==='#qa'){window.__lh=()=>LH;window.__txt=()=>({PRAISE,RETRY,STEMS,SPECIAL,SONGS,FRIENDS,BOOKS,ARCS});window.__hg=()=>HG;window.__quirk=()=>{const o=ginRect();if(!o)return 0;['sneeze','hiccup','rumble','yawn','peek'].forEach(k=>QUIRKS[k](o));return document.querySelectorAll('.qfx').length;};window.__rset=o=>{R=o;};window.__tstart=w=>startTeach(w);window.__qa=()=>({q:R&&R.q,screen});window.__mk=(w,L,b)=>makeQ(w,L,b);window.__start=b=>START[b];window.__clip=v=>{CLIP_PACK=!!v;};window.__say=(t,id)=>say(t,id);window.__audio=()=>curAudio?{paused:curAudio.paused,t:curAudio.currentTime}:null;window.__R=()=>R;window.__go=(s)=>go(s);window.__db=()=>DB;window.__save=()=>save();window.__mk2=(w,L,b)=>makeQ(w,L,b);window.__chk=(q,wrong)=>{R=R||{hidden:false,peeks:0,basket:new Set()};return{prompt:promptOf(q),parts:partsOf(q),scene:sceneHTML(q),ans:answersHTML(q),diag:diagnose(q,wrong),hint:null};};window.__quest=()=>startQuest();window.__ans=()=>{const a=document.querySelector('.ans-btn[data-v="'+R.q.ans+'"]');if(a)a.click();else onAnswer(String(R.q.ans),{disabled:0,classList:{add(){}}});};window.__fix=p=>fixProfile(p);window.__learn=()=>({sr:P().sr,mast:P().mast,pg:P().pg});window.__vis=(b)=>{const p={band:b,gems:Object.fromEntries(WIDS.map(w=>[w,0])),stars:Object.fromEntries(WIDS.map(w=>[w,0]))};const o=DB.settings.allWorlds;DB.settings.allWorlds=false;const v=visWorlds(p);DB.settings.allWorlds=o;return v;};}
+if(location.hash==='#qa'){window.__lh=()=>LH;window.__txt=()=>({PRAISE,RETRY,STEMS,SPECIAL,SONGS,FRIENDS,BOOKS,ARCS});window.__hg=()=>HG;window.__snap=snapKey;window.__sl=()=>SLI;window.__sd=slDue;window.__la=n=>{lastAct=Date.now()-n*1000;};window.__vf=(b,w)=>!!vwFind(b,w);window.__bs=(id,stage)=>{bookStart(id);if(stage){BK.stage=stage;render();}};window.__wel=()=>WELI;window.__sc=()=>SCI;window.__vx=()=>({VOCAB,MOVEP,BOOKS:BOOKS.map(b=>({id:b.id,text:b.pages.map(p=>p[0]).join(' ')})),PG:Object.keys(PG)});window.__fp=(w,a)=>{startProbe(w);R.qs[w]=a.map((ok,i)=>({lv:R.lv[w]+i,ok}));finishProbe();};window.__ptab=s=>{ptab=s;};window.__fm=()=>{startMission();finishMission();};window.__today=today;window.__rt=()=>({RTV,RTP,GREET,GI});window.__tw=()=>twistOf();window.__txt2=()=>({TWISTS,BTRIP,PCARDS,DOORS,GIFT_ST,GIFT_DEC,GIFT_WB,PICNIC,SEEDS,SPECIAL:Object.fromEntries(Object.entries(SPECIAL).filter(([k])=>/^(rt_|mi_|tw_|bt_)/.test(k)))});window.__quirk=()=>{const o=ginRect();if(!o)return 0;['sneeze','hiccup','rumble','yawn','peek'].forEach(k=>QUIRKS[k](o));return document.querySelectorAll('.qfx').length;};window.__rset=o=>{R=o;};window.__tstart=w=>startTeach(w);window.__qa=()=>({q:R&&R.q,screen});window.__mk=(w,L,b)=>makeQ(w,L,b);window.__start=b=>START[b];window.__clip=v=>{CLIP_PACK=!!v;};window.__say=(t,id)=>say(t,id);window.__audio=()=>curAudio?{paused:curAudio.paused,t:curAudio.currentTime}:null;window.__R=()=>R;window.__go=(s)=>go(s);window.__db=()=>DB;window.__save=()=>save();window.__mk2=(w,L,b)=>makeQ(w,L,b);window.__chk=(q,wrong)=>{R=R||{hidden:false,peeks:0,basket:new Set()};return{prompt:promptOf(q),parts:partsOf(q),scene:sceneHTML(q),ans:answersHTML(q),diag:diagnose(q,wrong),hint:null};};window.__quest=()=>startQuest();window.__ans=()=>{const a=document.querySelector('.ans-btn[data-v="'+R.q.ans+'"]');if(a)a.click();else onAnswer(String(R.q.ans),{disabled:0,classList:{add(){}}});};window.__fix=p=>fixProfile(p);window.__learn=()=>({sr:P().sr,mast:P().mast,pg:P().pg});window.__vis=(b)=>{const p={band:b,gems:Object.fromEntries(WIDS.map(w=>[w,0])),stars:Object.fromEntries(WIDS.map(w=>[w,0]))};const o=DB.settings.allWorlds;DB.settings.allWorlds=false;const v=visWorlds(p);DB.settings.allWorlds=o;return v;};}
 render();

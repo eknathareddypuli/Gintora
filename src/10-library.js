@@ -11,7 +11,7 @@ function viewLib(){
  const card=b=>{const done=p.books[b.id];return `<button class="book ${done?'read':''} ${b.cat==='fable'?'fable':''}" data-act="book" data-id="${b.id}" style="--bg:${b.bg}"><span class="be">${b.e}</span><b>${esc(b.t)}</b><small>${lvLabel(b.lv)} story${b.cat==='sleepy'?' · 🌙 bedtime':b.cat==='science'?' · 🔬 science':''}</small>${done?'<span class="bdone" aria-label="Read">✅</span>':''}${b.lv<=rec&&!done?'<span class="bfor">For you</span>':''}</button>`;};
  return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Story Library</h2></header>${gin('happy','md')}
  <p class="small" style="text-align:center">Ginny reads aloud and every word lights up. Or tap words and read it yourself!</p>
- <div class="books">${BOOKS.map(card).join('')}</div>
+ ${monthBook(p)}<div class="books">${BOOKS.filter(b=>!b.door||(p.ret&&p.ret.doors[b.door])).map(card).join('')}</div>
  <div class="row"><button class="btn" data-act="bed">🌙 Bedtime mode</button></div></section>`;
 }
 function bookStart(id,bed){
@@ -28,7 +28,7 @@ function viewBook(){
  <div class="dots" role="img" aria-label="Page ${BK.pg+1} of ${n}">${b.pages.map((_,i)=>`<i class="${i<BK.pg?'d':i===BK.pg?'c':''}"></i>`).join('')}</div>
  <button class="btn" data-act="bmode" aria-label="Switch reading mode">${BK.mode==='listen'?'🎧':'📖'}</button></header>
  <div class="bkscene pgin" style="background:${b.bg}">${es.map((e,i)=>`<span class="bs a${i%3} n${es.length}">${e}</span>`).join('')}</div>
- <div class="card bktext" id="bktext" aria-live="polite">${pg[0].split(' ').map((w,i)=>`<i class="bw" data-act="bword" data-i="${i}">${esc(w)}</i>`).join(' ')}</div>
+ <div class="card bktext" id="bktext" aria-live="polite">${pg[0].split(' ').map((w,i)=>`<i class="bw${vwFind(b.id,w)?' vw':''}" data-act="bword" data-i="${i}" data-vw="${vwFind(b.id,w)?vwFind(b.id,w)[0]:''}">${esc(w)}</i>`).join(' ')}</div>
  <div class="row bkctl"><button class="btn" data-act="pgprev" ${BK.pg===0?'disabled':''} aria-label="Previous page">⬅️</button><button class="btn primary" data-act="bread">🔊 ${BK.mode==='listen'?'Read to me':'Hear the page'}</button><button class="btn" data-act="pgnext" aria-label="Next page">${BK.pg===n-1?'🏁':'➡️'}</button></div>
  ${BK.mode==='self'?'<p class="small" style="text-align:center">Tap a word to hear it.</p>':''}</section>`;
 }
@@ -55,7 +55,7 @@ function viewBookQ(b){
 }
 function viewBookEnd(b){
  const p=P();
- return `<section class="screen center"><div class="card">${gin('cheer','lg')}<h2>The end! 🌟</h2><p>You finished <b>${esc(b.t)}</b>.</p>${b.moral?`<p class="moral">🦉 ${esc(b.moral)}</p>`:''}<p class="small">${p.books[b.id]?`${Object.keys(p.books).length} book${Object.keys(p.books).length>1?'s':''} read so far.`:''}</p></div>
+ return `<section class="screen center"><div class="card">${gin('cheer','lg')}<h2>The end! 🌟</h2><p>You finished <b>${esc(b.t)}</b>.</p>${b.moral?`<p class="moral">🦉 ${esc(b.moral)}</p>`:''}${vocabCard(b)}<p class="small">${p.books[b.id]?`${Object.keys(p.books).length} book${Object.keys(p.books).length>1?'s':''} read so far.`:''}</p></div>
  <div class="row"><button class="btn" data-act="bagain">📖 Read again</button><button class="btn primary" data-act="lib">📚 More stories</button></div></section>`;
 }
 function bookAnswer(v,el){
@@ -110,7 +110,7 @@ function viewPhon(){
  const p=P(),L=p.skill.phonics,sel=PHSEL,all=PUNITS.flatMap(u=>u.g),secure=all.filter(g=>gState(p,g)==='ok').length;
  return `<section class="screen"><header class="bar"><button class="btn" data-act="map">⬅️ Worlds</button><h2>Phonics Path</h2></header>
  <div class="card phsel"><div class="phbig">${sel}</div><div class="phpic">${PG[sel][1]}</div><div class="small"><b>${sel}</b> says <b>${PG[sel][0]}</b> like in <b>${PG[sel][2]}</b></div><button class="btn primary" data-act="gsay" data-g="${sel}">🔊 Hear it</button></div>
- <div class="card pill pathsum">🔊 ${secure} of ${all.length} sounds secure</div>
+ ${circuitCard(sel)}<div class="card pill pathsum">🔊 ${secure} of ${all.length} sounds secure</div>
  ${PUNITS.map((u,i)=>{const open=i<=PMAXU[L],next=!open&&i===PMAXU[L]+1||(!open&&i===PMAXU[Math.min(4,L+1)]);return `<div class="card unit ${open?'':'lock'}"><h3>${open?'':'🔒 '}${u.n} <small>${u.g.length} sounds</small></h3>
  <div class="gchips">${u.g.map(g=>`<button class="gchip st-${gState(p,g)} ${g===sel?'sel':''}" data-act="gsay" data-g="${g}" aria-label="${g}, ${PG[g][2]}"><b>${g}</b><span>${PG[g][1]}</span></button>`).join('')}</div>
  <button class="btn ${open?'primary':''}" data-act="unit" data-u="${i}" ${open?'':'disabled'}>▶️ Practise ${u.n}</button></div>`;}).join('')}

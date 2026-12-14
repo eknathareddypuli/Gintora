@@ -1,0 +1,13 @@
+/* return-visit styles: transform and opacity only */
+.rtcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;padding:12px 14px}.rtcard b{flex:1}.rtcard small{display:block;opacity:.75}.rte{font-size:30px;line-height:1}
+.giftbox{display:inline-block;animation:giftw 2.6s ease-in-out 1.2s 3}.giftc{border:2px dashed #ffb347}.bloomc{border:2px solid #ff9ecb}
+@keyframes giftw{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-9deg) scale(1.08)}84%{transform:rotate(9deg) scale(1.08)}92%{transform:rotate(-5deg)}}
+.doorc{padding:10px 14px}.drow{display:flex;gap:12px;align-items:center}.drow small{display:block;opacity:.75}.dbar{height:8px;border-radius:6px;background:rgba(0,0,0,.1);margin-top:8px;overflow:hidden}.dbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd166,#ff9ecb);border-radius:6px}
+.twl{margin:2px 0 4px;font-weight:700}.plot{display:flex;justify-content:center;align-items:flex-end;height:110px;background:linear-gradient(#e8f7ff 0,#e8f7ff 62%,#9bd16f 62%,#7bb85a 100%);border-radius:14px;margin:6px 0}
+.pl{font-size:64px;line-height:1;transform-origin:50% 100%;margin-bottom:10px;display:inline-block}.pl.bloom{animation:bloomp .8s ease-out both}.pl.wig{animation:plwig .6s ease-in-out}
+@keyframes bloomp{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}@keyframes plwig{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}60%{transform:rotate(8deg)}}
+.ngrid{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.ni{font-size:34px;line-height:1;padding:6px;background:rgba(255,255,255,.7);border-radius:12px;border:0;min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center}button.ni{cursor:pointer}
+.seeds .btn{font-size:26px}.mom{margin:4px 0}.motm{border:2px solid #ffd166}
+body.calm .giftbox,body.calm .pl.bloom,body.calm .pl.wig{animation:none}@media(prefers-reduced-motion:reduce){.giftbox,.pl.bloom,.pl.wig{animation:none}}
+.room-moon{background:linear-gradient(#1e2750 0,#3b4a8a 60%,#2a3566 60%,#1a2347 100%)}.room-rainbow{background:linear-gradient(#cfe8ff 0,#ffe0ef 55%,#b9e6a8 55%,#8fd17f 100%)}.room-dsky{background:linear-gradient(#ff9a6c 0,#ffd0a0 45%,#8fc4ff 45%,#5aa0e8 100%)}
+.ngrid.garden{margin-top:14px;justify-content:center}

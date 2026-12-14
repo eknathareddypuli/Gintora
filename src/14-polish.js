@@ -57,7 +57,7 @@ function reactTo(el){
  const g=$('#gin');if(!g)return;g.classList.toggle('pt-l',cx<window.innerWidth/2);setG('point',900);
 }
 /* ---- living backgrounds: hills drift, a sun or moon follows the clock, weather is a gentle choice ---- */
-const FX_FULL=['home','map','cave','album','lib','phon','journal','track','songs','stickers','path','road','corner','cert'];
+const FX_FULL=['home','map','cave','album','lib','phon','journal','track','songs','stickers','path','road','corner','cert','nest'];
 const FX_LIGHT=['play','end','story','book','studio','hatch','hg','hgEnd'];
 let lastWx=null;
 function ensureFx(){
@@ -107,6 +107,6 @@ function act4(a,el,d){
   case 'fpeek':{const f=friendOf(d.id);if(!f)return true;sfx('giggle');say(SPECIAL['fr_'+f.id+'_tap'],'fr_'+f.id+'_tap');const sv=el.querySelector('svg');if(sv){sv.classList.remove('hoppy');void sv.getBoundingClientRect();sv.classList.add('hoppy');}return true;}
   case 'songw':{const k=d.k;go('songs');later(()=>{const c=document.getElementById('sg_'+k);if(c)c.scrollIntoView({block:'center'});singNow(k);},450);return true;}
  }
- return false;
+ return act5(a,el,d);
 }
 document.addEventListener('change',e=>{if(e.target.id==='wxSel'){DB.settings.weather=e.target.value;save();lastWx=null;setWeather();}});

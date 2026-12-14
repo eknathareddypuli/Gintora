@@ -19,7 +19,7 @@ function phonTrack(p,q,ok){
 }
 /* called for every finished question (right first time = ok) */
 function learnRec(ok){
- const p=P(),q=R&&R.q;if(!p||!q||R.mode==='quest')return;
+ const p=P(),q=R&&R.q;if(!p||!q||R.mode==='quest'||R.mode==='probe')return;
  const w=q.w||R.w,L=q.L!=null?q.L:p.skill[w],k=skey(w,L),td=today(),ms=R.qt?Date.now()-R.qt:99999;
  const m=p.mast[k]=p.mast[k]||{a:0,c:0,f:0,d:[]};
  m.a++;if(ok){m.c++;if(ms<=10000)m.f++;if(!m.d.includes(td)){m.d.push(td);if(m.d.length>6)m.d.shift();}}

@@ -41,7 +41,7 @@ setInterval(()=>{
   if(idle>=14&&!R.patient){R.patient=1;setG('think',3200);msg('Take your time. I am right here. 💛');say(SPECIAL.patient,'patient');}
   if(idle>=32&&!R.nudged){R.nudged=1;const h=document.querySelector('[data-act=help]');if(h)h.classList.add('glow');}
  }
- if(idle>=80&&!napping)ginnyNap();
+ if(idle>=(screen==='map'||screen==='home'?30:80)&&!napping)ginnyNap();
 },1000);
 document.addEventListener('pointerdown',()=>{lastAct=Date.now();},true);
 /* ---- drag the toys into the basket (tap still works) ---- */
@@ -71,18 +71,18 @@ function humNotes(s){const r=s.getBoundingClientRect();for(let i=0;i<3;i++){cons
 const SUBJ_NAME={math:['🔢','Numbers'],words:['🔤','Words and stories'],think:['🧩','Think and play'],heart:['💛','Feelings and life'],world:['🔭','Our world']};
 function worldBtn(p,W){return `<button class="world ${W.cls}" data-act="world" data-w="${W.id}"><span class="wem" aria-hidden="true">${W.emoji}</span><span class="wtx"><b>${W.name}</b><small>${W.tag}</small><small>${gemRow(Math.min(p.gems[W.id],GEMS),GEMS)} <span class="sr"> ${Math.min(p.gems[W.id],GEMS)} of ${GEMS} gems</span> · ${LV_NAME[p.skill[W.id]]}</small></span></button>`;}
 function hubTiles(p){
- const v=visWorlds(p),L=[['road','🛤️','My road'],['hgStart','🐉','Help Ginny'],['lib','📚','Stories'],['bed','🌙','Bedtime'],['studio','🎨','Studio'],['cave','🏠',"Ginny's home"]];
+ const v=visWorlds(p),L=[['road','🛤️','My road'],['hgStart','🐉','Help Ginny'],['lib','📚','Stories'],['bed','🌙','Bedtime'],['studio','🎨','Studio'],['cave','🏠',"Ginny's home"],['nest','🪺',"Ginny's nest"],['quiet','🫧','Quiet play'],['theatre','🎭','Ginny Theatre'],['move','🤸','Move with Ginny'],['routine','☀️','Routines'],['acts','💛','Kind and brave'],['know','⭐','Show Ginny'],['bigToggle','🧑‍🚀',bigOn(p)?'Little Ginny':"I'm bigger now"]];
  if(v.includes('phonics'))L.push(['phon','🔊','Phonics Path']);
  L.push(['track','🧮','Maths Track']);
  if(v.includes('explore')||p.journal.length)L.push(['journal','🔬','Journal']);
  L.push(['path','🗺️','My path'],['corner','🎈','Play Corner'],['songs','🎵','Songs'],['stickers','🌟','Stickers'],['calm','🧘','Calm Corner']);
- return `<div class="hub" role="group" aria-label="More things to do">${L.map(([a,e,n])=>`<button class="hubt" data-act="${a}"><span aria-hidden="true">${e}</span><b>${n}</b></button>`).join('')}</div>`;
+ return `<div class="hub" role="group" aria-label="More things to do">${L.map(([a,e,n])=>`<button class="hubt" data-act="${a}"><span aria-hidden="true">${e}</span><b>${bigName(n)}</b></button>`).join('')}</div>`;
 }
 function viewMap(){
  const p=P(),v=visWorlds(p),order=['math','words','think','heart','world'],by={};
  v.forEach(w=>{(by[SUBJ[w]]=by[SUBJ[w]]||[]).push(w);});
  return `<section class="screen"><header class="bar"><button class="btn" data-act="home" aria-label="Switch player"><span class="av">${p.avatar}</span> ${esc(p.name)}</button><div class="card pill" role="img" aria-label="${totalGems(p)} Number Gems">💎 ${totalGems(p)}</div></header>
- <div class="gwrap">${gin('happy','md')}<div class="bubble left">${esc(GREET)}</div></div>${lanterns(p)}${festBanner()}${roadStrip(p)}${missionCard(p)}${reviewCard(p)}${p.band>=2?factCard(p):''}
+ <div class="gwrap">${gin('happy','md')}<div class="bubble left">${esc(GREET)}</div></div>${lanterns(p)}${festBanner()}${skyCard(p)}${retCards(p)}${roadStrip(p)}${missionCard(p)}${reviewCard(p)}${p.band>=2?factCard(p):''}
  ${order.filter(k=>by[k]).map(k=>`<h3 class="grp-h">${SUBJ_NAME[k][0]} ${SUBJ_NAME[k][1]}</h3><div class="worlds">${by[k].map(w=>worldBtn(p,WORLDS[w])).join('')}</div>`).join('')}
  ${friendPeekHTML(p)}${hubTiles(p)}<div class="row"><button class="btn ghost" data-act="grownups">👪 Grown-ups</button></div></section>`;
 }
@@ -91,8 +91,8 @@ const V3={lib:viewLib,book:viewBook,bed:viewBed,sleep:viewSleep,phon:viewPhon,jo
 function themeOf(){
  if(screen==='play'||screen==='end')return R.w;if(screen==='story')return ST.w||'home';if(screen==='calm'||screen==='sleep')return 'night';
  if(screen==='book')return BK.bed?'night':'book';if(screen==='bed')return 'night';if(screen==='lib')return 'book';if(screen==='studio')return 'studio';
- if(screen==='cave'||screen==='album')return 'house';
- if(['map','road','hg','hgEnd','stickers','songs','path','phon','journal','track','cert',...CORNER].includes(screen))return 'map';
+ if(screen==='cave'||screen==='album'||screen==='nest')return 'house';
+ if(['map','road','hg','hgEnd','stickers','songs','path','phon','journal','track','cert','quiet','qp','theatre','show','move','mv','know','routine','rtn','rtnEdit','acts',...CORNER].includes(screen))return 'map';
  if(['parent','gate','newProfile'].includes(screen))return 'plain';return 'home';
 }
 function musicFor(){
@@ -101,7 +101,7 @@ function musicFor(){
  if(screen==='studio')return 'studio';if(screen==='cave'||screen==='album')return 'house';return 'home';
 }
 function afterRender3(){
- afterPolish();afterRoad();afterStudio();afterHouse();afterEvo();
+ afterPolish();afterRoad();afterStudio();afterRet();afterMore();afterHouse();afterEvo();afterV9();
  if(screen==='book'&&BK.stage==='read'&&(BK.mode==='listen'||BK.bed))later(()=>bookRead(),550);
  if(screen==='sleep')afterSleep();
  if(screen==='play'){R.qt=R.qt||Date.now();}
@@ -119,7 +119,7 @@ function act3(a,el,d){
   case 'pgnext':bookNext();return true;
   case 'bread':bookRead();return true;
   case 'bmode':BK.mode=BK.mode==='listen'?'self':'listen';clearBT();stopSay();render();return true;
-  case 'bword':{say((el.textContent||'').replace(/[^A-Za-z0-9']/g,''));el.classList.add('on');setTimeout(()=>el.classList.remove('on'),700);return true;}
+  case 'bword':{if(el.dataset.vw){vocabSay(BK.id,el.dataset.vw);return true;}say((el.textContent||'').replace(/[^A-Za-z0-9']/g,''));el.classList.add('on');setTimeout(()=>el.classList.remove('on'),700);return true;}
   case 'bans':bookAnswer(d.v,el);return true;
   case 'bagain':bookStart(BK.id,false);return true;
   case 'bed':go('bed');return true;

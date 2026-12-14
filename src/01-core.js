@@ -19,12 +19,14 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){mem=D
 let DB=load();
 const P=()=>DB.profiles.find(p=>p.id===DB.last)||null;
 
+function retDefaults(){return {t:0,day:'',v:0,gift:{d:'',id:''},nest:[],garden:[],seed:null,fav:{},mem:null,doors:{},mo:null,newMo:false};}
+function retFix(p){const d=retDefaults(),r=p.ret=p.ret||d;Object.keys(d).forEach(k=>{if(r[k]===undefined)r[k]=d[k];});if(!r.gift)r.gift={d:'',id:''};return r;}
 function extraProfile(p){
  p.sr=p.sr||{};p.mast=p.mast||{};p.pg=p.pg||{};p.books=p.books||{};p.journal=p.journal||[];p.certs=p.certs||{};
  p.house=p.house||{room:'cave',items:[]};if(!p.house.items)p.house.items=[];p.dragon=p.dragon||null;if(p.stage==null)p.stage=0;if(p.revDone==null)p.revDone='';
- if(p.bedtime==null)p.bedtime=false;
+ if(p.bedtime==null)p.bedtime=false;p.pt=p.pt||{d:'',ms:0};p.sky=p.sky||{d:'',w:''};p.msc=p.msc||{};p.vocab=p.vocab||{};
  if(!p.tc){p.tc={};try{Object.keys(p.stats||{}).forEach(w=>{if(p.stats[w]&&p.stats[w].a>0)p.tc[w]=1;});}catch(e){}}
- p.help=p.help||{n:0,ok:0};p.arcDone=p.arcDone||{};p.arcSaid=p.arcSaid||{};
+ retFix(p);p.rt=p.rt||{};p.rt.done=p.rt.done||{};p.rt.fin=p.rt.fin||{};p.rt.sets=p.rt.sets||0;p.rt.steps=p.rt.steps||{};['morning','bedtime'].forEach(k=>{if(!p.rt.steps[k])p.rt.steps[k]=RTN_DEF[k].slice();});p.acts=p.acts||{};p.acts.n=p.acts.n||0;p.acts.d=p.acts.d||{};p.acts.skip=p.acts.skip||0;if(p.acts.kb===undefined)p.acts.kb=null;p.probe=p.probe||{n:0,up:0};if(p.big===undefined)p.big=null;p.mvN=p.mvN||0;p.help=p.help||{n:0,ok:0};p.arcDone=p.arcDone||{};p.arcSaid=p.arcSaid||{};
 }
 function fixProfile(p){
  if(p.bv!==2){p.band=[0,1,3,4][p.band]!=null?[0,1,3,4][p.band]:1;p.bv=2;}

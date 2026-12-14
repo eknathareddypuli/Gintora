@@ -19,7 +19,7 @@ function missionPlan(p){
 const missionDone=p=>!!(p.mission&&p.mission.d===today());
 function missionCard(p){
  const ws=missionPlan(p),done=missionDone(p);
- return `<div class="card mission ${done?'done':''}"><div class="mhead"><b>🗓️ Today's mission</b><small>${p.stamps} stamp${p.stamps===1?'':'s'}</small></div>
+ return `<div class="card mission ${done?'done':''}"><div class="mhead"><b>🗓️ Today's mission</b><small>${p.stamps} stamp${p.stamps===1?'':'s'}</small></div><div class="small twl">Today: ${twistLabel()}</div>
  <div class="mrow">${ws.map(w=>`<span class="mw ${WORLDS[w].cls}" role="img" aria-label="${WORLDS[w].name}">${WORLDS[w].emoji}</span>`).join('<span class="mplus">+</span>')}</div>
  <div class="small">About 5 minutes: ${ws.map(w=>WORLDS[w].name).join(', ')}</div>
  <button class="btn primary" data-act="mission">${done?'✅ Done today · play for fun':'▶️ Start mission'}</button></div>`;
@@ -27,7 +27,7 @@ function missionCard(p){
 function startMission(){
  const p=P(),ws=missionPlan(p),steps=ws.flatMap(w=>[w,w,w]);
  R={w:steps[0],mode:'mission',steps,i:0,total:steps.length,firstTry:0,attempts:0,locked:false,q:null,last:null,counted:0,basket:new Set(),result:null,memWant:null,hidden:false,peeked:false,streak:0,bonus:missionDone(p)};
- story({w:'home',st:'wave',text:SPECIAL.mission_intro,btn:'Start!',act:'missionStart',say:true,sid:'mission_intro'});
+ {const tw=twistOf();story({w:'home',st:'wave',text:SPECIAL['mi_'+tw.id],btn:'Start!',act:'missionStart',say:true,sid:'mi_'+tw.id});}
 }
 const festivalReady=p=>{const v=visWorlds(p),lit=v.filter(x=>p.gems[x]>=GEMS).length;return !p.festival&&lit>=Math.min(5,v.length);};
 function finishMission(){
@@ -41,7 +41,7 @@ function finishMission(){
  }
  const fin=lit.length>0&&festivalReady(p);if(fin)p.festival=true;
  save();
- story({w:'home',st:'cheer',text:txt,btn:fin?'Hooray!':'Back to worlds',act:fin?'missionFin':'mapGo',say:true});
+ story({w:'home',st:'cheer',text:txt,btn:fin?'Hooray!':R.bonus?'Back to worlds':'Next',act:fin?'missionFin':R.bonus?'mapGo':'twistPage',say:true});
 }
 function stampsCard(p){
  return `<div class="card"><h3>🗓️ Mission stamps: ${p.stamps}</h3><div class="stk-row">${p.stamps?Array.from({length:Math.min(p.stamps,24)},(_,i)=>`<span class="stk">${STAMPS[i%STAMPS.length]}</span>`).join(''):'<small>Finish a daily mission to earn your first stamp.</small>'}</div></div>`;
@@ -126,7 +126,10 @@ function extrasAct(a,el,d){
   case 'snd':{sfx('pop');say(LETSND[d.c],'ls_'+d.c);return true;}
   case 'storyGo':
    if(ST&&ST.act==='missionStart'){nextQ(true);return true;}
-   if(ST&&ST.act==='missionFin'){story({w:'home',st:'cheer',text:FINALE,btn:'Hooray!',act:'mapGo',say:true,sid:'story_finale'});return true;}
+   if(ST&&['twistPage','twistGo','nestGo'].includes(ST.act)){act5(ST.act,el,d);return true;}
+   if(ST&&ST.act==='knowGo'){act6('knowGo',el,d);return true;}
+   if(ST&&ST.act==='songw'){act4('songw',el,{k:ST.k});return true;}
+   if(ST&&ST.act==='missionFin'){story({w:'home',st:'cheer',text:FINALE,btn:'Hooray!',act:(R&&!R.bonus)?'twistPage':'mapGo',say:true,sid:'story_finale'});return true;}
    return false;
  }
  return false;

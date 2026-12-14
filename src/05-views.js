@@ -10,13 +10,13 @@ const gemRow=(n,max)=>`<span class="gems" aria-hidden="true">${Array.from({lengt
 
 function viewHome(){
  const ps=DB.profiles;
- return `<section class="screen center"><div class="bubble">Hi! I'm Ginny!</div>${gin('wave','lg')}<h1 class="brand">Gintora</h1><p class="tagline">${TAG}</p>${festBanner()}
+ return `<section class="screen center"><div class="bubble">Hi! I'm Ginny!</div>${gin('wave','lg')}${homeStars()}<h1 class="brand">Gintora</h1><p class="tagline">${TAG}</p>${festBanner()}
  ${ps.length?`<h2 class="who">Who's playing?</h2><div class="plist">${ps.map(p=>`<button class="btn pbtn" data-act="pick" data-id="${p.id}"><span class="av">${p.avatar}</span><span>${esc(p.name)}</span></button>`).join('')}</div>`:`<div class="card note">Welcome! A grown-up needs to set up the first player.</div>`}
  <div class="row">${ps.length<4?`<button class="btn primary" data-act="newPlayer">➕ New player <small>(grown-ups)</small></button>`:''}<button class="btn ghost" data-act="grownups">👪 Grown-ups</button></div>
  <p class="foot">Ages 3–8 · Works offline · No ads · No tracking</p></section>`;
 }
 function viewNew(){
- return `<section class="screen"><div class="card"><h2>New player</h2>
+ return `<section class="screen"><div class="card"><h2>New player</h2>${welBadge(1)}
  <p class="small">For grown-ups: Gintora keeps only a nickname, an avatar and game progress. They are stored on this device only and are never sent anywhere. Please don't use a full name.</p>
  <label class="lbl" for="nick">Nickname</label><input id="nick" class="inp" maxlength="12" autocomplete="off" placeholder="e.g. Star" value="${esc(F.name)}">
  <div class="lbl">Avatar</div><div class="avs" role="radiogroup" aria-label="Avatar">${AVATARS.map(a=>`<button class="btn av-opt ${F.avatar===a?'sel':''}" role="radio" aria-checked="${F.avatar===a}" data-act="av" data-v="${a}">${a}</button>`).join('')}</div>
@@ -100,7 +100,7 @@ function viewPlay(){
  return `<section class="screen ${R.i>0?'pgin':''}"><header class="bar"><button class="btn" data-act="map" aria-label="Back to worlds">⬅️</button>
  <div class="dots" role="img" aria-label="Question ${R.i+1} of ${R.total}">${Array.from({length:R.total},(_,i)=>`<i class="${i<R.i?'d':i===R.i?'c':''}"></i>`).join('')}</div>
  ${canSpeak()?`<button class="btn" data-act="say" aria-label="Read the question aloud">🔊</button>`:'<span style="width:56px"></span>'}</header>
- ${R.mode==='quest'?'<div class="tagrow"><span class="chip">🗺️ Welcome quest</span></div>':R.mode==='mission'?`<div class="tagrow"><span class="chip">🗓️ Daily mission · ${WORLDS[R.w].emoji} ${WORLDS[R.w].name}</span></div>`:q.mem?'<div class="tagrow"><span class="chip">🧠 Memory Lane</span></div>':''}
+ ${R.mode==='probe'?'<div class="tagrow"><span class="chip">⭐ Show Ginny</span></div>':R.mode==='quest'?'<div class="tagrow"><span class="chip">🗺️ Welcome quest</span></div>':R.mode==='mission'?`<div class="tagrow"><span class="chip">🗓️ Daily mission · ${WORLDS[R.w].emoji} ${WORLDS[R.w].name}</span></div>`:q.mem?'<div class="tagrow"><span class="chip">🧠 Memory Lane</span></div>':''}
  <div class="card pq">${gin('happy','sm','gin',{costume:c})}<h2 class="prompt">${pr.h}</h2></div>
  <div class="card scene" id="scene">${sceneHTML(q)}</div>
  <div class="msg" id="msg" aria-live="polite"></div>
@@ -161,6 +161,7 @@ function viewParent(){
   <label class="lbl" for="wxSel">Weather decorations</label><select id="wxSel">${[['clouds','Soft clouds'],['off','None'],['petals','Falling petals'],['leaves','Drifting leaves'],['snow','Gentle snow'],['rain','Light rain']].map(([v,l])=>`<option value="${v}" ${(st.weather||'clouds')===v?'selected':''}>${l}</option>`).join('')}</select>
   <label class="lbl" for="festSel">Celebration decorations (dates change every year, so you choose)</label><select id="festSel">${[['auto','Automatic (gentle seasons)'],['off','None'],...Object.entries(FESTS).filter(([k])=>!['lights','spring','winter'].includes(k)).map(([k,f])=>[k,f.n])].map(([v,l])=>`<option value="${v}" ${(st.fest||'auto')===v?'selected':''}>${l}</option>`).join('')}</select>
   <label class="lbl" for="breakSel">Break reminder</label><select id="breakSel">${[[0,'Off'],[10,'Every 10 minutes'],[15,'Every 15 minutes'],[20,'Every 20 minutes']].map(([v,l])=>`<option value="${v}" ${st.breakMin===v?'selected':''}>${l}</option>`).join('')}</select>
+  ${a11yCard()}${wellCard()}
   ${installCard()}
   <div class="lbl">Players and data</div>
   ${DB.profiles.map(p=>`<div class="prm"><b>${p.avatar} ${esc(p.name)}</b> <label class="small">Age <select data-age="${p.id}" aria-label="Age for ${esc(p.name)}">${BANDS.map((b,i)=>`<option value="${i}" ${p.band===i?'selected':''}>${b}</option>`).join('')}</select></label><br><button class="btn" data-act="questAgain" data-id="${p.id}">Redo welcome quest</button><button class="btn danger" data-act="reset" data-id="${p.id}">${armed==='reset:'+p.id?'Tap again to confirm':'Reset progress'}</button><button class="btn danger" data-act="del" data-id="${p.id}">${armed==='del:'+p.id?'Tap again to confirm':'Remove player'}</button></div>`).join('')}

@@ -7,8 +7,9 @@ function ctx(){
   if(AC.state==='suspended')AC.resume();return AC;
  }catch(e){return null;}
 }
+let keySnap=false;
 function tone(f,t,d,o){
- o=o||{};const c=ctx();if(!c)return;
+ o=o||{};const c=ctx();if(!c)return;if(keySnap&&!o.raw)f=snapKey(f);
  const os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.value=f;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.vol||.06,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
  os.connect(g);g.connect(o.dest||SF);os.start(t);os.stop(t+d+.03);
@@ -40,7 +41,8 @@ const FOLEY={
 const WFOLEY={garden:'sparkle',ocean:'bubble',space:'whoosh',trail:'chime',bakery:'chime',meadow:'sparkle',puzzle:'clack',little:'boing',feel:'chime',pond:'splash',wonder:'sparkle',tales:'page',bonds:'pop',hop:'boing',clock:'toot',market:'coin'};
 /* counting has a tune: number 1 is the lowest note and every number climbs the scale */
 function sfxNum(n){if(!DB.settings.sound)return;const c=ctx();if(!c)return;const sc=[0,2,4,7,9],k=Math.max(0,n-1),deg=sc[k%5]+12*Math.min(3,Math.floor(k/5));tone(261.63*Math.pow(2,deg/12),c.currentTime+.01,.32,{type:'triangle',vol:.075});}
-function sfx(n){if(!DB.settings.sound)return;if(FOLEY[n]){const c0=ctx();if(c0)FOLEY[n](c0.currentTime+.005);return;}const s=S[n];if(!s)return;const c=ctx();if(!c)return;let t=c.currentTime;for(const [f,d] of s){tone(f,t,d,{type:n==='sneeze'?'square':'sine',vol:n==='sneeze'?.025:.06});t+=d*.8;}}
+function sfx(n){keySnap=true;try{sfx0(n);}finally{keySnap=false;}}
+function sfx0(n){if(!DB.settings.sound)return;if(FOLEY[n]){const c0=ctx();if(c0)FOLEY[n](c0.currentTime+.005);return;}const s=S[n];if(!s)return;const c=ctx();if(!c)return;let t=c.currentTime;for(const [f,d] of s){tone(f,t,d,{type:n==='sneeze'?'square':'sine',vol:n==='sneeze'?.025:.06});t+=d*.8;}}
 const beep=seq=>{if(!DB.settings.sound)return;const c=ctx();if(!c)return;let t=c.currentTime;for(const [f,d] of seq){tone(f,t,d);t+=d*.8;}};
 
 /* ---- music: each world has its own gentle pentatonic loop, quieter while Ginny talks ---- */
@@ -115,7 +117,7 @@ function speak(t){
  const text=ttsPrep(t);if(!text)return;
  const st=VSTYLES[DB.settings.vstyle]||VSTYLES.gentle;
  clearTimeout(speakT);
- const go=()=>{try{const u=new SpeechSynthesisUtterance(text);u.voice=VOICE;u.lang=VOICE.lang;u.rate=st.rate;u.pitch=st.pitch;u.volume=1;
+ const go=()=>{try{const u=new SpeechSynthesisUtterance(text);u.voice=VOICE;u.lang=VOICE.lang;u.rate=st.rate*(DB.settings.rateMul||1);u.pitch=st.pitch;u.volume=1;
    u.onstart=()=>setTalking(true);u.onend=u.onerror=()=>{if(curUtt===u){setTalking(false);curUtt=null;}};
    curUtt=u;speechSynthesis.speak(u);   /* keep a reference: some browsers drop the end event if it is collected */
    clearTimeout(talkGuard);talkGuard=setTimeout(()=>setTalking(false),Math.max(1800,text.length*130));}catch(e){}};
