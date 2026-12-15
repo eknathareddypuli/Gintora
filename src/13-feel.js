@@ -71,9 +71,11 @@ function humNotes(s){const r=s.getBoundingClientRect();for(let i=0;i<3;i++){cons
 const SUBJ_NAME={math:['🔢','Numbers'],words:['🔤','Words and stories'],think:['🧩','Think and play'],heart:['💛','Feelings and life'],world:['🔭','Our world']};
 function worldBtn(p,W){return `<button class="world ${W.cls}" data-act="world" data-w="${W.id}"><span class="wem" aria-hidden="true">${W.emoji}</span><span class="wtx"><b>${W.name}</b><small>${W.tag}</small><small>${gemRow(Math.min(p.gems[W.id],GEMS),GEMS)} <span class="sr"> ${Math.min(p.gems[W.id],GEMS)} of ${GEMS} gems</span> · ${LV_NAME[p.skill[W.id]]}</small></span></button>`;}
 function hubTiles(p){
- const v=visWorlds(p),L=[['road','🛤️','My road'],['hgStart','🐉','Help Ginny'],['lib','📚','Stories'],['bed','🌙','Bedtime'],['studio','🎨','Studio'],['cave','🏠',"Ginny's home"],['nest','🪺',"Ginny's nest"],['quiet','🫧','Quiet play'],['theatre','🎭','Ginny Theatre'],['move','🤸','Move with Ginny'],['routine','☀️','Routines'],['acts','💛','Kind and brave'],['know','⭐','Show Ginny'],['bigToggle','🧑‍🚀',bigOn(p)?'Little Ginny':"I'm bigger now"]];
+ const v=visWorlds(p),L=[['road','🛤️','My road'],['hgStart','🐉','Help Ginny'],['lib','📚','Stories'],['bed','🌙','Bedtime'],['studio','🎨','Studio'],['garden','🌼','My garden'],['cave','🏠',"Ginny's home"],['nest','🪺',"Ginny's nest"],['quiet','🫧','Quiet play'],['theatre','🎭','Ginny Theatre'],['move','🤸','Move with Ginny'],['routine','☀️','Routines'],['acts','💛','Kind and brave'],['know','⭐','Show Ginny'],['bigToggle','🧑‍🚀',bigOn(p)?'Little Ginny':"I'm bigger now"]];
  if(v.includes('phonics'))L.push(['phon','🔊','Phonics Path']);
  L.push(['track','🧮','Maths Track']);
+ if(p.band>=3)L.push(['times','✖️','Picture times']);
+ if(p.band>=2)L.push(['mdraw','📐','Maths by drawing']);
  if(v.includes('explore')||p.journal.length)L.push(['journal','🔬','Journal']);
  L.push(['path','🗺️','My path'],['corner','🎈','Play Corner'],['songs','🎵','Songs'],['stickers','🌟','Stickers'],['calm','🧘','Calm Corner']);
  return `<div class="hub" role="group" aria-label="More things to do">${L.map(([a,e,n])=>`<button class="hubt" data-act="${a}"><span aria-hidden="true">${e}</span><b>${bigName(n)}</b></button>`).join('')}</div>`;
@@ -82,7 +84,7 @@ function viewMap(){
  const p=P(),v=visWorlds(p),order=['math','words','think','heart','world'],by={};
  v.forEach(w=>{(by[SUBJ[w]]=by[SUBJ[w]]||[]).push(w);});
  return `<section class="screen"><header class="bar"><button class="btn" data-act="home" aria-label="Switch player"><span class="av">${p.avatar}</span> ${esc(p.name)}</button><div class="card pill" role="img" aria-label="${totalGems(p)} Number Gems">💎 ${totalGems(p)}</div></header>
- <div class="gwrap">${gin('happy','md')}<div class="bubble left">${esc(GREET)}</div></div>${lanterns(p)}${festBanner()}${skyCard(p)}${retCards(p)}${roadStrip(p)}${missionCard(p)}${reviewCard(p)}${p.band>=2?factCard(p):''}
+ <div class="gwrap">${gin('happy','md')}<div class="bubble left">${esc(GREET)}</div></div>${lanterns(p)}${festBanner()}${skyCard(p)}${pathCard(p)}${retCards(p)}${roadStrip(p)}${missionCard(p)}${reviewCard(p)}${p.band>=2?factCard(p):''}
  ${order.filter(k=>by[k]).map(k=>`<h3 class="grp-h">${SUBJ_NAME[k][0]} ${SUBJ_NAME[k][1]}</h3><div class="worlds">${by[k].map(w=>worldBtn(p,WORLDS[w])).join('')}</div>`).join('')}
  ${friendPeekHTML(p)}${hubTiles(p)}<div class="row"><button class="btn ghost" data-act="grownups">👪 Grown-ups</button></div></section>`;
 }
@@ -96,12 +98,13 @@ function themeOf(){
  if(['parent','gate','newProfile'].includes(screen))return 'plain';return 'home';
 }
 function musicFor(){
+ if(quietOn()&&QSCR.includes(screen))return null;
  if(screen==='sleep')return BED.lull?'lullaby':null;if(screen==='calm'||screen==='bed')return 'night';if(screen==='play'||screen==='end')return R.w;
  if(screen==='break')return 'lullaby';if(screen==='story')return ST.w||'home';if(screen==='book')return BK.bed?'night':'book';if(screen==='lib')return 'book';
  if(screen==='studio')return 'studio';if(screen==='cave'||screen==='album')return 'house';return 'home';
 }
 function afterRender3(){
- afterPolish();afterRoad();afterStudio();afterRet();afterMore();afterHouse();afterEvo();afterV9();
+ afterPolish();afterRoad();afterStudio();afterRet();afterMore();afterHouse();afterEvo();afterV9();afterV10();
  if(screen==='book'&&BK.stage==='read'&&(BK.mode==='listen'||BK.bed))later(()=>bookRead(),550);
  if(screen==='sleep')afterSleep();
  if(screen==='play'){R.qt=R.qt||Date.now();}

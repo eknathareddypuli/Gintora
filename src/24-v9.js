@@ -133,7 +133,7 @@ function act7(a,el,d){
   case 'stopBed':go('bed');return true;
   case 'stopMore':SLI.until=Date.now()+10*60000;say(SPECIAL.stop_more,'stop_more');go('map');return true;
  }
- return false;
+ return act8(a,el,d);
 }
 function msg9(t){toast9(t);}
 V3.wel=viewWel;V3.magic=viewMagic;V3.stop=viewStop;

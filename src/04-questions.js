@@ -72,9 +72,13 @@ function addFix(q,L){
 function genQ(){
  const p=P();let q,t=0;
  const LL=R.forceL!=null?R.forceL:(R.lv?R.lv[R.w]:p.skill[R.w]);
+ R.sg=R.sg||{};
  do{q=makeQ(R.w,LL,p.band);t++;
   if(R.memWant&&q.type!==R.memWant&&t<25)continue;
-  if(R.last&&q.type===R.last.type&&q.ans===R.last.ans&&t<8)continue;break;}while(true);
+  if(R.last&&q.type===R.last.type&&q.ans===R.last.ans&&t<8)continue;
+  if((R.sg[q.type+'|'+q.ans]||0)>=2&&t<12)continue;
+  if(R.avoid&&q.type===R.avoid&&t<30)continue;break;}while(true);
+ R.sg[q.type+'|'+q.ans]=(R.sg[q.type+'|'+q.ans]||0)+1;
  if(R.mode==='round')addFix(q,p.skill[R.w]);q.w=R.w;q.L=LL;
  if(R.memWant&&q.type===R.memWant)q.mem=true;
  R.memWant=null;R.last=q;return q;
