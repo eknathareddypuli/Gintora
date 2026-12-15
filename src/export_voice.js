@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm');
-const src=fs.readFileSync('00-data.js','utf8')+'\n'+fs.readFileSync('00b-data-worlds.js','utf8')+'\n'+fs.readFileSync('00c-data-v3.js','utf8')+'\n'+fs.readFileSync('00d-data-v4.js','utf8')+'\n'+fs.readFileSync('00e-data-v5.js','utf8')+'\n'+fs.readFileSync('00f-data-v6.js','utf8')+'\n'+fs.readFileSync('00g-data-v7.js','utf8')+'\n'+fs.readFileSync('00h-data-v8.js','utf8')+`
-;globalThis.D={PUNITS,PG,PSND,PWORDS,PSENT,EXPLORE,XTOPICS,LH,BOOKS,STAGES,NW,DEN,WORLDS,PRAISE,RETRY,STEMS,DIAG,SPECIAL,STORY,FINALE,SONGS,idx,LETTERS,INIT,LETNAME,LETSND,WORDS3,WORDS4,RHYMES,ANIMALS,COLOURS,SHAPES,WONDER,KIND,LIFE,FSIT,FEELS,BLEND,SIGHT,FILL,READP,SEQS,COMP,ITEMS};`;
+const src=fs.readFileSync('00-data.js','utf8')+'\n'+fs.readFileSync('00b-data-worlds.js','utf8')+'\n'+fs.readFileSync('00c-data-v3.js','utf8')+'\n'+fs.readFileSync('00d-data-v4.js','utf8')+'\n'+fs.readFileSync('00e-data-v5.js','utf8')+'\n'+fs.readFileSync('00f-data-v6.js','utf8')+'\n'+fs.readFileSync('00g-data-v7.js','utf8')+'\n'+fs.readFileSync('00h-data-v8.js','utf8')+'\n'+fs.readFileSync('00i-data-v10.js','utf8')+'\n'+fs.readFileSync('00j-data-v11.js','utf8')+`
+;globalThis.D={PUNITS,PG,PSND,PWORDS,PSENT,EXPLORE,XTOPICS,LH,BOOKS,STAGES,NW,DEN,WORLDS,PRAISE,RETRY,STEMS,DIAG,SPECIAL,STORY,FINALE,SONGS,idx,LETTERS,INIT,LETNAME,LETSND,WORDS3,WORDS4,RHYMES,ANIMALS,COLOURS,SHAPES,WONDER,KIND,LIFE,FSIT,FEELS,BLEND,SIGHT,FILL,READP,SEQS,COMP,ITEMS,SM_FIX,SM_PL,SM_OB};`;
 const ctx={};vm.createContext(ctx);vm.runInContext(src,ctx);const D=ctx.D;
 const rows=[];const add=(id,cat,text,dir)=>rows.push([id,cat,text,dir]);
 const csv=v=>'"'+String(v).replace(/"/g,'""')+'"';
@@ -13,6 +13,8 @@ Object.entries(D.STORY).forEach(([w,s])=>{add('story_'+w+'_intro','story',s.intr
 add('story_finale','story',D.FINALE,'Biggest celebration of the whole game');
 Object.entries(D.SONGS).forEach(([k,s])=>s.lines.forEach((l,i)=>add('song_'+k+'_'+String(i+1).padStart(2,'0'),'song',l,'Sung or chanted on the beat, bright and steady, '+s.bpm+' bpm')));
 for(let n=0;n<=100;n++)add('n_'+n,'number',String(n),'Say the number only, even tone, same pitch for all numbers so they chain together');
+[['sm_go',D.SM_FIX.go],['sm_find',D.SM_FIX.find],['sm_voice',D.SM_FIX.voice],['sm_bird',D.SM_FIX.bird],['sm_end',D.SM_FIX.end]].forEach(([k,t])=>add(k,'story maker',t,'Storyteller, warm; the name in {} is spoken by the device voice until recorded'));
+D.SM_PL.forEach((x,i)=>add('sm_pl_'+i,'story maker',x[2],'Storyteller, with a touch of wonder'));D.SM_OB.forEach((x,i)=>add('sm_ob_'+i,'story maker',x[2],'Storyteller, warm and kind'));
 const seen=new Set();
 Object.values(D.WORLDS).forEach(w=>w.things.forEach(t=>[t.s,t.p].forEach(x=>{if(!seen.has(x)){seen.add(x);add('o_'+x,'object',x,'Neutral, as part of a sentence');}})));
 const fr=[[2,[1]],[3,[1,2]],[4,[1,2,3]],[6,[1,2,3,4,5]],[8,[1,2,3,4,5,6,7]]];

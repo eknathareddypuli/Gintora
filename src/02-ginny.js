@@ -21,8 +21,9 @@ function costumeSVG(c){
  }
  return '';
 }
+let GSN=0;
 function ginnyBase(st,o){
- st=st||'happy';o=o||{};
+ st=st||'happy';o=o||{};const gu='gs'+(++GSN);
  const arm=(x,y,r,c)=>`<g class="${c||''}"><ellipse cx="${x}" cy="${y}" rx="14" ry="9" transform="rotate(${r} ${x} ${y})" fill="${B}" stroke="${O}" stroke-width="3"/></g>`;
  const eyeOpen=`<g class="g-blink"><ellipse cx="76" cy="84" rx="12" ry="15" fill="${E}"/><ellipse cx="124" cy="84" rx="12" ry="15" fill="${E}"/><circle cx="72" cy="78" r="5" fill="#fff"/><circle cx="120" cy="78" r="5" fill="#fff"/><circle cx="80" cy="90" r="2.5" fill="#fff"/><circle cx="128" cy="90" r="2.5" fill="#fff"/></g>`;
  const arcs=`<path d="M64 88 Q76 70 88 88 M112 88 Q124 70 136 88" fill="none" stroke="${E}" stroke-width="5" stroke-linecap="round"/>`;
@@ -38,18 +39,18 @@ function ginnyBase(st,o){
  const idle=`<g class="x-scr"><g class="x-scr-i"><ellipse cx="50" cy="66" rx="14" ry="9" transform="rotate(-70 50 66)" fill="${B}" stroke="${O}" stroke-width="3"/></g></g>
  <g transform="translate(92 102)"><path class="x-spark" d="M0 -6 L2 -2 L6 0 L2 2 L0 6 L-2 2 L-6 0 L-2 -2Z" fill="${H1}"/></g><g transform="translate(108 102)"><path class="x-spark" style="animation-delay:.08s" d="M0 -6 L2 -2 L6 0 L2 2 L0 6 L-2 2 L-6 0 L-2 -2Z" fill="${H1}"/></g>
  <text class="x-bfly" x="0" y="30" font-size="20">🦋</text>`;
- return `<svg class="ginny ${st}" viewBox="0 0 200 215" role="img" aria-label="Ginny the baby dragon"><g class="g-bob">
+ return `<svg class="ginny ${st}" viewBox="0 0 200 215" role="img" aria-label="Ginny the baby dragon"><defs><radialGradient id="${gu}h" cx=".34" cy=".26" r=".82"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b5a4a" stop-opacity=".3"/></radialGradient><radialGradient id="${gu}b" cx=".4" cy=".25" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b5a4a" stop-opacity=".26"/></radialGradient></defs><ellipse cx="100" cy="209" rx="54" ry="6.5" fill="#1b3a46" opacity=".13"/><g class="g-bob">
  <g class="g-tail"><path d="M136 170 C172 178 194 150 176 126" fill="none" stroke="${O}" stroke-width="22" stroke-linecap="round"/><path d="M136 170 C172 178 194 150 176 126" fill="none" stroke="${B}" stroke-width="16" stroke-linecap="round"/><path d="M166 124 Q172 104 188 116 Q182 132 166 124Z" fill="${A}" stroke="${AO}" stroke-width="3" stroke-linejoin="round"/></g>
  <g class="g-wl"><path d="M64 130 C30 104 20 80 32 62 C42 78 52 78 58 70 C58 88 68 98 80 104Z" fill="${A}" stroke="${AO}" stroke-width="3" stroke-linejoin="round"/></g>
  <g class="g-wr"><path d="M136 130 C170 104 180 80 168 62 C158 78 148 78 142 70 C142 88 132 98 120 104Z" fill="${A}" stroke="${AO}" stroke-width="3" stroke-linejoin="round"/></g>
  <ellipse cx="78" cy="198" rx="18" ry="10" fill="${B}" stroke="${O}" stroke-width="3"/><ellipse cx="122" cy="198" rx="18" ry="10" fill="${B}" stroke="${O}" stroke-width="3"/>
  <circle cx="70" cy="199" r="2.6" fill="${O}"/><circle cx="78" cy="201" r="2.6" fill="${O}"/><circle cx="86" cy="199" r="2.6" fill="${O}"/><circle cx="114" cy="199" r="2.6" fill="${O}"/><circle cx="122" cy="201" r="2.6" fill="${O}"/><circle cx="130" cy="199" r="2.6" fill="${O}"/>
- <ellipse cx="100" cy="150" rx="50" ry="46" fill="${B}" stroke="${O}" stroke-width="3"/>
+ <ellipse cx="100" cy="150" rx="50" ry="46" fill="${B}" stroke="${O}" stroke-width="3"/><ellipse cx="100" cy="150" rx="50" ry="46" fill="url(#${gu}b)"/>
  <ellipse cx="100" cy="158" rx="30" ry="32" fill="#fff1cf"/><path d="M80 150 Q100 158 120 150 M78 164 Q100 172 122 164 M82 178 Q100 184 118 178" fill="none" stroke="#f1d49a" stroke-width="3" stroke-linecap="round"/>
  <path d="M41 82 Q20 68 22 92 Q24 106 42 102Z" fill="${A}" stroke="${AO}" stroke-width="3" stroke-linejoin="round"/><path d="M159 82 Q180 68 178 92 Q176 106 158 102Z" fill="${A}" stroke="${AO}" stroke-width="3" stroke-linejoin="round"/>
  <path d="M66 46 Q56 16 82 30 Q82 40 82 48Z" fill="${H1}" stroke="${HO}" stroke-width="3" stroke-linejoin="round"/><path d="M134 46 Q144 16 118 30 Q118 40 118 48Z" fill="${H1}" stroke="${HO}" stroke-width="3" stroke-linejoin="round"/>
  <path d="M91 36 L100 22 L109 36Z" fill="${A}" stroke="${AO}" stroke-width="3" stroke-linejoin="round"/>
- <ellipse cx="100" cy="86" rx="64" ry="54" fill="${B}" stroke="${O}" stroke-width="3"/>
+ <ellipse cx="100" cy="86" rx="64" ry="54" fill="${B}" stroke="${O}" stroke-width="3"/><ellipse cx="100" cy="86" rx="64" ry="54" fill="url(#${gu}h)"/>
  <path d="M58 62 Q68 46 88 44" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".45"/>
  ${arms}
  <circle cx="56" cy="104" r="11" fill="#ff9db4" opacity=".8"/><circle cx="144" cy="104" r="11" fill="#ff9db4" opacity=".8"/>

@@ -81,7 +81,7 @@ function nextQ(first){
  if(R.i>=R.total)return R.mode==='teach'?finishTeach():R.mode==='quest'?finishQuest():R.mode==='probe'?finishProbe():R.mode==='mission'?finishMission():R.mode==='review'?finishReview():R.mode==='check'?finishCheck():finishRound();
  const lim=DB.settings.breakMin;
  if((R.mode==='round'||R.mode==='mission')&&lim&&playMs>=lim*60000){playMs=0;return go('break');}
- if(R.steps&&R.mode!=='round'){const stp=R.steps[R.i];if(typeof stp==='string')R.w=stp;else{R.w=stp.w;R.forceL=stp.L;}}
+ if(R.steps&&R.mode!=='round'){const stp=R.steps[R.i];if(typeof stp==='string')R.w=stp;else{R.w=stp.w;R.forceL=stp.L;R.avoid=stp.t||null;}}
  if(!first)sfx('page');
  R.q=genQ();R.attempts=0;R.locked=false;R.counted=0;R.basket=new Set();R.hidden=R.q.type==='flash';R.peeked=false;R.peeks=0;R.patient=0;R.nudged=0;R.qt=Date.now();
  go('play');

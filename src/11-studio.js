@@ -4,9 +4,9 @@ let memArt=null;
 const artLoad=()=>{try{return JSON.parse(localStorage.getItem(ART_KEY)||'[]');}catch(e){return memArt||[];}};
 const artSave=l=>{try{localStorage.setItem(ART_KEY,JSON.stringify(l));}catch(e){memArt=l;}};
 const myArt=()=>{const p=P();return artLoad().filter(a=>a.pid===(p&&p.id));};
-function addArt(kind,data){
+function addArt(kind,data,extra){
  const p=P(),all=artLoad(),mine=all.filter(a=>a.pid===p.id);
- const drop=mine.length>=8?mine[0].id:null,list=all.filter(a=>a.id!==drop);list.push({id:'a'+Date.now().toString(36),pid:p.id,kind,t:today(),data});
+ const drop=mine.length>=12?mine[0].id:null,list=all.filter(a=>a.id!==drop);list.push(Object.assign({id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),pid:p.id,kind,t:today(),data},extra||{}));
  artSave(list);return true;
 }
 const STUDIO_TABS=[['draw','✏️','Draw','Draw with colours and a magic brush'],['colour','🎨','Colour pages','Tap a shape to colour it'],['scene','🌈','Sticker scenes','Make a picture with stickers'],['dragon','🐉','My dragon','Design your own dragon'],['story','📖','Story Maker','Pick three things, Ginny tells a story'],['gallery','🖼️','My pictures','Pictures you saved']];
@@ -38,6 +38,7 @@ function pageSVG(i,fills,forPng){
  return `<svg viewBox="0 0 300 300" ${forPng?'xmlns="http://www.w3.org/2000/svg" width="300" height="300"':'class="cpage" role="img" aria-label="Colouring page: '+P0.n+'"'}><rect width="300" height="300" fill="#fff"/>${P0.s.map(([t,a],r)=>`<${t} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')} fill="${fills[r]||'#ffffff'}" stroke="#2a2745" stroke-width="3.5" stroke-linejoin="round" ${forPng?'':`data-act="cfill" data-r="${r}" class="reg"`}/>`).join('')}${P0.st}</svg>`;
 }
 function svgToPng(svg,cb){
+ if(svg.indexOf('xmlns=')<0)svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=240;c.getContext('2d').drawImage(img,0,0,240,240);cb(c.toDataURL('image/png'));};
  img.onerror=()=>cb(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
@@ -86,7 +87,7 @@ function viewStudio(){
  if(t==='hub')return `<section class="screen">${sBack('Creative Studio')}${gin('happy','md')}<div class="worlds">${STUDIO_TABS.map(([k,e,n,d])=>`<button class="world w-studio" data-act="stab" data-t="${k}"><span class="wem" aria-hidden="true">${e}</span><span class="wtx"><b>${n}</b><small>${d}</small></span></button>`).join('')}</div><p class="small" style="text-align:center">Your pictures stay on this device. Nothing is shared.</p></section>`;
  if(t==='draw'){
   return `<section class="screen">${sBack('Draw')}<div class="card drawcard"><canvas id="dc" width="320" height="320" aria-label="Drawing board"></canvas></div>
-  <div class="pal" role="group" aria-label="Colours">${PALETTE.map(c=>`<button class="sw ${ST3.colour===c&&!ST3.erase&&!ST3.magic?'sel':''}" data-act="dcol" data-c="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div>
+  <div class="pal ${palFor().length<8?'big':''}" role="group" aria-label="Colours">${palFor().map(c=>`<button class="sw ${ST3.colour===c&&!ST3.erase&&!ST3.magic?'sel':''}" data-act="dcol" data-c="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div>
   <div class="row"><button class="btn ${ST3.size===5?'sel':''}" data-act="dsize" data-v="5" aria-label="Thin">•</button><button class="btn ${ST3.size===10?'sel':''}" data-act="dsize" data-v="10" aria-label="Medium">●</button><button class="btn ${ST3.size===20?'sel':''}" data-act="dsize" data-v="20" aria-label="Thick">⬤</button>
   <button class="btn ${ST3.magic?'sel':''}" data-act="dmagic" aria-label="Magic rainbow brush">🌈</button><button class="btn ${ST3.erase?'sel':''}" data-act="derase" aria-label="Rubber">🧽</button></div>
   <div class="row"><button class="btn" data-act="dundo" aria-label="Undo">↩️</button><button class="btn" data-act="dclear" aria-label="Start again">🗑️</button><button class="btn primary" data-act="dsave">💾 Save</button><button class="btn" data-act="ddl">📥</button><button class="btn" data-act="dprint">🖨️</button></div>
@@ -96,7 +97,7 @@ function viewStudio(){
   const f=ST3.fills[ST3.page]||{};
   return `<section class="screen">${sBack('Colour pages')}<div class="row pgsel">${PAGES.map((q,i)=>`<button class="btn ${ST3.page===i?'sel':''}" data-act="cpage" data-i="${i}" aria-label="${q.n}">${q.e}</button>`).join('')}</div>
   <div class="card drawcard">${pageSVG(ST3.page,f,false)}</div>
-  <div class="pal" role="group" aria-label="Colours">${PALETTE.map(c=>`<button class="sw ${ST3.colour===c?'sel':''}" data-act="dcol" data-c="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div>
+  <div class="pal ${palFor().length<8?'big':''}" role="group" aria-label="Colours">${palFor().map(c=>`<button class="sw ${ST3.colour===c?'sel':''}" data-act="dcol" data-c="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div>
   <div class="row"><button class="btn" data-act="cclear">🗑️ Start again</button><button class="btn primary" data-act="csave">💾 Save</button></div><div class="msg" id="msg" aria-live="polite">${ST3.saved?'Saved to My pictures!':''}</div></section>`;
  }
  if(t==='scene'){
@@ -117,9 +118,9 @@ function viewStudio(){
  }
  if(t==='gallery'){
   const l=myArt();
-  return `<section class="screen">${sBack('My pictures')}${l.length?`<div class="gal">${l.slice().reverse().map(a=>`<div class="card gi">${a.kind==='scene'?placerHTML('g'+a.id,a.data.items,'background:'+SCENE_BG[a.data.bg][1])+'':a.kind==='dragon'?`<div class="dragview">${dragonSVG(a.data,'happy')}</div><b>${esc(a.data.name)}</b>`:`<img src="${a.data}" alt="My picture">`}<small>${a.t}</small><div class="row"><button class="btn" data-act="gdl" data-id="${a.id}" aria-label="Download">📥</button><button class="btn danger" data-act="gdel" data-id="${a.id}" aria-label="Delete">🗑️</button></div></div>`).join('')}</div>`:'<div class="card"><p>No pictures yet. Draw, colour or make a sticker scene and press Save.</p></div>'}</section>`;
+  return `<section class="screen">${sBack('My pictures')}${l.length?`<div class="gal">${l.slice().reverse().map(a=>`<div class="card gi">${a.kind==='scene'?placerHTML('g'+a.id,a.data.items,'background:'+SCENE_BG[a.data.bg][1])+'':a.kind==='dragon'?`<div class="dragview">${dragonSVG(a.data,'happy')}</div><b>${esc(a.data.name)}</b>`:`<img class="${a.an?'an-'+a.an:''}" src="${a.data}" alt="${esc(a.cap||'My picture')}">${a.cap?'<b>'+esc(a.cap)+'</b>':''}`}<small>${a.t}</small><div class="row"><button class="btn" data-act="gdl" data-id="${a.id}" aria-label="Download">📥</button><button class="btn danger" data-act="gdel" data-id="${a.id}" aria-label="Delete">🗑️</button></div></div>`).join('')}</div>`:'<div class="card"><p>No pictures yet. Draw, colour or make a sticker scene and press Save.</p></div>'}</section>`;
  }
- return '<section class="screen"></section>';
+ return viewArt(t);
 }
 /* ---- drawing board ---- */
 function setupDraw(){
@@ -136,21 +137,21 @@ function setupDraw(){
  ST3.cv=cv;
 }
 function trailSpark(cx,cy){const s=document.createElement('span');s.className='trl';s.textContent=pick(['✨','⭐','💫']);s.style.left=cx+'px';s.style.top=cy+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),650);}
-function canvasPng(){const cv=ST3.cv||$('#dc');if(!cv)return null;const t=document.createElement('canvas');t.width=t.height=240;t.getContext('2d').drawImage(cv,0,0,240,240);return t.toDataURL('image/png');}
-function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();}
+function canvasPng(){const cv=ST3.cv||$('#dc');if(!cv)return null;const t=document.createElement('canvas');t.width=t.height=240;const g=t.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,240,240);g.drawImage(cv,0,0,240,240);return t.toDataURL('image/jpeg',.85);}
+function download(url,name){if(/^data:image\/jpeg/.test(url))name=name.replace(/\.png$/,'.jpg');const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();}
 function studioAct(a,el,d){
  const p=P();
  if(plAct(a,d))return true;
  switch(a){
   case 'studio':ST3.tab='hub';ST3.keep=null;go('studio');return true;
   case 'stab':{const t=d.t;if(t==='story'){CS.tale.show=false;go('tale');return true;}ST3.tab=t;ST3.saved=false;ST3.keep=null;PL.sel=-1;go('studio');return true;}
-  case 'dcol':ST3.colour=d.c;ST3.erase=false;ST3.magic=false;sfx('tap');if(ST3.cv)ST3.keep=canvasPng();render();return true;
-  case 'dsize':ST3.size=+d.v;if(ST3.cv)ST3.keep=canvasPng();render();return true;
-  case 'dmagic':ST3.magic=!ST3.magic;ST3.erase=false;if(ST3.cv)ST3.keep=canvasPng();render();return true;
-  case 'derase':ST3.erase=!ST3.erase;ST3.magic=false;if(ST3.cv)ST3.keep=canvasPng();render();return true;
-  case 'dundo':{const cv=ST3.cv;if(cv&&ST3.hist.length){cv.getContext('2d').putImageData(ST3.hist.pop(),0,0);sfx('pop');}return true;}
-  case 'dclear':{const cv=ST3.cv;if(cv){const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,320,320);ST3.hist=[];sfx('whoosh');}return true;}
-  case 'dsave':{const u=canvasPng();if(u){addArt('draw',u);ST3.saved=true;sfx('win');bigCheer(1);msg('Saved to My pictures!');}return true;}
+  case 'dcol':ST3.colour=d.c;ST3.erase=false;ST3.magic=false;sfx('tap');drawSel();return true;
+  case 'dsize':ST3.size=+d.v;drawSel();return true;
+  case 'dmagic':ST3.magic=!ST3.magic;ST3.erase=false;drawSel();return true;
+  case 'derase':ST3.erase=!ST3.erase;ST3.magic=false;drawSel();return true;
+  case 'dundo':pcUndo();return true;
+  case 'dclear':startFresh();return true;
+  case 'dsave':{const u=canvasPng();if(u){clearDraft('draw');saved10('draw',u);msg('Saved to My pictures!');}return true;}
   case 'ddl':{const u=canvasPng();if(u)download(u,'my-gintora-picture.png');return true;}
   case 'dprint':{const u=canvasPng();if(u)printImage(u);return true;}
   case 'cpage':ST3.page=+d.i;ST3.saved=false;render();return true;

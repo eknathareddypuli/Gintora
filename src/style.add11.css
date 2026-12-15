@@ -1,0 +1,35 @@
+/* v11: idle delight, Story Maker 2, Picture times, Maths by drawing */
+#gin.idl-hop{animation:idlhop 1.4s ease-in-out}
+#gin.idl-yawn{animation:idlyawn 2s ease-in-out}
+#gin.idl-look{animation:idllook 2.4s ease-in-out}
+@keyframes idlhop{0%,100%{translate:0 0}25%{translate:0 -14px}45%{translate:0 0}65%{translate:0 -8px}85%{translate:0 0}}
+@keyframes idlyawn{0%,100%{scale:1;rotate:0deg}40%,60%{scale:1.03 1.08;rotate:-3deg}}
+@keyframes idllook{0%,100%{rotate:0deg}25%{rotate:-5deg;translate:-6px 0}65%{rotate:5deg;translate:6px 0}}
+.idl-fly{position:fixed;top:24%;left:-12%;font-size:28px;pointer-events:none;z-index:6;animation:idlfly 7s linear forwards}
+@keyframes idlfly{0%{left:-12%;top:30%}25%{top:18%}50%{top:34%}75%{top:20%}100%{left:108%;top:28%}}
+.smsent{padding:7px 10px;margin:4px 0;border-radius:12px;cursor:pointer;line-height:1.5;font-size:1.06em;transition:background .3s}
+.smsent.hl{background:#fff3c4;box-shadow:0 0 0 2px #ffd36b inset}
+.tmcard,.mdcard{text-align:center}
+.tmboard{width:100%;max-height:310px;display:block;margin:6px auto}
+.tmrow{cursor:pointer}
+.tmrow.nx rect{opacity:.28;stroke:#6fa8ff;stroke-width:2;stroke-dasharray:5 4}
+.tmsteps{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+.tmstep{display:flex;align-items:center;gap:8px;font-weight:700}
+.tmstep b{min-width:1.6em;font-size:1.4em}
+.tmq{font-size:1.5em;font-weight:800;margin:4px 0}
+.tmeq{font-size:1.25em;margin:8px 0;font-weight:700}
+.tmeq small{font-size:.7em;opacity:.7;font-weight:600}
+.tmopts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.pizza{width:min(270px,72vw);display:block;margin:6px auto}
+.pzs{cursor:pointer}
+.pzs path{transition:fill .15s}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;font-weight:800;margin:0 4px;vertical-align:middle}
+.fr i{font-style:normal;padding:0 5px}
+.fr i:first-child{border-bottom:2px solid currentColor}
+.pzinfo{font-size:1.15em;min-height:2.6em;display:flex;gap:8px;align-items:center;justify-content:center}
+.clock{width:min(270px,72vw);display:block;margin:6px auto;cursor:grab}
+.clock.ro{cursor:default}
+.ckrow{display:flex;align-items:center;justify-content:center;gap:14px}
+.ckdig{min-width:7em}.ckdig b{font-size:1.9em;display:block}.ckdig small{display:block;min-height:1.3em;opacity:.8}
+@media (prefers-reduced-motion:reduce){#gin.idl-hop,#gin.idl-yawn,#gin.idl-look{animation:none}.idl-fly{display:none}}
+body.calm .idl-fly{display:none}

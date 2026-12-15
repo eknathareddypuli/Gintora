@@ -9,7 +9,7 @@ function ctx(){
 }
 let keySnap=false;
 function tone(f,t,d,o){
- o=o||{};const c=ctx();if(!c)return;if(keySnap&&!o.raw)f=snapKey(f);
+ o=o||{};if(quietBlock())return;const c=ctx();if(!c)return;if(keySnap&&!o.raw)f=snapKey(f);
  const os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.value=f;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.vol||.06,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
  os.connect(g);g.connect(o.dest||SF);os.start(t);os.stop(t+d+.03);
@@ -21,9 +21,9 @@ const S={ok:[[523,.14],[659,.14],[784,.22]],tap:[[660,.07]],oops:[[330,.18],[294
 /* ---- foley-style effects: shaped noise and pitch sweeps, so taps pop, frogs boing and water splashes ---- */
 let NB=null;
 function noiseBuf(){const c=ctx();if(!c)return null;if(!NB){NB=c.createBuffer(1,c.sampleRate,c.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}return NB;}
-function nz(t,d,o){o=o||{};const c=ctx(),b=noiseBuf();if(!c||!b)return;const s=c.createBufferSource();s.buffer=b;s.loop=true;const f=c.createBiquadFilter();f.type=o.type||'bandpass';f.frequency.setValueAtTime(o.f||1200,t);if(o.f2)f.frequency.exponentialRampToValueAtTime(o.f2,t+d);f.Q.value=o.q||1;
+function nz(t,d,o){o=o||{};if(quietBlock())return;const c=ctx(),b=noiseBuf();if(!c||!b)return;const s=c.createBufferSource();s.buffer=b;s.loop=true;const f=c.createBiquadFilter();f.type=o.type||'bandpass';f.frequency.setValueAtTime(o.f||1200,t);if(o.f2)f.frequency.exponentialRampToValueAtTime(o.f2,t+d);f.Q.value=o.q||1;
  const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.vol||.1,t+(o.a||.01));g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(o.dest||SF);s.start(t);s.stop(t+d+.05);}
-function sweep(f1,f2,t,d,o){o=o||{};const c=ctx();if(!c)return;const os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f1,t);os.frequency.exponentialRampToValueAtTime(f2,t+d);
+function sweep(f1,f2,t,d,o){o=o||{};if(quietBlock())return;const c=ctx();if(!c)return;const os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f1,t);os.frequency.exponentialRampToValueAtTime(f2,t+d);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.vol||.08,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g);g.connect(o.dest||SF);os.start(t);os.stop(t+d+.03);}
 const FOLEY={
  pop:t=>{sweep(900,260,t,.09,{vol:.09});nz(t,.05,{f:2400,q:.8,vol:.05});},
@@ -41,8 +41,8 @@ const FOLEY={
 const WFOLEY={garden:'sparkle',ocean:'bubble',space:'whoosh',trail:'chime',bakery:'chime',meadow:'sparkle',puzzle:'clack',little:'boing',feel:'chime',pond:'splash',wonder:'sparkle',tales:'page',bonds:'pop',hop:'boing',clock:'toot',market:'coin'};
 /* counting has a tune: number 1 is the lowest note and every number climbs the scale */
 function sfxNum(n){if(!DB.settings.sound)return;const c=ctx();if(!c)return;const sc=[0,2,4,7,9],k=Math.max(0,n-1),deg=sc[k%5]+12*Math.min(3,Math.floor(k/5));tone(261.63*Math.pow(2,deg/12),c.currentTime+.01,.32,{type:'triangle',vol:.075});}
-function sfx(n){keySnap=true;try{sfx0(n);}finally{keySnap=false;}}
-function sfx0(n){if(!DB.settings.sound)return;if(FOLEY[n]){const c0=ctx();if(c0)FOLEY[n](c0.currentTime+.005);return;}const s=S[n];if(!s)return;const c=ctx();if(!c)return;let t=c.currentTime;for(const [f,d] of s){tone(f,t,d,{type:n==='sneeze'?'square':'sine',vol:n==='sneeze'?.025:.06});t+=d*.8;}}
+function sfx(n){keySnap=true;try{sfx0(n);}finally{keySnap=false;}if(n==='ok'||n==='gem')hap('ok');else if(n==='win')hap('win');else if(n==='oops')hap('soft');else if(n==='pop')hap('tick');}
+function sfx0(n){if(!DB.settings.sound||quietBlock())return;if(FOLEY[n]){const c0=ctx();if(c0)FOLEY[n](c0.currentTime+.005);return;}const s=S[n];if(!s)return;const c=ctx();if(!c)return;let t=c.currentTime;for(const [f,d] of s){tone(f,t,d,{type:n==='sneeze'?'square':'sine',vol:n==='sneeze'?.025:.06});t+=d*.8;}}
 const beep=seq=>{if(!DB.settings.sound)return;const c=ctx();if(!c)return;let t=c.currentTime;for(const [f,d] of seq){tone(f,t,d);t+=d*.8;}};
 
 /* ---- music: each world has its own gentle pentatonic loop, quieter while Ginny talks ---- */
@@ -113,7 +113,7 @@ function ttsPrep(t){
  return String(t).replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,' ').replace(/\s+/g,' ').replace(/\bo'clock\b/gi,"o clock").replace(/\s([?!.,])/g,'$1').trim();
 }
 function speak(t){
- if(!VOICE)return;
+ if(!VOICE||quietBlock())return;
  const text=ttsPrep(t);if(!text)return;
  const st=VSTYLES[DB.settings.vstyle]||VSTYLES.gentle;
  clearTimeout(speakT);
@@ -141,12 +141,12 @@ function playClips(ids,fallback){
 }
 /* say(text, id) for one line; sayParts([[text,id],...]) for composed prompts */
 function say(t,id){
- if(!DB.settings.speak)return;stopSay();
+ if(!DB.settings.speak||quietBlock())return;stopSay();
  if(CLIP_PACK&&id){playClips([id],t);return;}
  speak(t);
 }
 function sayParts(parts){
- if(!DB.settings.speak)return;stopSay();
+ if(!DB.settings.speak||quietBlock())return;stopSay();
  const text=parts.map(p=>p[0]).join(' ');
  if(CLIP_PACK&&parts.every(p=>p[1])){playClips(parts.map(p=>p[1]),text);return;}
  speak(text);

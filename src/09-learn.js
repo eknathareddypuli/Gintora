@@ -24,7 +24,7 @@ function learnRec(ok){
  const m=p.mast[k]=p.mast[k]||{a:0,c:0,f:0,d:[]};
  m.a++;if(ok){m.c++;if(ms<=10000)m.f++;if(!m.d.includes(td)){m.d.push(td);if(m.d.length>6)m.d.shift();}}
  const s=p.sr[k];
- if(!ok)p.sr[k]={s:0,d:addDays(td,1)};
+ if(!ok)p.sr[k]={s:0,d:addDays(td,1),t:q.type};
  else if(s&&s.d<=td){s.s++;if(s.s>=SR_INT.length)delete p.sr[k];else s.d=addDays(td,SR_INT[s.s]);}
  phonTrack(p,q,ok);R.qt=null;
 }
@@ -44,7 +44,7 @@ function reviewCard(p){
 }
 function startReview(){
  const p=P(),due=srDue(p).slice(0,5);if(!due.length)return go('map');
- const steps=due.map(([k])=>{const [w,L]=k.split(':');return{w,L:+L};});
+ const steps=due.map(([k,v])=>{const [w,L]=k.split(':');return{w,L:+L,t:v.t};});
  R={w:steps[0].w,mode:'review',steps,i:0,total:steps.length,firstTry:0,attempts:0,locked:false,q:null,last:null,counted:0,basket:new Set(),result:null,memWant:null,hidden:false,peeked:false,streak:0};
  story({w:'home',st:'think',text:SPECIAL.review_intro,btn:'Help Ginny remember',act:'reviewStart',say:true,sid:'review_intro'});
 }

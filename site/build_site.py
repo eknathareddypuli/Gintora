@@ -78,6 +78,17 @@ footer{padding:34px 0 50px;text-align:center;font-size:.95rem}
 
 <section id="new"><div class="wrap"><h2>What's new</h2><p class="sub">Gintora has grown a lot since the first prototype. Here is what changed, newest first.</p>
 <div class="cards">
+<div class="card"><div class="e">🤫</div><h3>Calm start</h3><p>The map and Studio stay quiet until your child taps. Nothing speaks, plays music or chimes on its own there. Grown-ups can switch this off.</p></div>
+<div class="card"><div class="e">👆</div><h3>Weighted touch and small surprises</h3><p>Buttons press down and spring back. After a still moment Ginny may hop, yawn or watch a butterfly. It is silent, rare, and never asks for a tap.</p></div>
+<div class="card"><div class="e">📖</div><h3>A bigger Story Maker</h3><p>Eight friends, six places and six things make a seven-sentence story with a kind act and a happy end. Tap any sentence to hear it. Keep your favourites.</p></div>
+<div class="card"><div class="e">✖️</div><h3>Picture times</h3><p>Multiplication as rows of dots. Count row by row, flip a picture to see the same answer, then try one.</p></div>
+<div class="card"><div class="e">📐</div><h3>Maths by drawing</h3><p>Cut a pizza into equal slices and colour a fraction. Drag the long hand to set the clock, or read the time.</p></div>
+<div class="card"><div class="e">🛡️</div><h3>Safety self-check</h3><p>We publish our own audit and an in-app check that shows zero requests to other sites. We have not yet earned an independent certification, and we say so.</p></div>
+<div class="card"><div class="e">🖍️</div><h3>Ten drawing and painting games</h3><p>Dot to dot with skip counting, mirror and kaleidoscope painting, shape builder, colour by number, magic colour mixing, sparkle brushes, sand and snow, draw what you hear, trace a number or letter, and bring a picture to life. Every way of drawing is welcome. Feedback is gentle and never says wrong.</p></div>
+<div class="card"><div class="e">🌼</div><h3>My garden</h3><p>Skills show up as flowers that bloom as the child practises. No scores are shown to the child.</p></div>
+<div class="card"><div class="e">🧩</div><h3>Four ways to learn one thing</h3><p>See it, hear it, move it and draw it. A number or sound grows a full flower once all four are done.</p></div>
+<div class="card"><div class="e">🧭</div><h3>Today's path</h3><p>A short, optional list: a review if one is due, practice, something new, a flower and something to make. Do as many as you like.</p></div>
+<div class="card"><div class="e">🌙</div><h3>A softer, richer look</h3><p>Ginny has soft depth shading, the map has gentle parallax, taps give a light buzz where the device allows it, and evening colours and larger text are one tap away for grown-ups.</p></div>
 <div class="card"><div class="e">🌦️</div><h3>Seasons and weather</h3><p>Ginny notices the season and the child can tell her today's weather. A matching story and a soft sky layer follow. The weather is whatever the child taps; nothing is looked up.</p></div>
 <div class="card"><div class="e">🙋</div><h3>Parent welcome</h3><p>A short grown-up screen sets voice speed and a daily play goal, then lists the promises before the child begins.</p></div>
 <div class="card"><div class="e">✨</div><h3>Instant magic</h3><p>The first minute is five sparkles to tap, with no reading and no wrong answers.</p></div>
@@ -88,6 +99,18 @@ footer{padding:34px 0 50px;text-align:center;font-size:.95rem}
 <div class="card"><div class="e">♿</div><h3>Accessibility and big-kid mode</h3><p>Larger targets, reduced motion, high contrast, and a calmer look for older children.</p></div>
 <div class="card"><div class="e">🎁</div><h3>Earlier updates</h3><p>Help Ginny, teach cards, story arcs, fables and songs; greetings, a daily gift, a growing seed, doors and a journal.</p></div></div></div></section>
 <section class="band" id="look"><div class="wrap"><h2>A look inside</h2><p class="sub">Real screens from the current build, captured in a phone-sized window.</p><div class="shots" tabindex="0" aria-label="Screenshots">
+<figure><img src="/*I_n_story*/" alt="A seven-sentence story about an elephant at the sea" loading="lazy"><figcaption>Story Maker</figcaption></figure>
+<figure><img src="/*I_n_times*/" alt="Three rows of four dots counted: 4, 8, 12" loading="lazy"><figcaption>Picture times</figcaption></figure>
+<figure><img src="/*I_n_pizza*/" alt="A pizza cut into eighths with three slices coloured" loading="lazy"><figcaption>Pizza fractions</figcaption></figure>
+<figure><img src="/*I_n_clock*/" alt="A clock set to quarter past three" loading="lazy"><figcaption>Set the clock</figcaption></figure>
+<figure><img src="/*I_n_safety*/" alt="The Safety self-check showing zero requests to other websites" loading="lazy"><figcaption>Safety self-check</figcaption></figure>
+<figure><img src="/*I_n_studio*/" alt="The Creative Studio with ten drawing and painting games" loading="lazy"><figcaption>Creative Studio</figcaption></figure>
+<figure><img src="/*I_n_mirror*/" alt="Kaleidoscope painting" loading="lazy"><figcaption>Mirror and kaleidoscope</figcaption></figure>
+<figure><img src="/*I_n_dots*/" alt="A finished dot to dot star" loading="lazy"><figcaption>Dot to dot</figcaption></figure>
+<figure><img src="/*I_n_shapes*/" alt="Shape builder with a dotted house outline" loading="lazy"><figcaption>Shape builder</figcaption></figure>
+<figure><img src="/*I_n_cbn*/" alt="Colour by number with a fish" loading="lazy"><figcaption>Colour by number</figcaption></figure>
+<figure><img src="/*I_n_garden*/" alt="My garden with flower beds" loading="lazy"><figcaption>My garden</figcaption></figure>
+<figure><img src="/*I_n_eve*/" alt="The map in soft evening colours" loading="lazy"><figcaption>Evening colours</figcaption></figure>
 <figure><img src="/*I_n_map*/" alt="Map with a rainy-day sky card and a story picked for the weather" loading="lazy"><figcaption>Season and weather</figcaption></figure>
 <figure><img src="/*I_n_welcome*/" alt="The parent welcome screen listing the promises" loading="lazy"><figcaption>Parent welcome</figcaption></figure>
 <figure><img src="/*I_n_magic*/" alt="Ginny asking the child to tap sparkles" loading="lazy"><figcaption>First-minute magic</figcaption></figure>
@@ -158,7 +181,7 @@ btn.onclick=()=>{paused=!paused;c.classList.toggle('paused',paused);btn.textCont
 window.__voice=false;$('#spk').textContent='🔇';setG('happy');next();
 </script></body></html>'''
 page=PAGE.replace('/*GCSS*/',css).replace('/*GJS*/',ginny)
-for n in ['map','phonics','book','home','track']+['n_'+x for x in ['map','welcome','magic','phon','vocab','book','theatre','quiet','routine','move','stop']]:page=page.replace('/*I_%s*/'%n,img(n))
+for n in ['map','phonics','book','home','track']+['n_'+x for x in ['map','welcome','magic','phon','vocab','book','theatre','quiet','routine','move','stop','studio','mirror','dots','shapes','cbn','garden','eve','story','times','pizza','clock','safety']]:page=page.replace('/*I_%s*/'%n,img(n))
 open('/home/claude/site/index.html','w',encoding='utf-8').write(page)
 PRIV=r'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gintora privacy policy</title>
 <style>body{margin:0;font-family:ui-rounded,"Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#243044;background:#fff9ec;line-height:1.6}main{max-width:660px;margin:0 auto;padding:24px 20px 60px}h1{font-size:2rem;margin:.2em 0}h2{font-size:1.15rem;margin:1.3em 0 .2em}p,li{font-size:1.05rem}a{color:#1f5fd6}.tl{background:#eaf7f2;border-radius:18px;padding:12px 16px;font-weight:800}</style></head><body><main>

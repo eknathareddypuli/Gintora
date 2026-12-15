@@ -31,3 +31,24 @@ Honest limits:
 - Trace has no stroke-order arrows.
 - New lines use the device's text-to-speech until recordings replace them (see voice-script.csv, 1998 lines).
 - The rest card never locks the app. "One more go" snoozes it for 10 minutes. The child never sees a clock.
+
+## v10 notes and honest limits
+
+- Drawing and tracing feedback is shape coverage only. It checks that ink covers most of the glyph and stays near it. It never says "wrong"; a retry turns the helper on.
+- "Bring it to life" moves the whole picture (float, wiggle, sway, flutter, breathe, bounce). It does not animate limbs.
+- Parallax follows the finger or scroll only. There is no device tilt. It is off in calm mode.
+- Each child keeps their newest 12 pictures, saved as small JPEGs. Grown-ups can tidy the oldest or delete all.
+- Drafts autosave at lower resolution to this device only.
+- The garden shows flowers, never numeric scores. Spaced review returns a missed item in a different form, and no question is asked more than twice in a round.
+- Evening colours are automatic from 19:00 to 06:00 (or on/off), always on at bedtime, and off under high contrast.
+- New voice lines use device speech until recorded; see voice-script.csv.
+
+## v11 notes and honest limits
+
+- **Calm start (default on).** On the map, home, Studio, garden and Ginny's home, nothing speaks, plays music or makes a sound unless the child's own touch on that screen caused it. Arriving on a screen is quiet. Lessons still speak, because non-readers need the questions read aloud. Grown-ups can switch this off.
+- **Weighted touch.** A small press and spring using the Web Animations API on buttons only (never the drawing canvas). Off in calm mode and with reduced motion.
+- **Idle surprises.** Silent and visual only (hop, yawn, look, a butterfly). At most one per quiet spell, at least 45 seconds apart, 8 per visit, never during lessons, never asking for a tap, off in calm mode. Grown-ups can switch it off. No guilt messages when a child leaves.
+- **Story Maker** uses templates, not generated text, so it is offline and always safe: 8 friends x 6 places x 6 things = 288 stories, all checked for length and wording. Names are spoken by the device voice until recorded.
+- **Picture times** counts rows, one at a time. Age 6-7 up to 5 x 5; age 7-8 up to 10 x 10. No timers, no scores.
+- **Maths by drawing.** Pizza cuts are preset equal slices (halves to eighths), not freehand, so fractions are always equal. The clock snaps to 5 minutes; the hour hand follows the minute hand like a real clock.
+- **Safety self-check.** `audit.py` scans the build for network calls, third-party code, sensors and trackers and writes `docs/safety-audit.md`. The in-app card shows live facts. It is a self-check, not a certification. See `docs/safety-badge-readiness.md` for the steps to earn one.

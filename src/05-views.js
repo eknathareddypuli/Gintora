@@ -161,7 +161,7 @@ function viewParent(){
   <label class="lbl" for="wxSel">Weather decorations</label><select id="wxSel">${[['clouds','Soft clouds'],['off','None'],['petals','Falling petals'],['leaves','Drifting leaves'],['snow','Gentle snow'],['rain','Light rain']].map(([v,l])=>`<option value="${v}" ${(st.weather||'clouds')===v?'selected':''}>${l}</option>`).join('')}</select>
   <label class="lbl" for="festSel">Celebration decorations (dates change every year, so you choose)</label><select id="festSel">${[['auto','Automatic (gentle seasons)'],['off','None'],...Object.entries(FESTS).filter(([k])=>!['lights','spring','winter'].includes(k)).map(([k,f])=>[k,f.n])].map(([v,l])=>`<option value="${v}" ${(st.fest||'auto')===v?'selected':''}>${l}</option>`).join('')}</select>
   <label class="lbl" for="breakSel">Break reminder</label><select id="breakSel">${[[0,'Off'],[10,'Every 10 minutes'],[15,'Every 15 minutes'],[20,'Every 20 minutes']].map(([v,l])=>`<option value="${v}" ${st.breakMin===v?'selected':''}>${l}</option>`).join('')}</select>
-  ${a11yCard()}${wellCard()}
+  ${a11yCard()}${wellCard()}${feelCard()}${artCard()}
   ${installCard()}
   <div class="lbl">Players and data</div>
   ${DB.profiles.map(p=>`<div class="prm"><b>${p.avatar} ${esc(p.name)}</b> <label class="small">Age <select data-age="${p.id}" aria-label="Age for ${esc(p.name)}">${BANDS.map((b,i)=>`<option value="${i}" ${p.band===i?'selected':''}>${b}</option>`).join('')}</select></label><br><button class="btn" data-act="questAgain" data-id="${p.id}">Redo welcome quest</button><button class="btn danger" data-act="reset" data-id="${p.id}">${armed==='reset:'+p.id?'Tap again to confirm':'Reset progress'}</button><button class="btn danger" data-act="del" data-id="${p.id}">${armed==='del:'+p.id?'Tap again to confirm':'Remove player'}</button></div>`).join('')}
@@ -175,7 +175,7 @@ function viewParent(){
   <li><b>Grown-up gate.</b> Creating players, reports, settings and any future purchases sit behind an adult question.</li>
   <li><b>Offline voice only.</b> Ginny speaks with recorded clips or voices built into the device, never an online voice.</li>
   <li><b>Calm design.</b> No lives, no timers shown to the child, no streak penalties. Wrong answers get a gentle hint, and Ginny never says "wrong".</li></ul>
-  <p class="small">If a future version adds accounts or syncing, it will ask a parent for verifiable consent first, in line with children's privacy laws (for example COPPA, GDPR and India's DPDP Act).</p>`;
+  <p class="small">If a future version adds accounts or syncing, it will ask a parent for verifiable consent first, in line with children's privacy laws (for example COPPA, GDPR and India's DPDP Act).</p>${safetyCard()}`;
  }else{
   body=`<p class="small">Prototype: everything is unlocked and nothing can be bought. This is only a suggested plan.</p>
   <div class="plan"><h3>Free forever</h3><p class="small">Counting Garden, Alphabet Meadow, Puzzle Park, Little Explorers, Feelings Forest, Add-Up Ocean, Word Pond and Take-Away Space, plus the daily mission, learning path, Calm Corner, songs, stickers, Ginny's home and parent progress. No ads.</p></div>
